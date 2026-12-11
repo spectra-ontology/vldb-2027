@@ -48,7 +48,7 @@ The next command verifies the 40 settings collected before the eight high-effort
 python3 -B studies/query_writer_effort/paired_table/verify.py --check
 ```
 
-The original A–J archive contains 306,800 assignments across both workloads. Its verifier checks packet and question identities, recomputes scores under recorded notation and meeting identity, and matches 61,360 Claude medium observations to the earlier study's query hashes and returned sets. [Original family counts](family_counts.py) · [Three-condition input and effort comparison](input_and_effort/README.md) · [Earlier artifact edition](https://github.com/spectra-ontology/spec-trace/tree/d7462409699cc777a93bd18b3e92fe740a303ad4/studies/query_writer_effort)
+The original A–J archive (formerly `spec-trace` commit `d7462409699c`) contains 306,800 assignments across both workloads. Its verifier checks packet and question identities, recomputes scores under recorded notation and meeting identity, and matches 61,360 Claude medium observations to the earlier study's query hashes and returned sets. [Original family counts](family_counts.py) · [Three-condition input and effort comparison](input_and_effort/README.md) · [Original archived results](results.json)
 
 ```sh
 python3 -B studies/query_writer_effort/verify.py

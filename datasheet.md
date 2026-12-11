@@ -197,7 +197,7 @@ Where a report entry and the document list describe the same document differentl
 
 ## 6. Distribution
 
-**Access.** The [VLDB reproducibility repository](https://github.com/spectra-ontology/vldb-2027) contains the ontology, 44 shapes, benchmark and replay tools. The [ontology repository](https://github.com/spectra-ontology/spec-trace) hosts the first release’s ontology and shapes. Its [version DOI](https://doi.org/10.5281/zenodo.20034872) archives five WG body graphs. The [concept DOI](https://doi.org/10.5281/zenodo.20034871) identifies the earlier archived release series.
+**Access.** The [VLDB reproducibility repository](https://github.com/spectra-ontology/vldb-2027) distributes TraceChain, the scored results and replay tools, together with the [version 1.2.0 ontology](docs/spectra.ttl) and its [44 SHACL node shapes](docs/spectra-shapes.ttl). The [official ontology repository](https://github.com/spectra-ontology/spec-trace) maintains the vocabulary, shapes and documentation. The [first Zenodo release](https://doi.org/10.5281/zenodo.20034872) archives the five working-group body graphs identified in the [file manifest](metadata/archived_body_manifest.json). The [concept DOI](https://doi.org/10.5281/zenodo.20034871) identifies that archive series.
 
 **License.** Project-authored material and structural record projections use Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/). Source-derived metadata, contextual quotations and restored documents retain their original rights; `LICENSE` specifies the scope.
 
