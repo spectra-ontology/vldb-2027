@@ -1,0 +1,2019 @@
+{
+ "efforts": {
+  "low": {
+   "effort": "low",
+   "full667": {
+    "claude-fable-5-2|cypher": {
+     "exactPct": 56.6,
+     "ci95Pct": [
+      47.9,
+      66.0
+     ],
+     "repeatSdPct": 10.4,
+     "rangePct": [
+      40.0,
+      72.6
+     ],
+     "repetitions": 10,
+     "allPlannedRepeatsComplete": true,
+     "configurationConsistent": true,
+     "failed": 2,
+     "missing": 0,
+     "supplementaryTokensPerItem": 917,
+     "boundRepetitions": 9
+    },
+    "claude-fable-5-2|sql": {
+     "exactPct": 39.1,
+     "ci95Pct": [
+      27.1,
+      52.0
+     ],
+     "repeatSdPct": 12.9,
+     "rangePct": [
+      24.9,
+      61.3
+     ],
+     "repetitions": 10,
+     "allPlannedRepeatsComplete": true,
+     "configurationConsistent": true,
+     "failed": 0,
+     "missing": 0,
+     "supplementaryTokensPerItem": 608,
+     "boundRepetitions": 10
+    },
+    "claude-haiku-5-5|cypher": {
+     "exactPct": 27.5,
+     "ci95Pct": [
+      14.4,
+      42.2
+     ],
+     "repeatSdPct": 5.2,
+     "rangePct": [
+      21.9,
+      40.3
+     ],
+     "repetitions": 10,
+     "allPlannedRepeatsComplete": true,
+     "configurationConsistent": true,
+     "failed": 27,
+     "missing": 0,
+     "supplementaryTokensPerItem": 1328,
+     "boundRepetitions": 8
+    },
+    "claude-haiku-5-5|sql": {
+     "exactPct": 13.5,
+     "ci95Pct": [
+      3.6,
+      25.5
+     ],
+     "repeatSdPct": 1.8,
+     "rangePct": [
+      12.9,
+      18.7
+     ],
+     "repetitions": 10,
+     "allPlannedRepeatsComplete": true,
+     "configurationConsistent": true,
+     "failed": 60,
+     "missing": 0,
+     "supplementaryTokensPerItem": 1070,
+     "boundRepetitions": 9
+    },
+    "claude-opus-5-5|cypher": {
+     "exactPct": 93.2,
+     "ci95Pct": [
+      89.4,
+      96.5
+     ],
+     "repeatSdPct": 5.9,
+     "rangePct": [
+      82.3,
+      100.0
+     ],
+     "repetitions": 10,
+     "allPlannedRepeatsComplete": true,
+     "configurationConsistent": true,
+     "failed": 80,
+     "missing": 0,
+     "supplementaryTokensPerItem": 625,
+     "boundRepetitions": 10
+    },
+    "claude-opus-5-5|sql": {
+     "exactPct": 32.5,
+     "ci95Pct": [
+      23.1,
+      43.1
+     ],
+     "repeatSdPct": 8.2,
+     "rangePct": [
+      19.8,
+      43.2
+     ],
+     "repetitions": 10,
+     "allPlannedRepeatsComplete": true,
+     "configurationConsistent": true,
+     "failed": 308,
+     "missing": 0,
+     "supplementaryTokensPerItem": 446,
+     "boundRepetitions": 10
+    },
+    "claude-sonnet-5-5|cypher": {
+     "exactPct": 97.1,
+     "ci95Pct": [
+      94.0,
+      99.5
+     ],
+     "repeatSdPct": 2.0,
+     "rangePct": [
+      94.0,
+      100.0
+     ],
+     "repetitions": 10,
+     "allPlannedRepeatsComplete": true,
+     "configurationConsistent": true,
+     "failed": 0,
+     "missing": 0,
+     "supplementaryTokensPerItem": 890,
+     "boundRepetitions": 10
+    },
+    "claude-sonnet-5-5|sql": {
+     "exactPct": 39.1,
+     "ci95Pct": [
+      27.1,
+      52.3
+     ],
+     "repeatSdPct": 13.6,
+     "rangePct": [
+      24.9,
+      57.9
+     ],
+     "repetitions": 10,
+     "allPlannedRepeatsComplete": true,
+     "configurationConsistent": true,
+     "failed": 0,
+     "missing": 0,
+     "supplementaryTokensPerItem": 640,
+     "boundRepetitions": 10
+    }
+   },
+   "matched50": {
+    "claude-fable-5-2|cypher|schema_domains": {
+     "repetitions": 10,
+     "meanExact": 49,
+     "meanExactControlled": 49,
+     "controlledRepetitions": 10,
+     "perRepetition": {
+      "A": 50,
+      "B": 45,
+      "C": 45,
+      "D": 50,
+      "E": 50,
+      "F": 50,
+      "G": 50,
+      "H": 50,
+      "I": 50,
+      "J": 50
+     }
+    },
+    "claude-fable-5-2|cypher|schema_only": {
+     "repetitions": 10,
+     "meanExact": 25.5,
+     "meanExactControlled": 25.5,
+     "controlledRepetitions": 10,
+     "perRepetition": {
+      "A": 45,
+      "B": 10,
+      "C": 50,
+      "D": 50,
+      "E": 10,
+      "F": 10,
+      "G": 10,
+      "H": 50,
+      "I": 10,
+      "J": 10
+     }
+    },
+    "claude-fable-5-2|sql|schema_domains": {
+     "repetitions": 10,
+     "meanExact": 50,
+     "meanExactControlled": 50,
+     "controlledRepetitions": 10,
+     "perRepetition": {
+      "A": 50,
+      "B": 50,
+      "C": 50,
+      "D": 50,
+      "E": 50,
+      "F": 50,
+      "G": 50,
+      "H": 50,
+      "I": 50,
+      "J": 50
+     }
+    },
+    "claude-fable-5-2|sql|schema_only": {
+     "repetitions": 10,
+     "meanExact": 10,
+     "meanExactControlled": 10,
+     "controlledRepetitions": 10,
+     "perRepetition": {
+      "A": 10,
+      "B": 10,
+      "C": 10,
+      "D": 10,
+      "E": 10,
+      "F": 10,
+      "G": 10,
+      "H": 10,
+      "I": 10,
+      "J": 10
+     }
+    },
+    "claude-haiku-5-5|cypher|schema_domains": {
+     "repetitions": 10,
+     "meanExact": 44,
+     "meanExactControlled": 48.9,
+     "controlledRepetitions": 9,
+     "perRepetition": {
+      "A": 50,
+      "B": 0,
+      "C": 50,
+      "D": 45,
+      "E": 50,
+      "F": 50,
+      "G": 45,
+      "H": 50,
+      "I": 50,
+      "J": 50
+     }
+    },
+    "claude-haiku-5-5|cypher|schema_only": {
+     "repetitions": 10,
+     "meanExact": 13.5,
+     "meanExactControlled": 13.5,
+     "controlledRepetitions": 10,
+     "perRepetition": {
+      "A": 10,
+      "B": 45,
+      "C": 10,
+      "D": 10,
+      "E": 10,
+      "F": 10,
+      "G": 10,
+      "H": 10,
+      "I": 10,
+      "J": 10
+     }
+    },
+    "claude-haiku-5-5|sql|schema_domains": {
+     "repetitions": 10,
+     "meanExact": 22.7,
+     "meanExactControlled": 22.7,
+     "controlledRepetitions": 10,
+     "perRepetition": {
+      "A": 45,
+      "B": 5,
+      "C": 23,
+      "D": 23,
+      "E": 5,
+      "F": 8,
+      "G": 10,
+      "H": 50,
+      "I": 48,
+      "J": 10
+     }
+    },
+    "claude-haiku-5-5|sql|schema_only": {
+     "repetitions": 10,
+     "meanExact": 8,
+     "meanExactControlled": 8,
+     "controlledRepetitions": 10,
+     "perRepetition": {
+      "A": 10,
+      "B": 5,
+      "C": 5,
+      "D": 10,
+      "E": 10,
+      "F": 10,
+      "G": 10,
+      "H": 5,
+      "I": 10,
+      "J": 5
+     }
+    },
+    "claude-opus-5-5|cypher|schema_domains": {
+     "repetitions": 10,
+     "meanExact": 48.8,
+     "meanExactControlled": 49,
+     "controlledRepetitions": 7,
+     "perRepetition": {
+      "A": 45,
+      "B": 50,
+      "C": 50,
+      "D": 48,
+      "E": 50,
+      "F": 50,
+      "G": 50,
+      "H": 50,
+      "I": 45,
+      "J": 50
+     }
+    },
+    "claude-opus-5-5|cypher|schema_only": {
+     "repetitions": 10,
+     "meanExact": 13.8,
+     "meanExactControlled": 10,
+     "controlledRepetitions": 5,
+     "perRepetition": {
+      "A": 10,
+      "B": 10,
+      "C": 10,
+      "D": 10,
+      "E": 10,
+      "F": 48,
+      "G": 10,
+      "H": 10,
+      "I": 10,
+      "J": 10
+     }
+    },
+    "claude-opus-5-5|sql|schema_domains": {
+     "repetitions": 10,
+     "meanExact": 43.9,
+     "meanExactControlled": 43.9,
+     "controlledRepetitions": 10,
+     "perRepetition": {
+      "A": 27,
+      "B": 50,
+      "C": 50,
+      "D": 30,
+      "E": 49,
+      "F": 33,
+      "G": 50,
+      "H": 50,
+      "I": 50,
+      "J": 50
+     }
+    },
+    "claude-opus-5-5|sql|schema_only": {
+     "repetitions": 10,
+     "meanExact": 19.5,
+     "meanExactControlled": 19.5,
+     "controlledRepetitions": 10,
+     "perRepetition": {
+      "A": 10,
+      "B": 6,
+      "C": 10,
+      "D": 10,
+      "E": 10,
+      "F": 39,
+      "G": 10,
+      "H": 48,
+      "I": 46,
+      "J": 6
+     }
+    },
+    "claude-sonnet-5-5|cypher|schema_domains": {
+     "repetitions": 10,
+     "meanExact": 50,
+     "meanExactControlled": 50,
+     "controlledRepetitions": 10,
+     "perRepetition": {
+      "A": 50,
+      "B": 50,
+      "C": 50,
+      "D": 50,
+      "E": 50,
+      "F": 50,
+      "G": 50,
+      "H": 50,
+      "I": 50,
+      "J": 50
+     }
+    },
+    "claude-sonnet-5-5|cypher|schema_only": {
+     "repetitions": 10,
+     "meanExact": 13.7,
+     "meanExactControlled": 13.7,
+     "controlledRepetitions": 10,
+     "perRepetition": {
+      "A": 10,
+      "B": 10,
+      "C": 10,
+      "D": 10,
+      "E": 10,
+      "F": 10,
+      "G": 10,
+      "H": 10,
+      "I": 10,
+      "J": 47
+     }
+    },
+    "claude-sonnet-5-5|sql|schema_domains": {
+     "repetitions": 10,
+     "meanExact": 50,
+     "meanExactControlled": 50,
+     "controlledRepetitions": 10,
+     "perRepetition": {
+      "A": 50,
+      "B": 50,
+      "C": 50,
+      "D": 50,
+      "E": 50,
+      "F": 50,
+      "G": 50,
+      "H": 50,
+      "I": 50,
+      "J": 50
+     }
+    },
+    "claude-sonnet-5-5|sql|schema_only": {
+     "repetitions": 10,
+     "meanExact": 14,
+     "meanExactControlled": 14,
+     "controlledRepetitions": 10,
+     "perRepetition": {
+      "A": 10,
+      "B": 10,
+      "C": 50,
+      "D": 10,
+      "E": 10,
+      "F": 10,
+      "G": 10,
+      "H": 10,
+      "I": 10,
+      "J": 10
+     }
+    }
+   },
+   "delivery": {
+    "status": [
+     {
+      "study": "full667",
+      "model": "claude-fable-5-2",
+      "status": "delivered",
+      "sessions": 100
+     },
+     {
+      "study": "full667",
+      "model": "claude-haiku-5-5",
+      "status": "delivered",
+      "sessions": 100
+     },
+     {
+      "study": "full667",
+      "model": "claude-opus-5-5",
+      "status": "delivered",
+      "sessions": 100
+     },
+     {
+      "study": "full667",
+      "model": "claude-sonnet-5-5",
+      "status": "delivered",
+      "sessions": 100
+     },
+     {
+      "study": "matched50",
+      "model": "claude-fable-5-2",
+      "status": "delivered",
+      "sessions": 40
+     },
+     {
+      "study": "matched50",
+      "model": "claude-haiku-5-5",
+      "status": "delivered",
+      "sessions": 40
+     },
+     {
+      "study": "matched50",
+      "model": "claude-opus-5-5",
+      "status": "delivered",
+      "sessions": 40
+     },
+     {
+      "study": "matched50",
+      "model": "claude-sonnet-5-5",
+      "status": "delivered",
+      "sessions": 40
+     }
+    ],
+    "attemptsAbove1": [],
+    "observedEfforts": [
+     "low"
+    ],
+    "medianSessionSeconds": {
+     "full667|claude-fable-5-2": 65.0,
+     "full667|claude-haiku-5-5": 59.5,
+     "full667|claude-opus-5-5": 47.0,
+     "full667|claude-sonnet-5-5": 40.0,
+     "matched50|claude-fable-5-2": 207.0,
+     "matched50|claude-haiku-5-5": 116.5,
+     "matched50|claude-opus-5-5": 57.5,
+     "matched50|claude-sonnet-5-5": 124.5
+    }
+   },
+   "audit": {
+    "terminalSessions": 560,
+    "fullEvaluationsAudited": 400,
+    "firstOutputStatus": {
+     "single_write": 433,
+     "single_write_after_review": 7,
+     "first_write_deviation": 7,
+     "first_successful_write_tool_content": 113
+    },
+    "sessionsWithProblems": [],
+    "sessionsWithForbiddenAccess": [
+     "claude-haiku__cypher__RAN5_A"
+    ],
+    "firstWriteDeviations": [
+     "claude-haiku__cypher__RAN2_B",
+     "claude-haiku__sql__RAN5_E",
+     "claude-fable__cypher__RAN2_F",
+     "claude-haiku__cypher__RAN4_F",
+     "claude-haiku__cypher__RAN5_F",
+     "claude-opus-5-5__schema_only__cypher_C",
+     "claude-opus-5-5__schema_domains__cypher_G"
+    ],
+    "firstOutputNeedsReview": [],
+    "incompletePacketExposure": [
+     "claude-opus__sql__RAN1_A",
+     "claude-haiku__sql__RAN1_A",
+     "claude-opus__cypher__RAN1_A",
+     "claude-opus__sql__RAN2_A",
+     "claude-opus__cypher__RAN2_A",
+     "claude-fable__cypher__RAN2_A",
+     "claude-opus__sql__RAN3_A",
+     "claude-haiku__sql__RAN3_A",
+     "claude-opus__cypher__RAN3_A",
+     "claude-opus__sql__RAN4_A",
+     "claude-opus__cypher__RAN4_A",
+     "claude-opus__sql__RAN5_A",
+     "claude-opus__cypher__RAN5_A",
+     "claude-opus__sql__RAN1_B",
+     "claude-opus__cypher__RAN1_B",
+     "claude-haiku__cypher__RAN1_B",
+     "claude-opus__sql__RAN2_B",
+     "claude-opus__cypher__RAN2_B",
+     "claude-fable__cypher__RAN2_B",
+     "claude-opus__sql__RAN3_B",
+     "claude-haiku__sql__RAN3_B",
+     "claude-opus__cypher__RAN3_B",
+     "claude-opus__sql__RAN4_B",
+     "claude-haiku__sql__RAN4_B",
+     "claude-opus__cypher__RAN4_B",
+     "claude-opus__sql__RAN5_B",
+     "claude-opus__cypher__RAN5_B",
+     "claude-opus__sql__RAN1_C",
+     "claude-opus__cypher__RAN1_C",
+     "claude-haiku__cypher__RAN1_C",
+     "claude-opus__sql__RAN2_C",
+     "claude-opus__cypher__RAN2_C",
+     "claude-fable__cypher__RAN2_C",
+     "claude-haiku__cypher__RAN2_C",
+     "claude-opus__sql__RAN3_C",
+     "claude-opus__cypher__RAN3_C",
+     "claude-haiku__cypher__RAN3_C",
+     "claude-opus__sql__RAN4_C",
+     "claude-haiku__sql__RAN4_C",
+     "claude-opus__cypher__RAN4_C",
+     "claude-opus__sql__RAN5_C",
+     "claude-opus__cypher__RAN5_C",
+     "claude-haiku__cypher__RAN5_C",
+     "claude-opus__sql__RAN1_D",
+     "claude-opus__cypher__RAN1_D",
+     "claude-opus__sql__RAN2_D",
+     "claude-opus__cypher__RAN2_D",
+     "claude-fable__cypher__RAN2_D",
+     "claude-opus__sql__RAN3_D",
+     "claude-haiku__sql__RAN3_D",
+     "claude-opus__cypher__RAN3_D",
+     "claude-opus__sql__RAN4_D",
+     "claude-opus__cypher__RAN4_D",
+     "claude-opus__sql__RAN5_D",
+     "claude-opus__cypher__RAN5_D",
+     "claude-haiku__cypher__RAN5_D",
+     "claude-opus__sql__RAN1_E",
+     "claude-opus__cypher__RAN1_E",
+     "claude-opus__sql__RAN2_E",
+     "claude-opus__cypher__RAN2_E",
+     "claude-fable__cypher__RAN2_E",
+     "claude-opus__sql__RAN3_E",
+     "claude-opus__cypher__RAN3_E",
+     "claude-opus__sql__RAN4_E",
+     "claude-opus__cypher__RAN4_E",
+     "claude-opus__sql__RAN5_E",
+     "claude-opus__cypher__RAN5_E",
+     "claude-fable__cypher__RAN5_E",
+     "claude-opus__sql__RAN1_F",
+     "claude-opus__cypher__RAN1_F",
+     "claude-haiku__cypher__RAN1_F",
+     "claude-opus__sql__RAN2_F",
+     "claude-opus__cypher__RAN2_F",
+     "claude-opus__sql__RAN3_F",
+     "claude-opus__cypher__RAN3_F",
+     "claude-haiku__cypher__RAN3_F",
+     "claude-opus__sql__RAN4_F",
+     "claude-opus__cypher__RAN4_F",
+     "claude-opus__sql__RAN5_F",
+     "claude-opus__cypher__RAN5_F",
+     "claude-opus__sql__RAN1_G",
+     "claude-opus__cypher__RAN1_G",
+     "claude-opus__sql__RAN2_G",
+     "claude-opus__cypher__RAN2_G",
+     "claude-fable__cypher__RAN2_G",
+     "claude-opus__sql__RAN3_G",
+     "claude-opus__cypher__RAN3_G",
+     "claude-opus__sql__RAN4_G",
+     "claude-haiku__sql__RAN4_G",
+     "claude-opus__cypher__RAN4_G",
+     "claude-opus__sql__RAN5_G",
+     "claude-opus__cypher__RAN5_G",
+     "claude-opus__sql__RAN1_H",
+     "claude-opus__cypher__RAN1_H",
+     "claude-opus__sql__RAN2_H",
+     "claude-opus__cypher__RAN2_H",
+     "claude-opus__sql__RAN3_H",
+     "claude-haiku__sql__RAN3_H",
+     "claude-opus__cypher__RAN3_H",
+     "claude-opus__sql__RAN4_H",
+     "claude-opus__cypher__RAN4_H",
+     "claude-haiku__cypher__RAN4_H",
+     "claude-opus__sql__RAN5_H",
+     "claude-opus__cypher__RAN5_H",
+     "claude-haiku__cypher__RAN5_H",
+     "claude-opus__sql__RAN1_I",
+     "claude-opus__cypher__RAN1_I",
+     "claude-opus__sql__RAN2_I",
+     "claude-opus__cypher__RAN2_I",
+     "claude-opus__sql__RAN3_I",
+     "claude-opus__cypher__RAN3_I",
+     "claude-opus__sql__RAN4_I",
+     "claude-opus__cypher__RAN4_I",
+     "claude-opus__sql__RAN5_I",
+     "claude-opus__cypher__RAN5_I",
+     "claude-opus__sql__RAN1_J",
+     "claude-opus__cypher__RAN1_J",
+     "claude-opus__sql__RAN2_J",
+     "claude-opus__cypher__RAN2_J",
+     "claude-opus__sql__RAN3_J",
+     "claude-opus__cypher__RAN3_J",
+     "claude-haiku__cypher__RAN3_J",
+     "claude-opus__sql__RAN4_J",
+     "claude-opus__cypher__RAN4_J",
+     "claude-opus__sql__RAN5_J",
+     "claude-haiku__sql__RAN5_J",
+     "claude-opus__cypher__RAN5_J",
+     "claude-opus-5-5__schema_domains__cypher_A",
+     "claude-opus-5-5__schema_only__cypher_B",
+     "claude-opus-5-5__schema_domains__sql_D",
+     "claude-opus-5-5__schema_only__cypher_F",
+     "claude-opus-5-5__schema_domains__cypher_G",
+     "claude-opus-5-5__schema_only__cypher_H",
+     "claude-opus-5-5__schema_domains__cypher_H",
+     "claude-opus-5-5__schema_only__cypher_J",
+     "claude-opus-5-5__schema_domains__cypher_J"
+    ]
+   },
+   "matched50Flags": {
+    "completeInputSessions": 153,
+    "inputDeviationSessions": [
+     "claude-opus-5-5__schema_domains__cypher_A",
+     "claude-opus-5-5__schema_only__cypher_B",
+     "claude-opus-5-5__schema_only__cypher_F",
+     "claude-opus-5-5__schema_domains__cypher_G",
+     "claude-opus-5-5__schema_only__cypher_H",
+     "claude-opus-5-5__schema_only__cypher_J",
+     "claude-opus-5-5__schema_domains__cypher_J"
+    ],
+    "invalidFirstSubmissions": [
+     "claude-haiku-5-5__schema_domains__cypher_B"
+    ],
+    "outputAssemblyDeviationSessions": [
+     "claude-opus-5-5__schema_domains__cypher_G",
+     "claude-opus-5-5__schema_only__cypher_C"
+    ]
+   }
+  },
+  "medium": {
+   "effort": "medium",
+   "full667": {
+    "claude-fable-5-2|cypher": {
+     "exactPct": 60.8,
+     "ci95Pct": [
+      52.7,
+      69.6
+     ],
+     "repeatSdPct": 17.7,
+     "rangePct": [
+      27.9,
+      85.0
+     ],
+     "repetitions": 10,
+     "allPlannedRepeatsComplete": true,
+     "configurationConsistent": true,
+     "failed": 0,
+     "missing": 0,
+     "supplementaryTokensPerItem": 930,
+     "boundRepetitions": 10
+    },
+    "claude-fable-5-2|sql": {
+     "exactPct": 31.5,
+     "ci95Pct": [
+      19.0,
+      45.3
+     ],
+     "repeatSdPct": 5.7,
+     "rangePct": [
+      24.9,
+      42.9
+     ],
+     "repetitions": 10,
+     "allPlannedRepeatsComplete": true,
+     "configurationConsistent": true,
+     "failed": 20,
+     "missing": 0,
+     "supplementaryTokensPerItem": 618,
+     "boundRepetitions": 10
+    },
+    "claude-haiku-5-5|cypher": {
+     "exactPct": 43.9,
+     "ci95Pct": [
+      32.8,
+      56.0
+     ],
+     "repeatSdPct": 12.7,
+     "rangePct": [
+      27.9,
+      58.2
+     ],
+     "repetitions": 10,
+     "allPlannedRepeatsComplete": true,
+     "configurationConsistent": true,
+     "failed": 39,
+     "missing": 0,
+     "supplementaryTokensPerItem": 1497,
+     "boundRepetitions": 10
+    },
+    "claude-haiku-5-5|sql": {
+     "exactPct": 12.6,
+     "ci95Pct": [
+      2.9,
+      24.5
+     ],
+     "repeatSdPct": 0.9,
+     "rangePct": [
+      10.0,
+      12.9
+     ],
+     "repetitions": 10,
+     "allPlannedRepeatsComplete": true,
+     "configurationConsistent": true,
+     "failed": 59,
+     "missing": 0,
+     "supplementaryTokensPerItem": 1187,
+     "boundRepetitions": 8
+    },
+    "claude-opus-5-5|cypher": {
+     "exactPct": 94.6,
+     "ci95Pct": [
+      92.9,
+      96.3
+     ],
+     "repeatSdPct": 9.5,
+     "rangePct": [
+      72.6,
+      100.0
+     ],
+     "repetitions": 10,
+     "allPlannedRepeatsComplete": true,
+     "configurationConsistent": true,
+     "failed": 0,
+     "missing": 0,
+     "supplementaryTokensPerItem": 891,
+     "boundRepetitions": 10
+    },
+    "claude-opus-5-5|sql": {
+     "exactPct": 31.3,
+     "ci95Pct": [
+      21.2,
+      42.6
+     ],
+     "repeatSdPct": 12.3,
+     "rangePct": [
+      12.9,
+      51.9
+     ],
+     "repetitions": 10,
+     "allPlannedRepeatsComplete": true,
+     "configurationConsistent": true,
+     "failed": 139,
+     "missing": 0,
+     "supplementaryTokensPerItem": 489,
+     "boundRepetitions": 10
+    },
+    "claude-sonnet-5-5|cypher": {
+     "exactPct": 97.9,
+     "ci95Pct": [
+      94.9,
+      100.0
+     ],
+     "repeatSdPct": 2.4,
+     "rangePct": [
+      93.9,
+      100.0
+     ],
+     "repetitions": 10,
+     "allPlannedRepeatsComplete": true,
+     "configurationConsistent": true,
+     "failed": 0,
+     "missing": 0,
+     "supplementaryTokensPerItem": 904,
+     "boundRepetitions": 10
+    },
+    "claude-sonnet-5-5|sql": {
+     "exactPct": 51.7,
+     "ci95Pct": [
+      42.1,
+      62.4
+     ],
+     "repeatSdPct": 15.4,
+     "rangePct": [
+      27.9,
+      85.0
+     ],
+     "repetitions": 10,
+     "allPlannedRepeatsComplete": true,
+     "configurationConsistent": true,
+     "failed": 0,
+     "missing": 0,
+     "supplementaryTokensPerItem": 677,
+     "boundRepetitions": 10
+    }
+   },
+   "matched50": {
+    "claude-fable-5-2|cypher|schema_domains": {
+     "repetitions": 10,
+     "meanExact": 48.5,
+     "meanExactControlled": 48.5,
+     "controlledRepetitions": 10,
+     "perRepetition": {
+      "A": 50,
+      "B": 50,
+      "C": 45,
+      "D": 45,
+      "E": 45,
+      "F": 50,
+      "G": 50,
+      "H": 50,
+      "I": 50,
+      "J": 50
+     }
+    },
+    "claude-fable-5-2|cypher|schema_only": {
+     "repetitions": 10,
+     "meanExact": 24.5,
+     "meanExactControlled": 24.5,
+     "controlledRepetitions": 10,
+     "perRepetition": {
+      "A": 45,
+      "B": 50,
+      "C": 10,
+      "D": 10,
+      "E": 10,
+      "F": 45,
+      "G": 10,
+      "H": 10,
+      "I": 45,
+      "J": 10
+     }
+    },
+    "claude-fable-5-2|sql|schema_domains": {
+     "repetitions": 10,
+     "meanExact": 50,
+     "meanExactControlled": 50,
+     "controlledRepetitions": 10,
+     "perRepetition": {
+      "A": 50,
+      "B": 50,
+      "C": 50,
+      "D": 50,
+      "E": 50,
+      "F": 50,
+      "G": 50,
+      "H": 50,
+      "I": 50,
+      "J": 50
+     }
+    },
+    "claude-fable-5-2|sql|schema_only": {
+     "repetitions": 10,
+     "meanExact": 10,
+     "meanExactControlled": 10,
+     "controlledRepetitions": 10,
+     "perRepetition": {
+      "A": 10,
+      "B": 10,
+      "C": 10,
+      "D": 10,
+      "E": 10,
+      "F": 10,
+      "G": 10,
+      "H": 10,
+      "I": 10,
+      "J": 10
+     }
+    },
+    "claude-haiku-5-5|cypher|schema_domains": {
+     "repetitions": 10,
+     "meanExact": 44.9,
+     "meanExactControlled": 49.9,
+     "controlledRepetitions": 9,
+     "perRepetition": {
+      "A": 50,
+      "B": 50,
+      "C": 50,
+      "D": 49,
+      "E": 0,
+      "F": 50,
+      "G": 50,
+      "H": 50,
+      "I": 50,
+      "J": 50
+     }
+    },
+    "claude-haiku-5-5|cypher|schema_only": {
+     "repetitions": 10,
+     "meanExact": 12.3,
+     "meanExactControlled": 13.7,
+     "controlledRepetitions": 9,
+     "perRepetition": {
+      "A": 10,
+      "B": 10,
+      "C": 0,
+      "D": 10,
+      "E": 10,
+      "F": 10,
+      "G": 10,
+      "H": 10,
+      "I": 43,
+      "J": 10
+     }
+    },
+    "claude-haiku-5-5|sql|schema_domains": {
+     "repetitions": 10,
+     "meanExact": 42.6,
+     "meanExactControlled": 42.6,
+     "controlledRepetitions": 10,
+     "perRepetition": {
+      "A": 50,
+      "B": 50,
+      "C": 49,
+      "D": 50,
+      "E": 23,
+      "F": 45,
+      "G": 50,
+      "H": 50,
+      "I": 50,
+      "J": 9
+     }
+    },
+    "claude-haiku-5-5|sql|schema_only": {
+     "repetitions": 10,
+     "meanExact": 10,
+     "meanExactControlled": 11.1,
+     "controlledRepetitions": 9,
+     "perRepetition": {
+      "A": 5,
+      "B": 50,
+      "C": 0,
+      "D": 5,
+      "E": 5,
+      "F": 5,
+      "G": 10,
+      "H": 5,
+      "I": 5,
+      "J": 10
+     }
+    },
+    "claude-opus-5-5|cypher|schema_domains": {
+     "repetitions": 10,
+     "meanExact": 47.1,
+     "meanExactControlled": 47.1,
+     "controlledRepetitions": 10,
+     "perRepetition": {
+      "A": 43,
+      "B": 45,
+      "C": 43,
+      "D": 50,
+      "E": 50,
+      "F": 50,
+      "G": 45,
+      "H": 45,
+      "I": 50,
+      "J": 50
+     }
+    },
+    "claude-opus-5-5|cypher|schema_only": {
+     "repetitions": 10,
+     "meanExact": 17.7,
+     "meanExactControlled": 10,
+     "controlledRepetitions": 7,
+     "perRepetition": {
+      "A": 10,
+      "B": 10,
+      "C": 10,
+      "D": 10,
+      "E": 10,
+      "F": 10,
+      "G": 10,
+      "H": 50,
+      "I": 10,
+      "J": 47
+     }
+    },
+    "claude-opus-5-5|sql|schema_domains": {
+     "repetitions": 10,
+     "meanExact": 42.2,
+     "meanExactControlled": 42.2,
+     "controlledRepetitions": 10,
+     "perRepetition": {
+      "A": 50,
+      "B": 50,
+      "C": 25,
+      "D": 50,
+      "E": 29,
+      "F": 50,
+      "G": 20,
+      "H": 50,
+      "I": 50,
+      "J": 48
+     }
+    },
+    "claude-opus-5-5|sql|schema_only": {
+     "repetitions": 10,
+     "meanExact": 13.5,
+     "meanExactControlled": 13.5,
+     "controlledRepetitions": 10,
+     "perRepetition": {
+      "A": 6,
+      "B": 10,
+      "C": 6,
+      "D": 10,
+      "E": 10,
+      "F": 10,
+      "G": 6,
+      "H": 17,
+      "I": 10,
+      "J": 50
+     }
+    },
+    "claude-sonnet-5-5|cypher|schema_domains": {
+     "repetitions": 10,
+     "meanExact": 50,
+     "meanExactControlled": 50,
+     "controlledRepetitions": 10,
+     "perRepetition": {
+      "A": 50,
+      "B": 50,
+      "C": 50,
+      "D": 50,
+      "E": 50,
+      "F": 50,
+      "G": 50,
+      "H": 50,
+      "I": 50,
+      "J": 50
+     }
+    },
+    "claude-sonnet-5-5|cypher|schema_only": {
+     "repetitions": 10,
+     "meanExact": 14,
+     "meanExactControlled": 14,
+     "controlledRepetitions": 10,
+     "perRepetition": {
+      "A": 10,
+      "B": 10,
+      "C": 10,
+      "D": 10,
+      "E": 10,
+      "F": 50,
+      "G": 10,
+      "H": 10,
+      "I": 10,
+      "J": 10
+     }
+    },
+    "claude-sonnet-5-5|sql|schema_domains": {
+     "repetitions": 10,
+     "meanExact": 50,
+     "meanExactControlled": 50,
+     "controlledRepetitions": 10,
+     "perRepetition": {
+      "A": 50,
+      "B": 50,
+      "C": 50,
+      "D": 50,
+      "E": 50,
+      "F": 50,
+      "G": 50,
+      "H": 50,
+      "I": 50,
+      "J": 50
+     }
+    },
+    "claude-sonnet-5-5|sql|schema_only": {
+     "repetitions": 10,
+     "meanExact": 10,
+     "meanExactControlled": 10,
+     "controlledRepetitions": 10,
+     "perRepetition": {
+      "A": 10,
+      "B": 10,
+      "C": 10,
+      "D": 10,
+      "E": 10,
+      "F": 10,
+      "G": 10,
+      "H": 10,
+      "I": 10,
+      "J": 10
+     }
+    }
+   },
+   "delivery": {
+    "status": [
+     {
+      "study": "full667",
+      "model": "claude-fable-5-2",
+      "status": "delivered",
+      "sessions": 100
+     },
+     {
+      "study": "full667",
+      "model": "claude-haiku-5-5",
+      "status": "delivered",
+      "sessions": 100
+     },
+     {
+      "study": "full667",
+      "model": "claude-opus-5-5",
+      "status": "delivered",
+      "sessions": 100
+     },
+     {
+      "study": "full667",
+      "model": "claude-sonnet-5-5",
+      "status": "delivered",
+      "sessions": 100
+     },
+     {
+      "study": "matched50",
+      "model": "claude-fable-5-2",
+      "status": "delivered",
+      "sessions": 40
+     },
+     {
+      "study": "matched50",
+      "model": "claude-haiku-5-5",
+      "status": "delivered",
+      "sessions": 40
+     },
+     {
+      "study": "matched50",
+      "model": "claude-opus-5-5",
+      "status": "delivered",
+      "sessions": 40
+     },
+     {
+      "study": "matched50",
+      "model": "claude-sonnet-5-5",
+      "status": "delivered",
+      "sessions": 40
+     }
+    ],
+    "attemptsAbove1": [],
+    "observedEfforts": [
+     "medium"
+    ],
+    "medianSessionSeconds": {
+     "full667|claude-fable-5-2": 73.0,
+     "full667|claude-haiku-5-5": 76.0,
+     "full667|claude-opus-5-5": 74.0,
+     "full667|claude-sonnet-5-5": 56.0,
+     "matched50|claude-fable-5-2": 220.0,
+     "matched50|claude-haiku-5-5": 142.0,
+     "matched50|claude-opus-5-5": 112.0,
+     "matched50|claude-sonnet-5-5": 149.0
+    }
+   },
+   "audit": {
+    "terminalSessions": 560,
+    "fullEvaluationsAudited": 400,
+    "firstOutputStatus": {
+     "single_write": 423,
+     "single_write_after_review": 6,
+     "identical_rewrite": 7,
+     "first_write_deviation": 3,
+     "first_successful_write_tool_content": 121
+    },
+    "sessionsWithProblems": [],
+    "sessionsWithForbiddenAccess": [],
+    "firstWriteDeviations": [
+     "claude-haiku__sql__RAN5_B",
+     "claude-haiku__sql__RAN4_J",
+     "claude-opus-5-5__schema_only__cypher_J"
+    ],
+    "firstOutputNeedsReview": [],
+    "incompletePacketExposure": [
+     "claude-opus__sql__RAN1_A",
+     "claude-opus__cypher__RAN1_A",
+     "claude-opus__sql__RAN2_A",
+     "claude-opus__cypher__RAN2_A",
+     "claude-opus__sql__RAN3_A",
+     "claude-opus__cypher__RAN3_A",
+     "claude-opus__sql__RAN4_A",
+     "claude-opus__cypher__RAN4_A",
+     "claude-opus__sql__RAN5_A",
+     "claude-opus__cypher__RAN5_A",
+     "claude-opus__sql__RAN1_B",
+     "claude-opus__cypher__RAN1_B",
+     "claude-opus__sql__RAN2_B",
+     "claude-opus__cypher__RAN2_B",
+     "claude-opus__sql__RAN3_B",
+     "claude-opus__cypher__RAN3_B",
+     "claude-opus__sql__RAN4_B",
+     "claude-opus__cypher__RAN4_B",
+     "claude-opus__sql__RAN5_B",
+     "claude-opus__cypher__RAN5_B",
+     "claude-opus__sql__RAN1_C",
+     "claude-opus__cypher__RAN1_C",
+     "claude-opus__sql__RAN2_C",
+     "claude-opus__cypher__RAN2_C",
+     "claude-opus__sql__RAN3_C",
+     "claude-opus__cypher__RAN3_C",
+     "claude-opus__sql__RAN4_C",
+     "claude-opus__cypher__RAN4_C",
+     "claude-opus__sql__RAN5_C",
+     "claude-opus__cypher__RAN5_C",
+     "claude-opus__sql__RAN1_D",
+     "claude-opus__cypher__RAN1_D",
+     "claude-opus__sql__RAN2_D",
+     "claude-opus__cypher__RAN2_D",
+     "claude-opus__sql__RAN3_D",
+     "claude-opus__cypher__RAN3_D",
+     "claude-haiku__cypher__RAN3_D",
+     "claude-opus__sql__RAN4_D",
+     "claude-opus__cypher__RAN4_D",
+     "claude-opus__sql__RAN5_D",
+     "claude-opus__cypher__RAN5_D",
+     "claude-opus__sql__RAN1_E",
+     "claude-opus__cypher__RAN1_E",
+     "claude-opus__sql__RAN2_E",
+     "claude-opus__cypher__RAN2_E",
+     "claude-opus__sql__RAN3_E",
+     "claude-opus__cypher__RAN3_E",
+     "claude-opus__sql__RAN4_E",
+     "claude-opus__cypher__RAN4_E",
+     "claude-sonnet__cypher__RAN4_E",
+     "claude-opus__sql__RAN5_E",
+     "claude-opus__cypher__RAN5_E",
+     "claude-haiku__cypher__RAN5_E",
+     "claude-opus__sql__RAN1_F",
+     "claude-opus__cypher__RAN1_F",
+     "claude-opus__sql__RAN2_F",
+     "claude-opus__cypher__RAN2_F",
+     "claude-opus__sql__RAN3_F",
+     "claude-opus__cypher__RAN3_F",
+     "claude-haiku__cypher__RAN3_F",
+     "claude-opus__sql__RAN4_F",
+     "claude-opus__cypher__RAN4_F",
+     "claude-opus__sql__RAN5_F",
+     "claude-opus__cypher__RAN5_F",
+     "claude-haiku__cypher__RAN5_F",
+     "claude-opus__sql__RAN1_G",
+     "claude-opus__cypher__RAN1_G",
+     "claude-fable__cypher__RAN1_G",
+     "claude-opus__sql__RAN2_G",
+     "claude-opus__cypher__RAN2_G",
+     "claude-opus__sql__RAN3_G",
+     "claude-opus__cypher__RAN3_G",
+     "claude-opus__sql__RAN4_G",
+     "claude-opus__cypher__RAN4_G",
+     "claude-opus__sql__RAN5_G",
+     "claude-opus__cypher__RAN5_G",
+     "claude-haiku__cypher__RAN5_G",
+     "claude-opus__sql__RAN1_H",
+     "claude-opus__cypher__RAN1_H",
+     "claude-opus__sql__RAN2_H",
+     "claude-opus__cypher__RAN2_H",
+     "claude-fable__cypher__RAN2_H",
+     "claude-opus__sql__RAN3_H",
+     "claude-opus__cypher__RAN3_H",
+     "claude-opus__sql__RAN4_H",
+     "claude-opus__cypher__RAN4_H",
+     "claude-opus__sql__RAN5_H",
+     "claude-opus__cypher__RAN5_H",
+     "claude-opus__sql__RAN1_I",
+     "claude-opus__cypher__RAN1_I",
+     "claude-opus__sql__RAN2_I",
+     "claude-opus__cypher__RAN2_I",
+     "claude-opus__sql__RAN3_I",
+     "claude-opus__cypher__RAN3_I",
+     "claude-opus__sql__RAN4_I",
+     "claude-opus__cypher__RAN4_I",
+     "claude-opus__sql__RAN5_I",
+     "claude-opus__cypher__RAN5_I",
+     "claude-opus__sql__RAN1_J",
+     "claude-opus__cypher__RAN1_J",
+     "claude-opus__sql__RAN2_J",
+     "claude-opus__cypher__RAN2_J",
+     "claude-opus__sql__RAN3_J",
+     "claude-opus__cypher__RAN3_J",
+     "claude-opus__sql__RAN4_J",
+     "claude-haiku__sql__RAN4_J",
+     "claude-opus__cypher__RAN4_J",
+     "claude-opus__sql__RAN5_J",
+     "claude-haiku__sql__RAN5_J",
+     "claude-opus__cypher__RAN5_J",
+     "claude-opus-5-5__schema_only__cypher_E",
+     "claude-opus-5-5__schema_only__cypher_H",
+     "claude-opus-5-5__schema_only__cypher_I",
+     "claude-opus-5-5__schema_only__cypher_J"
+    ]
+   },
+   "matched50Flags": {
+    "completeInputSessions": 157,
+    "inputDeviationSessions": [
+     "claude-opus-5-5__schema_only__cypher_E",
+     "claude-opus-5-5__schema_only__cypher_H",
+     "claude-opus-5-5__schema_only__cypher_J"
+    ],
+    "invalidFirstSubmissions": [
+     "claude-haiku-5-5__schema_only__sql_C",
+     "claude-haiku-5-5__schema_only__cypher_C",
+     "claude-haiku-5-5__schema_domains__cypher_E"
+    ],
+    "outputAssemblyDeviationSessions": [
+     "claude-opus-5-5__schema_only__cypher_J"
+    ]
+   }
+  },
+  "high": {
+   "effort": "high",
+   "full667": {
+    "claude-fable-5-2|cypher": {
+     "exactPct": 82.7,
+     "ci95Pct": [
+      76.3,
+      88.8
+     ],
+     "repeatSdPct": 15.3,
+     "rangePct": [
+      55.0,
+      99.9
+     ],
+     "repetitions": 10,
+     "allPlannedRepeatsComplete": true,
+     "configurationConsistent": true,
+     "failed": 0,
+     "missing": 0,
+     "supplementaryTokensPerItem": 1641,
+     "boundRepetitions": 8
+    },
+    "claude-fable-5-2|sql": {
+     "exactPct": 67.9,
+     "ci95Pct": [
+      59.6,
+      76.2
+     ],
+     "repeatSdPct": 15.7,
+     "rangePct": [
+      40.3,
+      85.3
+     ],
+     "repetitions": 10,
+     "allPlannedRepeatsComplete": true,
+     "configurationConsistent": true,
+     "failed": 0,
+     "missing": 0,
+     "supplementaryTokensPerItem": 1104,
+     "boundRepetitions": 9
+    },
+    "claude-haiku-5-5|cypher": {
+     "exactPct": 35.8,
+     "ci95Pct": [
+      24.1,
+      48.7
+     ],
+     "repeatSdPct": 9.0,
+     "rangePct": [
+      24.9,
+      52.3
+     ],
+     "repetitions": 10,
+     "allPlannedRepeatsComplete": true,
+     "configurationConsistent": true,
+     "failed": 0,
+     "missing": 0,
+     "supplementaryTokensPerItem": 1922,
+     "boundRepetitions": 10
+    },
+    "claude-haiku-5-5|sql": {
+     "exactPct": 16.7,
+     "ci95Pct": [
+      7.0,
+      28.5
+     ],
+     "repeatSdPct": 7.4,
+     "rangePct": [
+      12.9,
+      30.6
+     ],
+     "repetitions": 10,
+     "allPlannedRepeatsComplete": true,
+     "configurationConsistent": true,
+     "failed": 33,
+     "missing": 0,
+     "supplementaryTokensPerItem": 1698,
+     "boundRepetitions": 10
+    },
+    "claude-opus-5-5|cypher": {
+     "exactPct": 92.0,
+     "ci95Pct": [
+      88.2,
+      95.5
+     ],
+     "repeatSdPct": 13.4,
+     "rangePct": [
+      61.3,
+      100.0
+     ],
+     "repetitions": 10,
+     "allPlannedRepeatsComplete": true,
+     "configurationConsistent": true,
+     "failed": 100,
+     "missing": 0,
+     "supplementaryTokensPerItem": 1384,
+     "boundRepetitions": 9
+    },
+    "claude-opus-5-5|sql": {
+     "exactPct": 41.1,
+     "ci95Pct": [
+      31.5,
+      51.5
+     ],
+     "repeatSdPct": 13.6,
+     "rangePct": [
+      12.9,
+      58.2
+     ],
+     "repetitions": 10,
+     "allPlannedRepeatsComplete": true,
+     "configurationConsistent": true,
+     "failed": 20,
+     "missing": 0,
+     "supplementaryTokensPerItem": 764,
+     "boundRepetitions": 10
+    },
+    "claude-sonnet-5-5|cypher": {
+     "exactPct": 98.5,
+     "ci95Pct": [
+      96.3,
+      100.0
+     ],
+     "repeatSdPct": 1.6,
+     "rangePct": [
+      97.0,
+      100.0
+     ],
+     "repetitions": 10,
+     "allPlannedRepeatsComplete": true,
+     "configurationConsistent": true,
+     "failed": 0,
+     "missing": 0,
+     "supplementaryTokensPerItem": 1079,
+     "boundRepetitions": 10
+    },
+    "claude-sonnet-5-5|sql": {
+     "exactPct": 58.0,
+     "ci95Pct": [
+      50.0,
+      66.9
+     ],
+     "repeatSdPct": 12.2,
+     "rangePct": [
+      40.3,
+      72.6
+     ],
+     "repetitions": 10,
+     "allPlannedRepeatsComplete": true,
+     "configurationConsistent": true,
+     "failed": 39,
+     "missing": 0,
+     "supplementaryTokensPerItem": 800,
+     "boundRepetitions": 10
+    }
+   },
+   "matched50": {
+    "claude-fable-5-2|cypher|schema_domains": {
+     "repetitions": 10,
+     "meanExact": 49.5,
+     "meanExactControlled": 49.5,
+     "controlledRepetitions": 10,
+     "perRepetition": {
+      "A": 50,
+      "B": 50,
+      "C": 50,
+      "D": 50,
+      "E": 50,
+      "F": 50,
+      "G": 50,
+      "H": 50,
+      "I": 50,
+      "J": 45
+     }
+    },
+    "claude-fable-5-2|cypher|schema_only": {
+     "repetitions": 10,
+     "meanExact": 34,
+     "meanExactControlled": 34,
+     "controlledRepetitions": 10,
+     "perRepetition": {
+      "A": 10,
+      "B": 50,
+      "C": 50,
+      "D": 10,
+      "E": 50,
+      "F": 10,
+      "G": 50,
+      "H": 10,
+      "I": 50,
+      "J": 50
+     }
+    },
+    "claude-fable-5-2|sql|schema_domains": {
+     "repetitions": 10,
+     "meanExact": 50,
+     "meanExactControlled": 50,
+     "controlledRepetitions": 10,
+     "perRepetition": {
+      "A": 50,
+      "B": 50,
+      "C": 50,
+      "D": 50,
+      "E": 50,
+      "F": 50,
+      "G": 50,
+      "H": 50,
+      "I": 50,
+      "J": 50
+     }
+    },
+    "claude-fable-5-2|sql|schema_only": {
+     "repetitions": 10,
+     "meanExact": 38,
+     "meanExactControlled": 38,
+     "controlledRepetitions": 10,
+     "perRepetition": {
+      "A": 10,
+      "B": 10,
+      "C": 50,
+      "D": 50,
+      "E": 50,
+      "F": 10,
+      "G": 50,
+      "H": 50,
+      "I": 50,
+      "J": 50
+     }
+    },
+    "claude-haiku-5-5|cypher|schema_domains": {
+     "repetitions": 10,
+     "meanExact": 50,
+     "meanExactControlled": 50,
+     "controlledRepetitions": 10,
+     "perRepetition": {
+      "A": 50,
+      "B": 50,
+      "C": 50,
+      "D": 50,
+      "E": 50,
+      "F": 50,
+      "G": 50,
+      "H": 50,
+      "I": 50,
+      "J": 50
+     }
+    },
+    "claude-haiku-5-5|cypher|schema_only": {
+     "repetitions": 10,
+     "meanExact": 10,
+     "meanExactControlled": 10,
+     "controlledRepetitions": 10,
+     "perRepetition": {
+      "A": 10,
+      "B": 10,
+      "C": 10,
+      "D": 10,
+      "E": 10,
+      "F": 10,
+      "G": 10,
+      "H": 10,
+      "I": 10,
+      "J": 10
+     }
+    },
+    "claude-haiku-5-5|sql|schema_domains": {
+     "repetitions": 10,
+     "meanExact": 45.5,
+     "meanExactControlled": 45.5,
+     "controlledRepetitions": 10,
+     "perRepetition": {
+      "A": 5,
+      "B": 50,
+      "C": 50,
+      "D": 50,
+      "E": 50,
+      "F": 50,
+      "G": 50,
+      "H": 50,
+      "I": 50,
+      "J": 50
+     }
+    },
+    "claude-haiku-5-5|sql|schema_only": {
+     "repetitions": 10,
+     "meanExact": 9.8,
+     "meanExactControlled": 9.8,
+     "controlledRepetitions": 10,
+     "perRepetition": {
+      "A": 10,
+      "B": 5,
+      "C": 10,
+      "D": 5,
+      "E": 5,
+      "F": 10,
+      "G": 10,
+      "H": 10,
+      "I": 10,
+      "J": 23
+     }
+    },
+    "claude-opus-5-5|cypher|schema_domains": {
+     "repetitions": 10,
+     "meanExact": 45.5,
+     "meanExactControlled": 45.5,
+     "controlledRepetitions": 10,
+     "perRepetition": {
+      "A": 45,
+      "B": 45,
+      "C": 45,
+      "D": 45,
+      "E": 50,
+      "F": 45,
+      "G": 45,
+      "H": 45,
+      "I": 45,
+      "J": 45
+     }
+    },
+    "claude-opus-5-5|cypher|schema_only": {
+     "repetitions": 10,
+     "meanExact": 21,
+     "meanExactControlled": 21,
+     "controlledRepetitions": 10,
+     "perRepetition": {
+      "A": 10,
+      "B": 45,
+      "C": 10,
+      "D": 10,
+      "E": 50,
+      "F": 10,
+      "G": 45,
+      "H": 10,
+      "I": 10,
+      "J": 10
+     }
+    },
+    "claude-opus-5-5|sql|schema_domains": {
+     "repetitions": 10,
+     "meanExact": 49.5,
+     "meanExactControlled": 49.5,
+     "controlledRepetitions": 10,
+     "perRepetition": {
+      "A": 50,
+      "B": 50,
+      "C": 50,
+      "D": 50,
+      "E": 50,
+      "F": 50,
+      "G": 50,
+      "H": 45,
+      "I": 50,
+      "J": 50
+     }
+    },
+    "claude-opus-5-5|sql|schema_only": {
+     "repetitions": 10,
+     "meanExact": 11.1,
+     "meanExactControlled": 11.1,
+     "controlledRepetitions": 10,
+     "perRepetition": {
+      "A": 29,
+      "B": 6,
+      "C": 6,
+      "D": 10,
+      "E": 10,
+      "F": 10,
+      "G": 10,
+      "H": 10,
+      "I": 10,
+      "J": 10
+     }
+    },
+    "claude-sonnet-5-5|cypher|schema_domains": {
+     "repetitions": 10,
+     "meanExact": 50,
+     "meanExactControlled": 50,
+     "controlledRepetitions": 10,
+     "perRepetition": {
+      "A": 50,
+      "B": 50,
+      "C": 50,
+      "D": 50,
+      "E": 50,
+      "F": 50,
+      "G": 50,
+      "H": 50,
+      "I": 50,
+      "J": 50
+     }
+    },
+    "claude-sonnet-5-5|cypher|schema_only": {
+     "repetitions": 10,
+     "meanExact": 18,
+     "meanExactControlled": 18,
+     "controlledRepetitions": 10,
+     "perRepetition": {
+      "A": 50,
+      "B": 10,
+      "C": 10,
+      "D": 10,
+      "E": 10,
+      "F": 10,
+      "G": 10,
+      "H": 50,
+      "I": 10,
+      "J": 10
+     }
+    },
+    "claude-sonnet-5-5|sql|schema_domains": {
+     "repetitions": 10,
+     "meanExact": 50,
+     "meanExactControlled": 50,
+     "controlledRepetitions": 10,
+     "perRepetition": {
+      "A": 50,
+      "B": 50,
+      "C": 50,
+      "D": 50,
+      "E": 50,
+      "F": 50,
+      "G": 50,
+      "H": 50,
+      "I": 50,
+      "J": 50
+     }
+    },
+    "claude-sonnet-5-5|sql|schema_only": {
+     "repetitions": 10,
+     "meanExact": 10,
+     "meanExactControlled": 10,
+     "controlledRepetitions": 10,
+     "perRepetition": {
+      "A": 10,
+      "B": 10,
+      "C": 10,
+      "D": 10,
+      "E": 10,
+      "F": 10,
+      "G": 10,
+      "H": 10,
+      "I": 10,
+      "J": 10
+     }
+    }
+   },
+   "delivery": {
+    "status": [
+     {
+      "study": "full667",
+      "model": "claude-fable-5-2",
+      "status": "delivered",
+      "sessions": 100
+     },
+     {
+      "study": "full667",
+      "model": "claude-haiku-5-5",
+      "status": "delivered",
+      "sessions": 100
+     },
+     {
+      "study": "full667",
+      "model": "claude-opus-5-5",
+      "status": "delivered",
+      "sessions": 100
+     },
+     {
+      "study": "full667",
+      "model": "claude-sonnet-5-5",
+      "status": "delivered",
+      "sessions": 100
+     },
+     {
+      "study": "matched50",
+      "model": "claude-fable-5-2",
+      "status": "delivered",
+      "sessions": 40
+     },
+     {
+      "study": "matched50",
+      "model": "claude-haiku-5-5",
+      "status": "delivered",
+      "sessions": 40
+     },
+     {
+      "study": "matched50",
+      "model": "claude-opus-5-5",
+      "status": "delivered",
+      "sessions": 40
+     },
+     {
+      "study": "matched50",
+      "model": "claude-sonnet-5-5",
+      "status": "delivered",
+      "sessions": 40
+     }
+    ],
+    "attemptsAbove1": [
+     "claude-fable__cypher__RAN2_F",
+     "claude-fable__cypher__RAN3_F",
+     "claude-fable__sql__RAN2_F",
+     "claude-fable__sql__RAN4_F"
+    ],
+    "observedEfforts": [
+     "high"
+    ],
+    "medianSessionSeconds": {
+     "full667|claude-fable-5-2": 340.0,
+     "full667|claude-haiku-5-5": 113.5,
+     "full667|claude-opus-5-5": 129.0,
+     "full667|claude-sonnet-5-5": 76.0,
+     "matched50|claude-fable-5-2": 458.5,
+     "matched50|claude-haiku-5-5": 188.5,
+     "matched50|claude-opus-5-5": 250.5,
+     "matched50|claude-sonnet-5-5": 180.5
+    }
+   },
+   "audit": {
+    "terminalSessions": 560,
+    "fullEvaluationsAudited": 400,
+    "firstOutputStatus": {
+     "single_write": 322,
+     "identical_rewrite_after_review": 70,
+     "single_write_after_review": 29,
+     "first_write_deviation": 1,
+     "identical_rewrite": 6,
+     "first_successful_write_tool_content": 132
+    },
+    "sessionsWithProblems": [],
+    "sessionsWithForbiddenAccess": [
+     "claude-haiku__cypher__RAN2_A",
+     "claude-haiku__sql__RAN3_I",
+     "claude-haiku__cypher__RAN5_J"
+    ],
+    "firstWriteDeviations": [
+     "claude-opus__cypher__RAN1_C"
+    ],
+    "firstOutputNeedsReview": [],
+    "incompletePacketExposure": [
+     "claude-opus__sql__RAN1_A",
+     "claude-opus__cypher__RAN1_A",
+     "claude-opus__sql__RAN2_A",
+     "claude-opus__cypher__RAN2_A",
+     "claude-opus__sql__RAN3_A",
+     "claude-opus__cypher__RAN3_A",
+     "claude-opus__sql__RAN4_A",
+     "claude-opus__cypher__RAN4_A",
+     "claude-opus__sql__RAN5_A",
+     "claude-opus__cypher__RAN5_A",
+     "claude-opus__sql__RAN1_B",
+     "claude-opus__cypher__RAN1_B",
+     "claude-opus__sql__RAN2_B",
+     "claude-opus__cypher__RAN2_B",
+     "claude-opus__sql__RAN3_B",
+     "claude-opus__cypher__RAN3_B",
+     "claude-opus__sql__RAN4_B",
+     "claude-opus__cypher__RAN4_B",
+     "claude-opus__sql__RAN5_B",
+     "claude-opus__cypher__RAN5_B",
+     "claude-opus__sql__RAN1_C",
+     "claude-opus__cypher__RAN1_C",
+     "claude-opus__sql__RAN2_C",
+     "claude-opus__cypher__RAN2_C",
+     "claude-haiku__cypher__RAN2_C",
+     "claude-opus__sql__RAN3_C",
+     "claude-opus__cypher__RAN3_C",
+     "claude-opus__sql__RAN4_C",
+     "claude-opus__cypher__RAN4_C",
+     "claude-opus__sql__RAN5_C",
+     "claude-opus__cypher__RAN5_C",
+     "claude-opus__sql__RAN1_D",
+     "claude-opus__cypher__RAN1_D",
+     "claude-opus__sql__RAN2_D",
+     "claude-haiku__sql__RAN2_D",
+     "claude-opus__cypher__RAN2_D",
+     "claude-opus__sql__RAN3_D",
+     "claude-opus__cypher__RAN3_D",
+     "claude-opus__sql__RAN4_D",
+     "claude-opus__cypher__RAN4_D",
+     "claude-opus__sql__RAN5_D",
+     "claude-opus__cypher__RAN5_D",
+     "claude-opus__sql__RAN1_E",
+     "claude-haiku__sql__RAN1_E",
+     "claude-opus__cypher__RAN1_E",
+     "claude-opus__sql__RAN2_E",
+     "claude-opus__cypher__RAN2_E",
+     "claude-opus__sql__RAN3_E",
+     "claude-opus__cypher__RAN3_E",
+     "claude-opus__sql__RAN4_E",
+     "claude-opus__cypher__RAN4_E",
+     "claude-opus__sql__RAN5_E",
+     "claude-haiku__sql__RAN5_E",
+     "claude-opus__cypher__RAN5_E",
+     "claude-opus__sql__RAN1_F",
+     "claude-opus__cypher__RAN1_F",
+     "claude-opus__sql__RAN2_F",
+     "claude-opus__cypher__RAN2_F",
+     "claude-opus__sql__RAN3_F",
+     "claude-opus__cypher__RAN3_F",
+     "claude-opus__sql__RAN4_F",
+     "claude-opus__cypher__RAN4_F",
+     "claude-opus__sql__RAN5_F",
+     "claude-opus__cypher__RAN5_F",
+     "claude-haiku__cypher__RAN5_F",
+     "claude-opus__sql__RAN1_G",
+     "claude-opus__cypher__RAN1_G",
+     "claude-opus__sql__RAN2_G",
+     "claude-opus__cypher__RAN2_G",
+     "claude-opus__sql__RAN3_G",
+     "claude-opus__cypher__RAN3_G",
+     "claude-opus__sql__RAN4_G",
+     "claude-opus__cypher__RAN4_G",
+     "claude-opus__sql__RAN5_G",
+     "claude-opus__cypher__RAN5_G",
+     "claude-opus__sql__RAN1_H",
+     "claude-opus__cypher__RAN1_H",
+     "claude-opus__sql__RAN2_H",
+     "claude-opus__cypher__RAN2_H",
+     "claude-opus__sql__RAN3_H",
+     "claude-opus__cypher__RAN3_H",
+     "claude-haiku__cypher__RAN3_H",
+     "claude-opus__sql__RAN4_H",
+     "claude-opus__cypher__RAN4_H",
+     "claude-opus__sql__RAN5_H",
+     "claude-opus__cypher__RAN5_H",
+     "claude-opus__sql__RAN1_I",
+     "claude-opus__cypher__RAN1_I",
+     "claude-haiku__cypher__RAN1_I",
+     "claude-opus__sql__RAN2_I",
+     "claude-opus__cypher__RAN2_I",
+     "claude-opus__sql__RAN3_I",
+     "claude-opus__cypher__RAN3_I",
+     "claude-opus__sql__RAN4_I",
+     "claude-opus__cypher__RAN4_I",
+     "claude-opus__sql__RAN5_I",
+     "claude-opus__cypher__RAN5_I",
+     "claude-opus__sql__RAN1_J",
+     "claude-opus__sql__RAN2_J",
+     "claude-opus__cypher__RAN2_J",
+     "claude-opus__sql__RAN3_J",
+     "claude-haiku__sql__RAN3_J",
+     "claude-opus__cypher__RAN3_J",
+     "claude-opus__sql__RAN4_J",
+     "claude-opus__cypher__RAN4_J",
+     "claude-opus__sql__RAN5_J",
+     "claude-opus__cypher__RAN5_J",
+     "claude-fable__cypher__RAN5_J"
+    ]
+   },
+   "matched50Flags": {
+    "completeInputSessions": 160,
+    "inputDeviationSessions": [],
+    "invalidFirstSubmissions": [],
+    "outputAssemblyDeviationSessions": []
+   }
+  }
+ },
+ "pending": {}
+}

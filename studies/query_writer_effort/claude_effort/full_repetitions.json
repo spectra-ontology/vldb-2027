@@ -1,0 +1,2024 @@
+{
+  "low": [
+    {
+      "modelFamily": "Fable",
+      "requestedModel": "claude-fable-5-2",
+      "language": "cypher",
+      "assignedItems": 6670,
+      "exact": 3774,
+      "clusterCi95": [
+        0.4790556939218907,
+        0.6604865098127509
+      ],
+      "repetitions": [
+        {
+          "repetition": "A",
+          "assignedItems": 667,
+          "exact": 482
+        },
+        {
+          "repetition": "B",
+          "assignedItems": 667,
+          "exact": 484
+        },
+        {
+          "repetition": "C",
+          "assignedItems": 667,
+          "exact": 267
+        },
+        {
+          "repetition": "D",
+          "assignedItems": 667,
+          "exact": 286
+        },
+        {
+          "repetition": "E",
+          "assignedItems": 667,
+          "exact": 384
+        },
+        {
+          "repetition": "F",
+          "assignedItems": 667,
+          "exact": 367
+        },
+        {
+          "repetition": "G",
+          "assignedItems": 667,
+          "exact": 386
+        },
+        {
+          "repetition": "H",
+          "assignedItems": 667,
+          "exact": 367
+        },
+        {
+          "repetition": "I",
+          "assignedItems": 667,
+          "exact": 384
+        },
+        {
+          "repetition": "J",
+          "assignedItems": 667,
+          "exact": 367
+        }
+      ]
+    },
+    {
+      "modelFamily": "Fable",
+      "requestedModel": "claude-fable-5-2",
+      "language": "sql",
+      "assignedItems": 6670,
+      "exact": 2605,
+      "clusterCi95": [
+        0.2705998834755238,
+        0.5202458235704448
+      ],
+      "repetitions": [
+        {
+          "repetition": "A",
+          "assignedItems": 667,
+          "exact": 266
+        },
+        {
+          "repetition": "B",
+          "assignedItems": 667,
+          "exact": 409
+        },
+        {
+          "repetition": "C",
+          "assignedItems": 667,
+          "exact": 286
+        },
+        {
+          "repetition": "D",
+          "assignedItems": 667,
+          "exact": 249
+        },
+        {
+          "repetition": "E",
+          "assignedItems": 667,
+          "exact": 186
+        },
+        {
+          "repetition": "F",
+          "assignedItems": 667,
+          "exact": 186
+        },
+        {
+          "repetition": "G",
+          "assignedItems": 667,
+          "exact": 166
+        },
+        {
+          "repetition": "H",
+          "assignedItems": 667,
+          "exact": 365
+        },
+        {
+          "repetition": "I",
+          "assignedItems": 667,
+          "exact": 166
+        },
+        {
+          "repetition": "J",
+          "assignedItems": 667,
+          "exact": 326
+        }
+      ]
+    },
+    {
+      "modelFamily": "Haiku",
+      "requestedModel": "claude-haiku-5-5",
+      "language": "cypher",
+      "assignedItems": 6670,
+      "exact": 1836,
+      "clusterCi95": [
+        0.14375,
+        0.4224166141814938
+      ],
+      "repetitions": [
+        {
+          "repetition": "A",
+          "assignedItems": 667,
+          "exact": 186
+        },
+        {
+          "repetition": "B",
+          "assignedItems": 667,
+          "exact": 269
+        },
+        {
+          "repetition": "C",
+          "assignedItems": 667,
+          "exact": 146
+        },
+        {
+          "repetition": "D",
+          "assignedItems": 667,
+          "exact": 186
+        },
+        {
+          "repetition": "E",
+          "assignedItems": 667,
+          "exact": 186
+        },
+        {
+          "repetition": "F",
+          "assignedItems": 667,
+          "exact": 186
+        },
+        {
+          "repetition": "G",
+          "assignedItems": 667,
+          "exact": 186
+        },
+        {
+          "repetition": "H",
+          "assignedItems": 667,
+          "exact": 159
+        },
+        {
+          "repetition": "I",
+          "assignedItems": 667,
+          "exact": 186
+        },
+        {
+          "repetition": "J",
+          "assignedItems": 667,
+          "exact": 146
+        }
+      ]
+    },
+    {
+      "modelFamily": "Haiku",
+      "requestedModel": "claude-haiku-5-5",
+      "language": "sql",
+      "assignedItems": 6670,
+      "exact": 899,
+      "clusterCi95": [
+        0.036423525962256106,
+        0.25467665457077154
+      ],
+      "repetitions": [
+        {
+          "repetition": "A",
+          "assignedItems": 667,
+          "exact": 86
+        },
+        {
+          "repetition": "B",
+          "assignedItems": 667,
+          "exact": 86
+        },
+        {
+          "repetition": "C",
+          "assignedItems": 667,
+          "exact": 86
+        },
+        {
+          "repetition": "D",
+          "assignedItems": 667,
+          "exact": 86
+        },
+        {
+          "repetition": "E",
+          "assignedItems": 667,
+          "exact": 86
+        },
+        {
+          "repetition": "F",
+          "assignedItems": 667,
+          "exact": 86
+        },
+        {
+          "repetition": "G",
+          "assignedItems": 667,
+          "exact": 86
+        },
+        {
+          "repetition": "H",
+          "assignedItems": 667,
+          "exact": 86
+        },
+        {
+          "repetition": "I",
+          "assignedItems": 667,
+          "exact": 86
+        },
+        {
+          "repetition": "J",
+          "assignedItems": 667,
+          "exact": 125
+        }
+      ]
+    },
+    {
+      "modelFamily": "Opus",
+      "requestedModel": "claude-opus-5-5",
+      "language": "cypher",
+      "assignedItems": 6670,
+      "exact": 6214,
+      "clusterCi95": [
+        0.8940613976226993,
+        0.9650146121890109
+      ],
+      "repetitions": [
+        {
+          "repetition": "A",
+          "assignedItems": 667,
+          "exact": 609
+        },
+        {
+          "repetition": "B",
+          "assignedItems": 667,
+          "exact": 647
+        },
+        {
+          "repetition": "C",
+          "assignedItems": 667,
+          "exact": 567
+        },
+        {
+          "repetition": "D",
+          "assignedItems": 667,
+          "exact": 607
+        },
+        {
+          "repetition": "E",
+          "assignedItems": 667,
+          "exact": 627
+        },
+        {
+          "repetition": "F",
+          "assignedItems": 667,
+          "exact": 627
+        },
+        {
+          "repetition": "G",
+          "assignedItems": 667,
+          "exact": 549
+        },
+        {
+          "repetition": "H",
+          "assignedItems": 667,
+          "exact": 647
+        },
+        {
+          "repetition": "I",
+          "assignedItems": 667,
+          "exact": 667
+        },
+        {
+          "repetition": "J",
+          "assignedItems": 667,
+          "exact": 667
+        }
+      ]
+    },
+    {
+      "modelFamily": "Opus",
+      "requestedModel": "claude-opus-5-5",
+      "language": "sql",
+      "assignedItems": 6670,
+      "exact": 2171,
+      "clusterCi95": [
+        0.23107435209812496,
+        0.4314844890866255
+      ],
+      "repetitions": [
+        {
+          "repetition": "A",
+          "assignedItems": 667,
+          "exact": 132
+        },
+        {
+          "repetition": "B",
+          "assignedItems": 667,
+          "exact": 166
+        },
+        {
+          "repetition": "C",
+          "assignedItems": 667,
+          "exact": 186
+        },
+        {
+          "repetition": "D",
+          "assignedItems": 667,
+          "exact": 206
+        },
+        {
+          "repetition": "E",
+          "assignedItems": 667,
+          "exact": 286
+        },
+        {
+          "repetition": "F",
+          "assignedItems": 667,
+          "exact": 288
+        },
+        {
+          "repetition": "G",
+          "assignedItems": 667,
+          "exact": 226
+        },
+        {
+          "repetition": "H",
+          "assignedItems": 667,
+          "exact": 266
+        },
+        {
+          "repetition": "I",
+          "assignedItems": 667,
+          "exact": 249
+        },
+        {
+          "repetition": "J",
+          "assignedItems": 667,
+          "exact": 166
+        }
+      ]
+    },
+    {
+      "modelFamily": "Sonnet",
+      "requestedModel": "claude-sonnet-5-5",
+      "language": "cypher",
+      "assignedItems": 6670,
+      "exact": 6474,
+      "clusterCi95": [
+        0.9401811359871003,
+        0.9945040262520944
+      ],
+      "repetitions": [
+        {
+          "repetition": "A",
+          "assignedItems": 667,
+          "exact": 647
+        },
+        {
+          "repetition": "B",
+          "assignedItems": 667,
+          "exact": 647
+        },
+        {
+          "repetition": "C",
+          "assignedItems": 667,
+          "exact": 627
+        },
+        {
+          "repetition": "D",
+          "assignedItems": 667,
+          "exact": 667
+        },
+        {
+          "repetition": "E",
+          "assignedItems": 667,
+          "exact": 667
+        },
+        {
+          "repetition": "F",
+          "assignedItems": 667,
+          "exact": 649
+        },
+        {
+          "repetition": "G",
+          "assignedItems": 667,
+          "exact": 647
+        },
+        {
+          "repetition": "H",
+          "assignedItems": 667,
+          "exact": 649
+        },
+        {
+          "repetition": "I",
+          "assignedItems": 667,
+          "exact": 627
+        },
+        {
+          "repetition": "J",
+          "assignedItems": 667,
+          "exact": 647
+        }
+      ]
+    },
+    {
+      "modelFamily": "Sonnet",
+      "requestedModel": "claude-sonnet-5-5",
+      "language": "sql",
+      "assignedItems": 6670,
+      "exact": 2606,
+      "clusterCi95": [
+        0.271273663097172,
+        0.5225107528910184
+      ],
+      "repetitions": [
+        {
+          "repetition": "A",
+          "assignedItems": 667,
+          "exact": 386
+        },
+        {
+          "repetition": "B",
+          "assignedItems": 667,
+          "exact": 186
+        },
+        {
+          "repetition": "C",
+          "assignedItems": 667,
+          "exact": 325
+        },
+        {
+          "repetition": "D",
+          "assignedItems": 667,
+          "exact": 166
+        },
+        {
+          "repetition": "E",
+          "assignedItems": 667,
+          "exact": 186
+        },
+        {
+          "repetition": "F",
+          "assignedItems": 667,
+          "exact": 367
+        },
+        {
+          "repetition": "G",
+          "assignedItems": 667,
+          "exact": 249
+        },
+        {
+          "repetition": "H",
+          "assignedItems": 667,
+          "exact": 186
+        },
+        {
+          "repetition": "I",
+          "assignedItems": 667,
+          "exact": 369
+        },
+        {
+          "repetition": "J",
+          "assignedItems": 667,
+          "exact": 186
+        }
+      ]
+    }
+  ],
+  "medium": [
+    {
+      "modelFamily": "Fable",
+      "requestedModel": "claude-fable-5-2",
+      "language": "cypher",
+      "assignedItems": 6670,
+      "exact": 4055,
+      "clusterCi95": [
+        0.527324466722183,
+        0.6962304062025957
+      ],
+      "repetitions": [
+        {
+          "repetition": "A",
+          "assignedItems": 667,
+          "exact": 465
+        },
+        {
+          "repetition": "B",
+          "assignedItems": 667,
+          "exact": 284
+        },
+        {
+          "repetition": "C",
+          "assignedItems": 667,
+          "exact": 567
+        },
+        {
+          "repetition": "D",
+          "assignedItems": 667,
+          "exact": 384
+        },
+        {
+          "repetition": "E",
+          "assignedItems": 667,
+          "exact": 284
+        },
+        {
+          "repetition": "F",
+          "assignedItems": 667,
+          "exact": 465
+        },
+        {
+          "repetition": "G",
+          "assignedItems": 667,
+          "exact": 467
+        },
+        {
+          "repetition": "H",
+          "assignedItems": 667,
+          "exact": 486
+        },
+        {
+          "repetition": "I",
+          "assignedItems": 667,
+          "exact": 467
+        },
+        {
+          "repetition": "J",
+          "assignedItems": 667,
+          "exact": 186
+        }
+      ]
+    },
+    {
+      "modelFamily": "Fable",
+      "requestedModel": "claude-fable-5-2",
+      "language": "sql",
+      "assignedItems": 6670,
+      "exact": 2099,
+      "clusterCi95": [
+        0.19027419656203287,
+        0.4532290104947526
+      ],
+      "repetitions": [
+        {
+          "repetition": "A",
+          "assignedItems": 667,
+          "exact": 206
+        },
+        {
+          "repetition": "B",
+          "assignedItems": 667,
+          "exact": 249
+        },
+        {
+          "repetition": "C",
+          "assignedItems": 667,
+          "exact": 205
+        },
+        {
+          "repetition": "D",
+          "assignedItems": 667,
+          "exact": 166
+        },
+        {
+          "repetition": "E",
+          "assignedItems": 667,
+          "exact": 185
+        },
+        {
+          "repetition": "F",
+          "assignedItems": 667,
+          "exact": 225
+        },
+        {
+          "repetition": "G",
+          "assignedItems": 667,
+          "exact": 186
+        },
+        {
+          "repetition": "H",
+          "assignedItems": 667,
+          "exact": 166
+        },
+        {
+          "repetition": "I",
+          "assignedItems": 667,
+          "exact": 286
+        },
+        {
+          "repetition": "J",
+          "assignedItems": 667,
+          "exact": 225
+        }
+      ]
+    },
+    {
+      "modelFamily": "Haiku",
+      "requestedModel": "claude-haiku-5-5",
+      "language": "cypher",
+      "assignedItems": 6670,
+      "exact": 2929,
+      "clusterCi95": [
+        0.328204845814978,
+        0.5596539640976812
+      ],
+      "repetitions": [
+        {
+          "repetition": "A",
+          "assignedItems": 667,
+          "exact": 384
+        },
+        {
+          "repetition": "B",
+          "assignedItems": 667,
+          "exact": 359
+        },
+        {
+          "repetition": "C",
+          "assignedItems": 667,
+          "exact": 284
+        },
+        {
+          "repetition": "D",
+          "assignedItems": 667,
+          "exact": 186
+        },
+        {
+          "repetition": "E",
+          "assignedItems": 667,
+          "exact": 286
+        },
+        {
+          "repetition": "F",
+          "assignedItems": 667,
+          "exact": 384
+        },
+        {
+          "repetition": "G",
+          "assignedItems": 667,
+          "exact": 388
+        },
+        {
+          "repetition": "H",
+          "assignedItems": 667,
+          "exact": 286
+        },
+        {
+          "repetition": "I",
+          "assignedItems": 667,
+          "exact": 186
+        },
+        {
+          "repetition": "J",
+          "assignedItems": 667,
+          "exact": 186
+        }
+      ]
+    },
+    {
+      "modelFamily": "Haiku",
+      "requestedModel": "claude-haiku-5-5",
+      "language": "sql",
+      "assignedItems": 6670,
+      "exact": 841,
+      "clusterCi95": [
+        0.02932551319648094,
+        0.24530065989098032
+      ],
+      "repetitions": [
+        {
+          "repetition": "A",
+          "assignedItems": 667,
+          "exact": 86
+        },
+        {
+          "repetition": "B",
+          "assignedItems": 667,
+          "exact": 86
+        },
+        {
+          "repetition": "C",
+          "assignedItems": 667,
+          "exact": 86
+        },
+        {
+          "repetition": "D",
+          "assignedItems": 667,
+          "exact": 67
+        },
+        {
+          "repetition": "E",
+          "assignedItems": 667,
+          "exact": 86
+        },
+        {
+          "repetition": "F",
+          "assignedItems": 667,
+          "exact": 86
+        },
+        {
+          "repetition": "G",
+          "assignedItems": 667,
+          "exact": 86
+        },
+        {
+          "repetition": "H",
+          "assignedItems": 667,
+          "exact": 86
+        },
+        {
+          "repetition": "I",
+          "assignedItems": 667,
+          "exact": 86
+        },
+        {
+          "repetition": "J",
+          "assignedItems": 667,
+          "exact": 86
+        }
+      ]
+    },
+    {
+      "modelFamily": "Opus",
+      "requestedModel": "claude-opus-5-5",
+      "language": "cypher",
+      "assignedItems": 6670,
+      "exact": 6309,
+      "clusterCi95": [
+        0.9292493254008892,
+        0.9626658793638407
+      ],
+      "repetitions": [
+        {
+          "repetition": "A",
+          "assignedItems": 667,
+          "exact": 569
+        },
+        {
+          "repetition": "B",
+          "assignedItems": 667,
+          "exact": 484
+        },
+        {
+          "repetition": "C",
+          "assignedItems": 667,
+          "exact": 667
+        },
+        {
+          "repetition": "D",
+          "assignedItems": 667,
+          "exact": 667
+        },
+        {
+          "repetition": "E",
+          "assignedItems": 667,
+          "exact": 667
+        },
+        {
+          "repetition": "F",
+          "assignedItems": 667,
+          "exact": 587
+        },
+        {
+          "repetition": "G",
+          "assignedItems": 667,
+          "exact": 667
+        },
+        {
+          "repetition": "H",
+          "assignedItems": 667,
+          "exact": 667
+        },
+        {
+          "repetition": "I",
+          "assignedItems": 667,
+          "exact": 667
+        },
+        {
+          "repetition": "J",
+          "assignedItems": 667,
+          "exact": 667
+        }
+      ]
+    },
+    {
+      "modelFamily": "Opus",
+      "requestedModel": "claude-opus-5-5",
+      "language": "sql",
+      "assignedItems": 6670,
+      "exact": 2085,
+      "clusterCi95": [
+        0.21219512195121953,
+        0.4264849601419797
+      ],
+      "repetitions": [
+        {
+          "repetition": "A",
+          "assignedItems": 667,
+          "exact": 246
+        },
+        {
+          "repetition": "B",
+          "assignedItems": 667,
+          "exact": 346
+        },
+        {
+          "repetition": "C",
+          "assignedItems": 667,
+          "exact": 206
+        },
+        {
+          "repetition": "D",
+          "assignedItems": 667,
+          "exact": 206
+        },
+        {
+          "repetition": "E",
+          "assignedItems": 667,
+          "exact": 328
+        },
+        {
+          "repetition": "F",
+          "assignedItems": 667,
+          "exact": 189
+        },
+        {
+          "repetition": "G",
+          "assignedItems": 667,
+          "exact": 146
+        },
+        {
+          "repetition": "H",
+          "assignedItems": 667,
+          "exact": 206
+        },
+        {
+          "repetition": "I",
+          "assignedItems": 667,
+          "exact": 86
+        },
+        {
+          "repetition": "J",
+          "assignedItems": 667,
+          "exact": 126
+        }
+      ]
+    },
+    {
+      "modelFamily": "Sonnet",
+      "requestedModel": "claude-sonnet-5-5",
+      "language": "cypher",
+      "assignedItems": 6670,
+      "exact": 6529,
+      "clusterCi95": [
+        0.9485671191553544,
+        0.9995440729483281
+      ],
+      "repetitions": [
+        {
+          "repetition": "A",
+          "assignedItems": 667,
+          "exact": 667
+        },
+        {
+          "repetition": "B",
+          "assignedItems": 667,
+          "exact": 647
+        },
+        {
+          "repetition": "C",
+          "assignedItems": 667,
+          "exact": 667
+        },
+        {
+          "repetition": "D",
+          "assignedItems": 667,
+          "exact": 667
+        },
+        {
+          "repetition": "E",
+          "assignedItems": 667,
+          "exact": 647
+        },
+        {
+          "repetition": "F",
+          "assignedItems": 667,
+          "exact": 626
+        },
+        {
+          "repetition": "G",
+          "assignedItems": 667,
+          "exact": 647
+        },
+        {
+          "repetition": "H",
+          "assignedItems": 667,
+          "exact": 666
+        },
+        {
+          "repetition": "I",
+          "assignedItems": 667,
+          "exact": 666
+        },
+        {
+          "repetition": "J",
+          "assignedItems": 667,
+          "exact": 629
+        }
+      ]
+    },
+    {
+      "modelFamily": "Sonnet",
+      "requestedModel": "claude-sonnet-5-5",
+      "language": "sql",
+      "assignedItems": 6670,
+      "exact": 3451,
+      "clusterCi95": [
+        0.4211822510822511,
+        0.6239797754788694
+      ],
+      "repetitions": [
+        {
+          "repetition": "A",
+          "assignedItems": 667,
+          "exact": 567
+        },
+        {
+          "repetition": "B",
+          "assignedItems": 667,
+          "exact": 186
+        },
+        {
+          "repetition": "C",
+          "assignedItems": 667,
+          "exact": 269
+        },
+        {
+          "repetition": "D",
+          "assignedItems": 667,
+          "exact": 369
+        },
+        {
+          "repetition": "E",
+          "assignedItems": 667,
+          "exact": 386
+        },
+        {
+          "repetition": "F",
+          "assignedItems": 667,
+          "exact": 369
+        },
+        {
+          "repetition": "G",
+          "assignedItems": 667,
+          "exact": 266
+        },
+        {
+          "repetition": "H",
+          "assignedItems": 667,
+          "exact": 286
+        },
+        {
+          "repetition": "I",
+          "assignedItems": 667,
+          "exact": 384
+        },
+        {
+          "repetition": "J",
+          "assignedItems": 667,
+          "exact": 369
+        }
+      ]
+    },
+    {
+      "modelFamily": "Astra",
+      "requestedModel": "gpt-6.2-astra",
+      "language": "cypher",
+      "assignedItems": 6670,
+      "exact": 3054,
+      "clusterCi95": [
+        0.3381332253912899,
+        0.5843592669861467
+      ],
+      "repetitions": [
+        {
+          "repetition": "A",
+          "assignedItems": 667,
+          "exact": 301
+        },
+        {
+          "repetition": "B",
+          "assignedItems": 667,
+          "exact": 187
+        },
+        {
+          "repetition": "C",
+          "assignedItems": 667,
+          "exact": 186
+        },
+        {
+          "repetition": "D",
+          "assignedItems": 667,
+          "exact": 267
+        },
+        {
+          "repetition": "E",
+          "assignedItems": 667,
+          "exact": 301
+        },
+        {
+          "repetition": "F",
+          "assignedItems": 667,
+          "exact": 270
+        },
+        {
+          "repetition": "G",
+          "assignedItems": 667,
+          "exact": 286
+        },
+        {
+          "repetition": "H",
+          "assignedItems": 667,
+          "exact": 386
+        },
+        {
+          "repetition": "I",
+          "assignedItems": 667,
+          "exact": 401
+        },
+        {
+          "repetition": "J",
+          "assignedItems": 667,
+          "exact": 469
+        }
+      ]
+    },
+    {
+      "modelFamily": "Astra",
+      "requestedModel": "gpt-6.2-astra",
+      "language": "sql",
+      "assignedItems": 6670,
+      "exact": 2619,
+      "clusterCi95": [
+        0.26572989957434906,
+        0.5267887894422065
+      ],
+      "repetitions": [
+        {
+          "repetition": "A",
+          "assignedItems": 667,
+          "exact": 186
+        },
+        {
+          "repetition": "B",
+          "assignedItems": 667,
+          "exact": 469
+        },
+        {
+          "repetition": "C",
+          "assignedItems": 667,
+          "exact": 286
+        },
+        {
+          "repetition": "D",
+          "assignedItems": 667,
+          "exact": 369
+        },
+        {
+          "repetition": "E",
+          "assignedItems": 667,
+          "exact": 186
+        },
+        {
+          "repetition": "F",
+          "assignedItems": 667,
+          "exact": 179
+        },
+        {
+          "repetition": "G",
+          "assignedItems": 667,
+          "exact": 186
+        },
+        {
+          "repetition": "H",
+          "assignedItems": 667,
+          "exact": 286
+        },
+        {
+          "repetition": "I",
+          "assignedItems": 667,
+          "exact": 186
+        },
+        {
+          "repetition": "J",
+          "assignedItems": 667,
+          "exact": 286
+        }
+      ]
+    },
+    {
+      "modelFamily": "Luna",
+      "requestedModel": "gpt-6-luna",
+      "language": "cypher",
+      "assignedItems": 6670,
+      "exact": 1660,
+      "clusterCi95": [
+        0.12187747091381451,
+        0.39039441015818965
+      ],
+      "repetitions": [
+        {
+          "repetition": "A",
+          "assignedItems": 667,
+          "exact": 166
+        },
+        {
+          "repetition": "B",
+          "assignedItems": 667,
+          "exact": 166
+        },
+        {
+          "repetition": "C",
+          "assignedItems": 667,
+          "exact": 146
+        },
+        {
+          "repetition": "D",
+          "assignedItems": 667,
+          "exact": 186
+        },
+        {
+          "repetition": "E",
+          "assignedItems": 667,
+          "exact": 126
+        },
+        {
+          "repetition": "F",
+          "assignedItems": 667,
+          "exact": 166
+        },
+        {
+          "repetition": "G",
+          "assignedItems": 667,
+          "exact": 166
+        },
+        {
+          "repetition": "H",
+          "assignedItems": 667,
+          "exact": 166
+        },
+        {
+          "repetition": "I",
+          "assignedItems": 667,
+          "exact": 186
+        },
+        {
+          "repetition": "J",
+          "assignedItems": 667,
+          "exact": 186
+        }
+      ]
+    },
+    {
+      "modelFamily": "Luna",
+      "requestedModel": "gpt-6-luna",
+      "language": "sql",
+      "assignedItems": 6670,
+      "exact": 1140,
+      "clusterCi95": [
+        0.0689088763599988,
+        0.293103448275862
+      ],
+      "repetitions": [
+        {
+          "repetition": "A",
+          "assignedItems": 667,
+          "exact": 86
+        },
+        {
+          "repetition": "B",
+          "assignedItems": 667,
+          "exact": 126
+        },
+        {
+          "repetition": "C",
+          "assignedItems": 667,
+          "exact": 126
+        },
+        {
+          "repetition": "D",
+          "assignedItems": 667,
+          "exact": 106
+        },
+        {
+          "repetition": "E",
+          "assignedItems": 667,
+          "exact": 106
+        },
+        {
+          "repetition": "F",
+          "assignedItems": 667,
+          "exact": 146
+        },
+        {
+          "repetition": "G",
+          "assignedItems": 667,
+          "exact": 126
+        },
+        {
+          "repetition": "H",
+          "assignedItems": 667,
+          "exact": 126
+        },
+        {
+          "repetition": "I",
+          "assignedItems": 667,
+          "exact": 86
+        },
+        {
+          "repetition": "J",
+          "assignedItems": 667,
+          "exact": 106
+        }
+      ]
+    },
+    {
+      "modelFamily": "Sol",
+      "requestedModel": "gpt-6.2-sol",
+      "language": "cypher",
+      "assignedItems": 6670,
+      "exact": 2784,
+      "clusterCi95": [
+        0.2958189901556049,
+        0.549793774471903
+      ],
+      "repetitions": [
+        {
+          "repetition": "A",
+          "assignedItems": 667,
+          "exact": 286
+        },
+        {
+          "repetition": "B",
+          "assignedItems": 667,
+          "exact": 367
+        },
+        {
+          "repetition": "C",
+          "assignedItems": 667,
+          "exact": 386
+        },
+        {
+          "repetition": "D",
+          "assignedItems": 667,
+          "exact": 267
+        },
+        {
+          "repetition": "E",
+          "assignedItems": 667,
+          "exact": 286
+        },
+        {
+          "repetition": "F",
+          "assignedItems": 667,
+          "exact": 186
+        },
+        {
+          "repetition": "G",
+          "assignedItems": 667,
+          "exact": 186
+        },
+        {
+          "repetition": "H",
+          "assignedItems": 667,
+          "exact": 186
+        },
+        {
+          "repetition": "I",
+          "assignedItems": 667,
+          "exact": 267
+        },
+        {
+          "repetition": "J",
+          "assignedItems": 667,
+          "exact": 367
+        }
+      ]
+    },
+    {
+      "modelFamily": "Sol",
+      "requestedModel": "gpt-6.2-sol",
+      "language": "sql",
+      "assignedItems": 6670,
+      "exact": 2426,
+      "clusterCi95": [
+        0.23844707415792002,
+        0.5038808874787738
+      ],
+      "repetitions": [
+        {
+          "repetition": "A",
+          "assignedItems": 667,
+          "exact": 186
+        },
+        {
+          "repetition": "B",
+          "assignedItems": 667,
+          "exact": 286
+        },
+        {
+          "repetition": "C",
+          "assignedItems": 667,
+          "exact": 386
+        },
+        {
+          "repetition": "D",
+          "assignedItems": 667,
+          "exact": 269
+        },
+        {
+          "repetition": "E",
+          "assignedItems": 667,
+          "exact": 186
+        },
+        {
+          "repetition": "F",
+          "assignedItems": 667,
+          "exact": 269
+        },
+        {
+          "repetition": "G",
+          "assignedItems": 667,
+          "exact": 186
+        },
+        {
+          "repetition": "H",
+          "assignedItems": 667,
+          "exact": 186
+        },
+        {
+          "repetition": "I",
+          "assignedItems": 667,
+          "exact": 186
+        },
+        {
+          "repetition": "J",
+          "assignedItems": 667,
+          "exact": 286
+        }
+      ]
+    },
+    {
+      "modelFamily": "Terra",
+      "requestedModel": "gpt-6.1-terra",
+      "language": "cypher",
+      "assignedItems": 6670,
+      "exact": 2221,
+      "clusterCi95": [
+        0.20027977044476328,
+        0.48009122483073946
+      ],
+      "repetitions": [
+        {
+          "repetition": "A",
+          "assignedItems": 667,
+          "exact": 186
+        },
+        {
+          "repetition": "B",
+          "assignedItems": 667,
+          "exact": 266
+        },
+        {
+          "repetition": "C",
+          "assignedItems": 667,
+          "exact": 386
+        },
+        {
+          "repetition": "D",
+          "assignedItems": 667,
+          "exact": 186
+        },
+        {
+          "repetition": "E",
+          "assignedItems": 667,
+          "exact": 267
+        },
+        {
+          "repetition": "F",
+          "assignedItems": 667,
+          "exact": 186
+        },
+        {
+          "repetition": "G",
+          "assignedItems": 667,
+          "exact": 186
+        },
+        {
+          "repetition": "H",
+          "assignedItems": 667,
+          "exact": 186
+        },
+        {
+          "repetition": "I",
+          "assignedItems": 667,
+          "exact": 186
+        },
+        {
+          "repetition": "J",
+          "assignedItems": 667,
+          "exact": 186
+        }
+      ]
+    },
+    {
+      "modelFamily": "Terra",
+      "requestedModel": "gpt-6.1-terra",
+      "language": "sql",
+      "assignedItems": 6670,
+      "exact": 1720,
+      "clusterCi95": [
+        0.1362892556725187,
+        0.3934698880751251
+      ],
+      "repetitions": [
+        {
+          "repetition": "A",
+          "assignedItems": 667,
+          "exact": 286
+        },
+        {
+          "repetition": "B",
+          "assignedItems": 667,
+          "exact": 186
+        },
+        {
+          "repetition": "C",
+          "assignedItems": 667,
+          "exact": 166
+        },
+        {
+          "repetition": "D",
+          "assignedItems": 667,
+          "exact": 126
+        },
+        {
+          "repetition": "E",
+          "assignedItems": 667,
+          "exact": 166
+        },
+        {
+          "repetition": "F",
+          "assignedItems": 667,
+          "exact": 166
+        },
+        {
+          "repetition": "G",
+          "assignedItems": 667,
+          "exact": 166
+        },
+        {
+          "repetition": "H",
+          "assignedItems": 667,
+          "exact": 166
+        },
+        {
+          "repetition": "I",
+          "assignedItems": 667,
+          "exact": 166
+        },
+        {
+          "repetition": "J",
+          "assignedItems": 667,
+          "exact": 126
+        }
+      ]
+    }
+  ],
+  "high": [
+    {
+      "modelFamily": "Fable",
+      "requestedModel": "claude-fable-5-2",
+      "language": "cypher",
+      "assignedItems": 6670,
+      "exact": 5515,
+      "clusterCi95": [
+        0.763375814959211,
+        0.8876659860215664
+      ],
+      "repetitions": [
+        {
+          "repetition": "A",
+          "assignedItems": 667,
+          "exact": 484
+        },
+        {
+          "repetition": "B",
+          "assignedItems": 667,
+          "exact": 665
+        },
+        {
+          "repetition": "C",
+          "assignedItems": 667,
+          "exact": 567
+        },
+        {
+          "repetition": "D",
+          "assignedItems": 667,
+          "exact": 584
+        },
+        {
+          "repetition": "E",
+          "assignedItems": 667,
+          "exact": 466
+        },
+        {
+          "repetition": "F",
+          "assignedItems": 667,
+          "exact": 584
+        },
+        {
+          "repetition": "G",
+          "assignedItems": 667,
+          "exact": 666
+        },
+        {
+          "repetition": "H",
+          "assignedItems": 667,
+          "exact": 367
+        },
+        {
+          "repetition": "I",
+          "assignedItems": 667,
+          "exact": 467
+        },
+        {
+          "repetition": "J",
+          "assignedItems": 667,
+          "exact": 665
+        }
+      ]
+    },
+    {
+      "modelFamily": "Fable",
+      "requestedModel": "claude-fable-5-2",
+      "language": "sql",
+      "assignedItems": 6670,
+      "exact": 4532,
+      "clusterCi95": [
+        0.5956767537259591,
+        0.7617219893787557
+      ],
+      "repetitions": [
+        {
+          "repetition": "A",
+          "assignedItems": 667,
+          "exact": 569
+        },
+        {
+          "repetition": "B",
+          "assignedItems": 667,
+          "exact": 386
+        },
+        {
+          "repetition": "C",
+          "assignedItems": 667,
+          "exact": 387
+        },
+        {
+          "repetition": "D",
+          "assignedItems": 667,
+          "exact": 385
+        },
+        {
+          "repetition": "E",
+          "assignedItems": 667,
+          "exact": 388
+        },
+        {
+          "repetition": "F",
+          "assignedItems": 667,
+          "exact": 526
+        },
+        {
+          "repetition": "G",
+          "assignedItems": 667,
+          "exact": 569
+        },
+        {
+          "repetition": "H",
+          "assignedItems": 667,
+          "exact": 569
+        },
+        {
+          "repetition": "I",
+          "assignedItems": 667,
+          "exact": 484
+        },
+        {
+          "repetition": "J",
+          "assignedItems": 667,
+          "exact": 269
+        }
+      ]
+    },
+    {
+      "modelFamily": "Haiku",
+      "requestedModel": "claude-haiku-5-5",
+      "language": "cypher",
+      "assignedItems": 6670,
+      "exact": 2388,
+      "clusterCi95": [
+        0.24135274804446274,
+        0.48700940937709003
+      ],
+      "repetitions": [
+        {
+          "repetition": "A",
+          "assignedItems": 667,
+          "exact": 349
+        },
+        {
+          "repetition": "B",
+          "assignedItems": 667,
+          "exact": 186
+        },
+        {
+          "repetition": "C",
+          "assignedItems": 667,
+          "exact": 189
+        },
+        {
+          "repetition": "D",
+          "assignedItems": 667,
+          "exact": 268
+        },
+        {
+          "repetition": "E",
+          "assignedItems": 667,
+          "exact": 166
+        },
+        {
+          "repetition": "F",
+          "assignedItems": 667,
+          "exact": 166
+        },
+        {
+          "repetition": "G",
+          "assignedItems": 667,
+          "exact": 286
+        },
+        {
+          "repetition": "H",
+          "assignedItems": 667,
+          "exact": 268
+        },
+        {
+          "repetition": "I",
+          "assignedItems": 667,
+          "exact": 264
+        },
+        {
+          "repetition": "J",
+          "assignedItems": 667,
+          "exact": 246
+        }
+      ]
+    },
+    {
+      "modelFamily": "Haiku",
+      "requestedModel": "claude-haiku-5-5",
+      "language": "sql",
+      "assignedItems": 6670,
+      "exact": 1116,
+      "clusterCi95": [
+        0.06981565831751133,
+        0.28460368961777116
+      ],
+      "repetitions": [
+        {
+          "repetition": "A",
+          "assignedItems": 667,
+          "exact": 86
+        },
+        {
+          "repetition": "B",
+          "assignedItems": 667,
+          "exact": 86
+        },
+        {
+          "repetition": "C",
+          "assignedItems": 667,
+          "exact": 86
+        },
+        {
+          "repetition": "D",
+          "assignedItems": 667,
+          "exact": 86
+        },
+        {
+          "repetition": "E",
+          "assignedItems": 667,
+          "exact": 86
+        },
+        {
+          "repetition": "F",
+          "assignedItems": 667,
+          "exact": 86
+        },
+        {
+          "repetition": "G",
+          "assignedItems": 667,
+          "exact": 204
+        },
+        {
+          "repetition": "H",
+          "assignedItems": 667,
+          "exact": 106
+        },
+        {
+          "repetition": "I",
+          "assignedItems": 667,
+          "exact": 204
+        },
+        {
+          "repetition": "J",
+          "assignedItems": 667,
+          "exact": 86
+        }
+      ]
+    },
+    {
+      "modelFamily": "Opus",
+      "requestedModel": "claude-opus-5-5",
+      "language": "cypher",
+      "assignedItems": 6670,
+      "exact": 6135,
+      "clusterCi95": [
+        0.8816506736726751,
+        0.9551569506726457
+      ],
+      "repetitions": [
+        {
+          "repetition": "A",
+          "assignedItems": 667,
+          "exact": 667
+        },
+        {
+          "repetition": "B",
+          "assignedItems": 667,
+          "exact": 409
+        },
+        {
+          "repetition": "C",
+          "assignedItems": 667,
+          "exact": 529
+        },
+        {
+          "repetition": "D",
+          "assignedItems": 667,
+          "exact": 647
+        },
+        {
+          "repetition": "E",
+          "assignedItems": 667,
+          "exact": 667
+        },
+        {
+          "repetition": "F",
+          "assignedItems": 667,
+          "exact": 667
+        },
+        {
+          "repetition": "G",
+          "assignedItems": 667,
+          "exact": 667
+        },
+        {
+          "repetition": "H",
+          "assignedItems": 667,
+          "exact": 667
+        },
+        {
+          "repetition": "I",
+          "assignedItems": 667,
+          "exact": 548
+        },
+        {
+          "repetition": "J",
+          "assignedItems": 667,
+          "exact": 667
+        }
+      ]
+    },
+    {
+      "modelFamily": "Opus",
+      "requestedModel": "claude-opus-5-5",
+      "language": "sql",
+      "assignedItems": 6670,
+      "exact": 2743,
+      "clusterCi95": [
+        0.31516587659548356,
+        0.5149635531307075
+      ],
+      "repetitions": [
+        {
+          "repetition": "A",
+          "assignedItems": 667,
+          "exact": 266
+        },
+        {
+          "repetition": "B",
+          "assignedItems": 667,
+          "exact": 306
+        },
+        {
+          "repetition": "C",
+          "assignedItems": 667,
+          "exact": 186
+        },
+        {
+          "repetition": "D",
+          "assignedItems": 667,
+          "exact": 226
+        },
+        {
+          "repetition": "E",
+          "assignedItems": 667,
+          "exact": 86
+        },
+        {
+          "repetition": "F",
+          "assignedItems": 667,
+          "exact": 388
+        },
+        {
+          "repetition": "G",
+          "assignedItems": 667,
+          "exact": 326
+        },
+        {
+          "repetition": "H",
+          "assignedItems": 667,
+          "exact": 265
+        },
+        {
+          "repetition": "I",
+          "assignedItems": 667,
+          "exact": 368
+        },
+        {
+          "repetition": "J",
+          "assignedItems": 667,
+          "exact": 326
+        }
+      ]
+    },
+    {
+      "modelFamily": "Sonnet",
+      "requestedModel": "claude-sonnet-5-5",
+      "language": "cypher",
+      "assignedItems": 6670,
+      "exact": 6569,
+      "clusterCi95": [
+        0.9626349536882788,
+        0.9998475609756097
+      ],
+      "repetitions": [
+        {
+          "repetition": "A",
+          "assignedItems": 667,
+          "exact": 667
+        },
+        {
+          "repetition": "B",
+          "assignedItems": 667,
+          "exact": 647
+        },
+        {
+          "repetition": "C",
+          "assignedItems": 667,
+          "exact": 647
+        },
+        {
+          "repetition": "D",
+          "assignedItems": 667,
+          "exact": 647
+        },
+        {
+          "repetition": "E",
+          "assignedItems": 667,
+          "exact": 647
+        },
+        {
+          "repetition": "F",
+          "assignedItems": 667,
+          "exact": 667
+        },
+        {
+          "repetition": "G",
+          "assignedItems": 667,
+          "exact": 667
+        },
+        {
+          "repetition": "H",
+          "assignedItems": 667,
+          "exact": 667
+        },
+        {
+          "repetition": "I",
+          "assignedItems": 667,
+          "exact": 666
+        },
+        {
+          "repetition": "J",
+          "assignedItems": 667,
+          "exact": 647
+        }
+      ]
+    },
+    {
+      "modelFamily": "Sonnet",
+      "requestedModel": "claude-sonnet-5-5",
+      "language": "sql",
+      "assignedItems": 6670,
+      "exact": 3868,
+      "clusterCi95": [
+        0.500293506936117,
+        0.6686551687046316
+      ],
+      "repetitions": [
+        {
+          "repetition": "A",
+          "assignedItems": 667,
+          "exact": 269
+        },
+        {
+          "repetition": "B",
+          "assignedItems": 667,
+          "exact": 467
+        },
+        {
+          "repetition": "C",
+          "assignedItems": 667,
+          "exact": 326
+        },
+        {
+          "repetition": "D",
+          "assignedItems": 667,
+          "exact": 484
+        },
+        {
+          "repetition": "E",
+          "assignedItems": 667,
+          "exact": 469
+        },
+        {
+          "repetition": "F",
+          "assignedItems": 667,
+          "exact": 469
+        },
+        {
+          "repetition": "G",
+          "assignedItems": 667,
+          "exact": 345
+        },
+        {
+          "repetition": "H",
+          "assignedItems": 667,
+          "exact": 286
+        },
+        {
+          "repetition": "I",
+          "assignedItems": 667,
+          "exact": 369
+        },
+        {
+          "repetition": "J",
+          "assignedItems": 667,
+          "exact": 384
+        }
+      ]
+    }
+  ]
+}

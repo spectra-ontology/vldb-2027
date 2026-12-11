@@ -1,0 +1,59 @@
+# Experimental interfaces and inputs
+
+The paper compares search, SQL and Cypher on TraceChain. This guide records what each solver received and which measurements use reference answers or stored outputs.
+
+| Condition or measurement | Input and attached fields | Execution and evidence |
+|---|---|---|
+| Figure 3(c), repeated query writers | Eight writers at medium effort. For each language (SQL or Cypher), all writers receive the same question and schema files for each working group. | The [medium-effort study](studies/repeated_query_writers/README.md) reports ten repetitions per writer and language over all 667 questions. The effort comparison below shares its Claude medium submissions and uses separate Codex sessions. |
+| Table 10, stored categorical values | One question per family and working group (35 main, 15 order extension). Both inputs supply the same requested fields, schema and scope mapping. One also lists the stored values. | Eight writers, three effort settings and two languages. Each [pair of scores](studies/query_writer_effort/claude_effort/matched_table.json) totals ten repetitions per input. Codex received the packet in its prompt and was scored on its first submission. Claude read the file with tools and was scored on the delivered file. [Study design and 667-question effort comparison](studies/query_writer_effort/README.md) |
+| Codex high and extra-high (xhigh) effort | Four writers, two query languages, ten repetitions per workload and input | [Stored first submissions and native outcomes](studies/query_writer_effort/codex_xhigh/README.md) reconstruct eight paired comparisons with high on identical packets. |
+| Closed-book local readers | Question and requested answer format | Two recorded local readers. Scores replay from released responses. |
+| Dense local readers | Top eight bge-m3 chunks from the WG's resolution, CR and TDoc collections; each chunk's first 1,500 characters plus document, meeting, pack, clause and resolution metadata where present | The original retrieval corpus and embeddings determine the context. The portable replay checks all 1,334 recorded requests for the 667 admitted items against restored indexes; fresh retrieval retains its own vector-store and model requirements. |
+| Oracle local readers | Chunks from documents cited by the gold, with a separate text-only variant | A reading diagnostic with selected evidence. This input is separate from end-to-end search. |
+| Record-chunk BM25 agent | Search over the same record chunks, with their attached metadata | Three recorded Opus runs; one agent per third of each WG's questions in each run. |
+| Text-only BM25 agent | Chunk body and own-document matches; record-built pack, plenary and resolution fields are omitted | Three recorded Opus runs. Uses its stated interface rather than the full record-metadata interface. |
+| Raw-text BM25 agent | The documents' own text, including plenary documents, using the original WG and plenary indexes | Two recorded Opus runs. Raw-body transformation and original chunk identities are part of the input definition. |
+| Capped dense-tool agent | bge-m3 retrieval over record chunks, at most 61 chunks per call | One recorded Opus run. The uncapped auxiliary runs retain their separate recorded scope. |
+| Opus query writers | One WG's questions, requested fields and SQL or Cypher schema | Ten runs per language (A–J) on the released records. First submissions ran on read-only SQLite connections with a 60-second deadline or in Neo4j read transactions. |
+| Codex query writers | Schema alone; schema plus stored-value domains; or schema with a read-only query tool | Three distinct input conditions per language. The domain representation and exploration observations are retained with their packets and responses. |
+| Retrieval containment | A specified retrieval route and its returned metadata/body fields, compared with gold answer fields | A literal-containment diagnostic. Gold fields are used for this diagnostic, rather than supplied to the search agent. |
+| Engine and plan comparisons | The released relation projection or loaded graph, stored query text, recorded engine release, cap and plan | These measurements preserve their engine environment. Table replay recomputes scores and uncertainty from stored responses. |
+| Source and link audits | Report passages, CR forms, pack covers, source inventories and structural resolver inputs | Report rehydration and the 604-pair CR check have executable instructions and stated validation scopes. Full-corpus audits additionally consume their original corpus inventories. |
+| Synthetic contract stress | Disposable copies of released SQL data, fixed anchors and stored SQL | The separate SQLite 3.37.2 workflow tests marked synthetic perturbations and preserves original gold and responses. |
+| Disposition-stage rebuild | Prepared text and existing links | The measured stage reconstructs dispositions. Source acquisition and the rest of the process graph have their own construction steps. |
+
+## Reproduction status
+
+The [reproduction guide](REPRODUCING.md) gives the commands for Table 10, the 667-question evaluations, source checks and benchmark reconstruction. The general offline replay reproduces 60 historical score entries and 37 search and query-writing conditions under both scoring rules.
+
+The [retrieval restoration workflow](restore/retrieval/README.md) supplies
+text-free frontiers, source locators and executable reconstruction for the five
+WG indexes and the plenary index. The preparation checks rebuilt all 4,753,237
+WG record chunks from the original parsed-source tree. Plenary extraction
+checked all 31,023 source files and 672,580 chunks against their recorded digests
+before assembling the index. Acquisition, conversion, parsing and index
+assembly each have their own receipts, so a fresh-download pilot and a complete
+local-source reconstruction retain their respective scopes.
+
+The [lexical diagnostic](restore/lexical_containment/README.md) reproduces
+8,004 route records for the 667 admitted items. The
+[dense-context replay](restore/dense_retrieval/README.md) reconstructs the
+recorded top-eight contexts from the restored indexes and checks their request
+digests. The released relation databases support SQL and graph-query
+measurements; the retrieval frontiers reconstruct the separate text-search
+interfaces.
+
+The [corpus-audit workflow](restore/census/README.md) releases the source
+inventory, metadata and reader/resolver dependencies. The whole-corpus audit
+was rerun with the original local source tree and checked against the recorded
+scientific outputs. Fresh source acquisition and native-document conversion
+have separate, explicitly enumerated pilot receipts. Downloaded source text and
+converted documents remain in the user's local workspace.
+
+For an extension, retain the item IDs, interface, attached fields, search budget,
+engine release and timeout with the new responses. The stored response replay
+provides the scoring and aggregation reference.
+
+## Matched-domain diagnostic
+
+[studies/matched_domains](studies/matched_domains/README.md) records a separately planned comparison on 50 fixed representatives: 35 main and 15 order-sensitive. Hash selection used all 667 admitted main items and the 300 drawn extension items; each selected extension item is also in the 297-item admitted set. Four fresh context-isolated Codex sessions received the relevant schemas, identical question/field lists and the same complete categorical appendix. Each submitted one query per item before execution, with zero feedback. Both SQL sessions and both Cypher sessions return 50/50 complete sets in SQLite 3.37.2 and Neo4j 5.26.0 under the 60-second cap. The package preserves every first query and executed row set, both scoring rules and the explicit absence of provider model identifiers. This is a descriptive check of those fixed representatives and recorded sessions.

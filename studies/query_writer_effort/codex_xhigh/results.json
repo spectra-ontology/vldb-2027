@@ -1,0 +1,1124 @@
+{
+  "scheduleSha256": "2c18ded06722394b89b98780b8e71256746adbd65ff726fdc6cd080811709c74",
+  "combinedEvaluationDigest": "b5b25daae9ec9511853548870bfed226391994f5df4558c69ec96b10f8db98be",
+  "sessionsPerEffort": {
+    "high": 560,
+    "xhigh": 560
+  },
+  "rows": [
+    {
+      "model": "gpt-6.2-sol",
+      "language": "SQL",
+      "high": {
+        "full": {
+          "byRepetition": [
+            186,
+            186,
+            186,
+            186,
+            186,
+            186,
+            186,
+            186,
+            186,
+            269
+          ],
+          "exact": 1943,
+          "assigned": 6670,
+          "statusCounts": {
+            "scored": 6670
+          }
+        },
+        "schema": {
+          "byRepetition": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "exact": 100,
+          "assigned": 500,
+          "statusCounts": {
+            "scored": 500
+          }
+        },
+        "domains": {
+          "byRepetition": [
+            50,
+            50,
+            50,
+            50,
+            50,
+            50,
+            50,
+            50,
+            50,
+            50
+          ],
+          "exact": 500,
+          "assigned": 500,
+          "statusCounts": {
+            "scored": 500
+          }
+        },
+        "fullSessionSeconds": {
+          "median": 90.059939,
+          "observed": 50,
+          "scheduled": 50
+        },
+        "domainGain": 400
+      },
+      "xhigh": {
+        "full": {
+          "byRepetition": [
+            286,
+            186,
+            186,
+            186,
+            284,
+            286,
+            186,
+            186,
+            286,
+            186
+          ],
+          "exact": 2258,
+          "assigned": 6670,
+          "statusCounts": {
+            "scored": 6670
+          }
+        },
+        "schema": {
+          "byRepetition": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "exact": 100,
+          "assigned": 500,
+          "statusCounts": {
+            "scored": 500
+          }
+        },
+        "domains": {
+          "byRepetition": [
+            50,
+            50,
+            50,
+            50,
+            50,
+            50,
+            50,
+            50,
+            50,
+            50
+          ],
+          "exact": 500,
+          "assigned": 500,
+          "statusCounts": {
+            "scored": 500
+          }
+        },
+        "fullSessionSeconds": {
+          "median": 121.530519,
+          "observed": 50,
+          "scheduled": 50
+        },
+        "domainGain": 400
+      },
+      "domainGainChange": 0,
+      "fullExactChange": 315
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "language": "Cypher",
+      "high": {
+        "full": {
+          "byRepetition": [
+            367,
+            386,
+            386,
+            286,
+            186,
+            384,
+            286,
+            367,
+            286,
+            367
+          ],
+          "exact": 3301,
+          "assigned": 6670,
+          "statusCounts": {
+            "scored": 6670
+          }
+        },
+        "schema": {
+          "byRepetition": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "exact": 100,
+          "assigned": 500,
+          "statusCounts": {
+            "scored": 480,
+            "execution_error": 20
+          }
+        },
+        "domains": {
+          "byRepetition": [
+            50,
+            45,
+            50,
+            50,
+            45,
+            50,
+            50,
+            40,
+            49,
+            50
+          ],
+          "exact": 479,
+          "assigned": 500,
+          "statusCounts": {
+            "scored": 479,
+            "execution_error": 21
+          }
+        },
+        "fullSessionSeconds": {
+          "median": 131.37089400000002,
+          "observed": 50,
+          "scheduled": 50
+        },
+        "domainGain": 379
+      },
+      "xhigh": {
+        "full": {
+          "byRepetition": [
+            286,
+            286,
+            186,
+            286,
+            367,
+            186,
+            286,
+            286,
+            367,
+            267
+          ],
+          "exact": 2803,
+          "assigned": 6670,
+          "statusCounts": {
+            "scored": 6670
+          }
+        },
+        "schema": {
+          "byRepetition": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "exact": 100,
+          "assigned": 500,
+          "statusCounts": {
+            "scored": 495,
+            "execution_error": 5
+          }
+        },
+        "domains": {
+          "byRepetition": [
+            50,
+            50,
+            45,
+            50,
+            50,
+            50,
+            10,
+            50,
+            50,
+            50
+          ],
+          "exact": 455,
+          "assigned": 500,
+          "statusCounts": {
+            "scored": 455,
+            "execution_error": 45
+          }
+        },
+        "fullSessionSeconds": {
+          "median": 170.620404,
+          "observed": 50,
+          "scheduled": 50
+        },
+        "domainGain": 355
+      },
+      "domainGainChange": -24,
+      "fullExactChange": -498
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "language": "SQL",
+      "high": {
+        "full": {
+          "byRepetition": [
+            186,
+            286,
+            484,
+            186,
+            286,
+            286,
+            369,
+            386,
+            284,
+            286
+          ],
+          "exact": 3039,
+          "assigned": 6670,
+          "statusCounts": {
+            "scored": 6670
+          }
+        },
+        "schema": {
+          "byRepetition": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "exact": 100,
+          "assigned": 500,
+          "statusCounts": {
+            "scored": 500
+          }
+        },
+        "domains": {
+          "byRepetition": [
+            50,
+            50,
+            50,
+            50,
+            50,
+            50,
+            50,
+            50,
+            50,
+            50
+          ],
+          "exact": 500,
+          "assigned": 500,
+          "statusCounts": {
+            "scored": 500
+          }
+        },
+        "fullSessionSeconds": {
+          "median": 39.8754495,
+          "observed": 50,
+          "scheduled": 50
+        },
+        "domainGain": 400
+      },
+      "xhigh": {
+        "full": {
+          "byRepetition": [
+            284,
+            284,
+            369,
+            286,
+            369,
+            667,
+            286,
+            186,
+            386,
+            484
+          ],
+          "exact": 3601,
+          "assigned": 6670,
+          "statusCounts": {
+            "scored": 6670
+          }
+        },
+        "schema": {
+          "byRepetition": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "exact": 100,
+          "assigned": 500,
+          "statusCounts": {
+            "scored": 500
+          }
+        },
+        "domains": {
+          "byRepetition": [
+            50,
+            50,
+            50,
+            50,
+            50,
+            50,
+            50,
+            50,
+            50,
+            50
+          ],
+          "exact": 500,
+          "assigned": 500,
+          "statusCounts": {
+            "scored": 500
+          }
+        },
+        "fullSessionSeconds": {
+          "median": 85.49164250000001,
+          "observed": 50,
+          "scheduled": 50
+        },
+        "domainGain": 400
+      },
+      "domainGainChange": 0,
+      "fullExactChange": 562
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "language": "Cypher",
+      "high": {
+        "full": {
+          "byRepetition": [
+            567,
+            565,
+            567,
+            665,
+            467,
+            447,
+            565,
+            567,
+            565,
+            567
+          ],
+          "exact": 5542,
+          "assigned": 6670,
+          "statusCounts": {
+            "scored": 6670
+          }
+        },
+        "schema": {
+          "byRepetition": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "exact": 100,
+          "assigned": 500,
+          "statusCounts": {
+            "scored": 495,
+            "execution_error": 5
+          }
+        },
+        "domains": {
+          "byRepetition": [
+            50,
+            50,
+            50,
+            50,
+            50,
+            50,
+            50,
+            50,
+            50,
+            50
+          ],
+          "exact": 500,
+          "assigned": 500,
+          "statusCounts": {
+            "scored": 500
+          }
+        },
+        "fullSessionSeconds": {
+          "median": 68.60297249999999,
+          "observed": 50,
+          "scheduled": 50
+        },
+        "domainGain": 400
+      },
+      "xhigh": {
+        "full": {
+          "byRepetition": [
+            665,
+            665,
+            665,
+            665,
+            665,
+            567,
+            665,
+            665,
+            667,
+            665
+          ],
+          "exact": 6554,
+          "assigned": 6670,
+          "statusCounts": {
+            "scored": 6670
+          }
+        },
+        "schema": {
+          "byRepetition": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "exact": 100,
+          "assigned": 500,
+          "statusCounts": {
+            "scored": 500
+          }
+        },
+        "domains": {
+          "byRepetition": [
+            50,
+            50,
+            45,
+            50,
+            50,
+            50,
+            50,
+            50,
+            50,
+            50
+          ],
+          "exact": 495,
+          "assigned": 500,
+          "statusCounts": {
+            "scored": 495,
+            "execution_error": 5
+          }
+        },
+        "fullSessionSeconds": {
+          "median": 191.5858185,
+          "observed": 50,
+          "scheduled": 50
+        },
+        "domainGain": 395
+      },
+      "domainGainChange": -5,
+      "fullExactChange": 1012
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "language": "SQL",
+      "high": {
+        "full": {
+          "byRepetition": [
+            146,
+            186,
+            146,
+            166,
+            126,
+            146,
+            166,
+            146,
+            126,
+            86
+          ],
+          "exact": 1440,
+          "assigned": 6670,
+          "statusCounts": {
+            "scored": 6670
+          }
+        },
+        "schema": {
+          "byRepetition": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "exact": 100,
+          "assigned": 500,
+          "statusCounts": {
+            "scored": 500
+          }
+        },
+        "domains": {
+          "byRepetition": [
+            50,
+            50,
+            50,
+            50,
+            50,
+            50,
+            50,
+            50,
+            50,
+            50
+          ],
+          "exact": 500,
+          "assigned": 500,
+          "statusCounts": {
+            "scored": 500
+          }
+        },
+        "fullSessionSeconds": {
+          "median": 34.813933,
+          "observed": 50,
+          "scheduled": 50
+        },
+        "domainGain": 400
+      },
+      "xhigh": {
+        "full": {
+          "byRepetition": [
+            186,
+            166,
+            166,
+            126,
+            166,
+            166,
+            186,
+            166,
+            146,
+            166
+          ],
+          "exact": 1640,
+          "assigned": 6670,
+          "statusCounts": {
+            "scored": 6670
+          }
+        },
+        "schema": {
+          "byRepetition": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "exact": 100,
+          "assigned": 500,
+          "statusCounts": {
+            "scored": 499,
+            "execution_error": 1
+          }
+        },
+        "domains": {
+          "byRepetition": [
+            49,
+            50,
+            50,
+            50,
+            50,
+            50,
+            50,
+            50,
+            50,
+            50
+          ],
+          "exact": 499,
+          "assigned": 500,
+          "statusCounts": {
+            "scored": 499,
+            "execution_error": 1
+          }
+        },
+        "fullSessionSeconds": {
+          "median": 50.721771,
+          "observed": 50,
+          "scheduled": 50
+        },
+        "domainGain": 399
+      },
+      "domainGainChange": -1,
+      "fullExactChange": 200
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "language": "Cypher",
+      "high": {
+        "full": {
+          "byRepetition": [
+            186,
+            186,
+            186,
+            186,
+            186,
+            186,
+            186,
+            186,
+            186,
+            186
+          ],
+          "exact": 1860,
+          "assigned": 6670,
+          "statusCounts": {
+            "scored": 6630,
+            "execution_error": 40
+          }
+        },
+        "schema": {
+          "byRepetition": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "exact": 100,
+          "assigned": 500,
+          "statusCounts": {
+            "scored": 455,
+            "execution_error": 45
+          }
+        },
+        "domains": {
+          "byRepetition": [
+            50,
+            45,
+            50,
+            50,
+            40,
+            45,
+            50,
+            50,
+            50,
+            50
+          ],
+          "exact": 480,
+          "assigned": 500,
+          "statusCounts": {
+            "scored": 480,
+            "execution_error": 20
+          }
+        },
+        "fullSessionSeconds": {
+          "median": 38.278686,
+          "observed": 50,
+          "scheduled": 50
+        },
+        "domainGain": 380
+      },
+      "xhigh": {
+        "full": {
+          "byRepetition": [
+            186,
+            166,
+            186,
+            186,
+            186,
+            186,
+            186,
+            186,
+            186,
+            186
+          ],
+          "exact": 1840,
+          "assigned": 6670,
+          "statusCounts": {
+            "scored": 6669,
+            "execution_error": 1
+          }
+        },
+        "schema": {
+          "byRepetition": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "exact": 100,
+          "assigned": 500,
+          "statusCounts": {
+            "scored": 480,
+            "execution_error": 20
+          }
+        },
+        "domains": {
+          "byRepetition": [
+            50,
+            45,
+            50,
+            45,
+            50,
+            45,
+            50,
+            50,
+            50,
+            50
+          ],
+          "exact": 485,
+          "assigned": 500,
+          "statusCounts": {
+            "scored": 485,
+            "execution_error": 15
+          }
+        },
+        "fullSessionSeconds": {
+          "median": 60.282721,
+          "observed": 50,
+          "scheduled": 50
+        },
+        "domainGain": 385
+      },
+      "domainGainChange": 5,
+      "fullExactChange": -20
+    },
+    {
+      "model": "gpt-6-luna",
+      "language": "SQL",
+      "high": {
+        "full": {
+          "byRepetition": [
+            67,
+            79,
+            86,
+            86,
+            86,
+            106,
+            106,
+            105,
+            86,
+            106
+          ],
+          "exact": 913,
+          "assigned": 6670,
+          "statusCounts": {
+            "execution_error": 605,
+            "scored": 6065
+          }
+        },
+        "schema": {
+          "byRepetition": [
+            5,
+            5,
+            10,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "exact": 55,
+          "assigned": 500,
+          "statusCounts": {
+            "scored": 463,
+            "execution_error": 37
+          }
+        },
+        "domains": {
+          "byRepetition": [
+            35,
+            27,
+            25,
+            40,
+            29,
+            40,
+            35,
+            20,
+            25,
+            35
+          ],
+          "exact": 311,
+          "assigned": 500,
+          "statusCounts": {
+            "scored": 458,
+            "execution_error": 42
+          }
+        },
+        "fullSessionSeconds": {
+          "median": 98.2880945,
+          "observed": 50,
+          "scheduled": 50
+        },
+        "domainGain": 256
+      },
+      "xhigh": {
+        "full": {
+          "byRepetition": [
+            86,
+            106,
+            126,
+            86,
+            86,
+            86,
+            106,
+            106,
+            106,
+            66
+          ],
+          "exact": 960,
+          "assigned": 6670,
+          "statusCounts": {
+            "scored": 6467,
+            "execution_error": 203
+          }
+        },
+        "schema": {
+          "byRepetition": [
+            5,
+            5,
+            10,
+            10,
+            5,
+            10,
+            5,
+            5,
+            5,
+            10
+          ],
+          "exact": 70,
+          "assigned": 500,
+          "statusCounts": {
+            "scored": 484,
+            "execution_error": 16
+          }
+        },
+        "domains": {
+          "byRepetition": [
+            40,
+            30,
+            37,
+            35,
+            35,
+            50,
+            19,
+            39,
+            35,
+            35
+          ],
+          "exact": 355,
+          "assigned": 500,
+          "statusCounts": {
+            "scored": 444,
+            "execution_error": 56
+          }
+        },
+        "fullSessionSeconds": {
+          "median": 214.9107185,
+          "observed": 50,
+          "scheduled": 50
+        },
+        "domainGain": 285
+      },
+      "domainGainChange": 29,
+      "fullExactChange": 47
+    },
+    {
+      "model": "gpt-6-luna",
+      "language": "Cypher",
+      "high": {
+        "full": {
+          "byRepetition": [
+            193,
+            146,
+            146,
+            266,
+            226,
+            246,
+            166,
+            349,
+            186,
+            249
+          ],
+          "exact": 2173,
+          "assigned": 6670,
+          "statusCounts": {
+            "scored": 6570,
+            "execution_error": 100
+          }
+        },
+        "schema": {
+          "byRepetition": [
+            5,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "exact": 95,
+          "assigned": 500,
+          "statusCounts": {
+            "scored": 462,
+            "execution_error": 38
+          }
+        },
+        "domains": {
+          "byRepetition": [
+            41,
+            40,
+            40,
+            34,
+            43,
+            35,
+            20,
+            21,
+            45,
+            38
+          ],
+          "exact": 357,
+          "assigned": 500,
+          "statusCounts": {
+            "scored": 429,
+            "execution_error": 71
+          }
+        },
+        "fullSessionSeconds": {
+          "median": 97.625598,
+          "observed": 50,
+          "scheduled": 50
+        },
+        "domainGain": 262
+      },
+      "xhigh": {
+        "full": {
+          "byRepetition": [
+            208,
+            264,
+            126,
+            126,
+            289,
+            168,
+            386,
+            166,
+            229,
+            286
+          ],
+          "exact": 2248,
+          "assigned": 6670,
+          "statusCounts": {
+            "scored": 6550,
+            "execution_error": 120
+          }
+        },
+        "schema": {
+          "byRepetition": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "exact": 100,
+          "assigned": 500,
+          "statusCounts": {
+            "scored": 460,
+            "execution_error": 40
+          }
+        },
+        "domains": {
+          "byRepetition": [
+            43,
+            42,
+            36,
+            35,
+            38,
+            30,
+            0,
+            49,
+            43,
+            40
+          ],
+          "exact": 356,
+          "assigned": 500,
+          "statusCounts": {
+            "scored": 422,
+            "execution_error": 78
+          }
+        },
+        "fullSessionSeconds": {
+          "median": 232.79503699999998,
+          "observed": 50,
+          "scheduled": 50
+        },
+        "domainGain": 256
+      },
+      "domainGainChange": -6,
+      "fullExactChange": 75
+    }
+  ]
+}

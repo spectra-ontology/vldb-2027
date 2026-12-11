@@ -1,0 +1,241 @@
+{
+  "efforts": {
+    "low": {
+      "sourceSha256": {
+        "full": "ca8881f81777a62fff3dda56af5745173e4fcee8b8ec7bf5895b420c53da0822",
+        "audit": "965e40ed2a184a260b960f3a0f32cebc0f17c0afee10c8dea62db71125b2957f",
+        "deviations": "f859278b232091b96fbfe528bc660e5a5be57d242f4736bdba6b325931383fef",
+        "usage": "b2d0f757dfcc83362adf4948d0a9064636cceaf259bd38deed9b4f9fbd655401",
+        "matched": "f8f89602a6683260718e26446c2d599f2909c4918e4006992e62274169567912",
+        "exposure": "7aa77274613b4fd41ecc18e07adbe102353d42d3b7061204ddeddcbca60521d4",
+        "pathFlags": "0ddd961c877022759fb75edae9984bbe483eb71358f92c38f117a360df2f6b85"
+      },
+      "assemblyDeviations": [
+        {
+          "runId": "claude-fable__cypher__RAN2_F",
+          "study": "full667",
+          "firstWriteSha256": "eea7c0bdcd6b0c23e816860aaea7df696b8bcee82bab5b39a42f833dfc3d53b8",
+          "deliveredSha256": "221d5e03d4e55f6c1fd66725ee7dd9c13f1d937dd6b3cc9c6a4ed08a90355d59"
+        },
+        {
+          "runId": "claude-haiku__cypher__RAN2_B",
+          "study": "full667",
+          "firstWriteSha256": "7e62264f086b7442f7a0e2fb9dce8add8f4905b3e4cd26f7faeb8060fb4f2c13",
+          "deliveredSha256": "7c153d23927338d4891dd336b3668d05a84a262be3f8692776597829cede8069"
+        },
+        {
+          "runId": "claude-haiku__cypher__RAN4_F",
+          "study": "full667",
+          "firstWriteSha256": "a24bd421ede3215420dbf322ac18174ddcd28f418509726a4b918fcdbfaa2fd1",
+          "deliveredSha256": "0d65b720bd0d2f7c45201d91671d8ad161000372824696ba2d3adcd32024a0b3"
+        },
+        {
+          "runId": "claude-haiku__cypher__RAN5_F",
+          "study": "full667",
+          "firstWriteSha256": "71f9db46575d121c214527aab3233d6bb48c3753e13ea58fb50acc3b0318940d",
+          "deliveredSha256": "177092c039cb9ff75fe66fdf6210e11b9b12b63878ea9a1650dc9612be844c09"
+        },
+        {
+          "runId": "claude-haiku__sql__RAN5_E",
+          "study": "full667",
+          "firstWriteSha256": "330cb34b9a43c967a5a6f08de74e2d8c5324734bc868b37470747961b5468f4d",
+          "deliveredSha256": "9340889e198f70ecda06eb1927fdc6f6040e92323b0af6ff0dcfc8854b882fb2"
+        },
+        {
+          "runId": "claude-opus-5-5__schema_domains__cypher_G",
+          "study": "matched50",
+          "firstWriteSha256": "c5c15dfea2adf4707809ea2b1cd7f2b559924e740f1975603fd8e071ec28ff5f",
+          "deliveredSha256": "9b0286f248d9a35f3389baa4aadea7c1f32f56d2cf01d862a05947f420ea503b"
+        },
+        {
+          "runId": "claude-opus-5-5__schema_only__cypher_C",
+          "study": "matched50",
+          "firstWriteSha256": "c8fa39d581acb6b0908c0589402a65556ca844b530853c502a96e4afaf06cec7",
+          "deliveredSha256": "212bd61fb22ba123351c59f62d6c17dd0611aae29ff86e460c09da1d84b04a10"
+        }
+      ],
+      "pathFlags": [
+        {
+          "runId": "claude-haiku__cypher__RAN5_A",
+          "toolResult": "File does not exist",
+          "requestedInput": "own tool-output path, mistyped",
+          "returnedContent": false,
+          "auditTraceSha256": "5d63d9a09c0395ab13f0339b182b96411ecd45472390588a97ee97dfc1c768ee"
+        }
+      ]
+    },
+    "medium": {
+      "sourceSha256": {
+        "full": "c1f1c1dae80648fff6a30428032ee627d0384b18da0a75eb9a72e7ef9c64409d",
+        "audit": "76b49abde286821816f6203fa138b5537394ead400ddb931483d277846c9836c",
+        "deviations": "d3e1f0f81d5cd845998c75772a2a886ccbe7e60d262404b1343e86f80ee6937a",
+        "usage": "3a8f521d54c2118e1da57f8cd89b61df31075b632486192382e8381e10afeeae",
+        "matched": "474883851be7b562786849d1f4c06a08c81ab72c8b530e2343ec4fca4b3fabf0",
+        "exposure": "7e39712985d772be05a28c77606037cbdf984995eb7430c2be4ad556dee4fa43"
+      },
+      "assemblyDeviations": [
+        {
+          "runId": "claude-haiku__sql__RAN5_B",
+          "study": "full667",
+          "firstWriteSha256": "ef15f7e2796d945beff809ff81a3ca97d38727732a7601f3e92a5d838fa25f14",
+          "deliveredSha256": "64216b560df54a9dc7d9a8180bf8a56d5a034a9763be78901e39776a41a87140"
+        },
+        {
+          "runId": "claude-haiku__sql__RAN4_J",
+          "study": "full667",
+          "firstWriteSha256": "02595910fea806c5f4b1c3bf0fd76b1004e93addccf99754b9c3c4733b6f5992",
+          "deliveredSha256": "c878068976ea1c2af556026ea2566165aa62b669fa3e50237329cdff6eee6202"
+        },
+        {
+          "runId": "claude-opus-5-5__schema_only__cypher_J",
+          "study": "matched50",
+          "firstWriteSha256": "6b307d90a33101cd127d5450469f5ffdd8c5319c5379d19369b4d357d538eeac",
+          "deliveredSha256": "9f41fa4be2a255dd0fdb74ff7d5a273d659736548a9453e55f6bc77a2492bfd8"
+        }
+      ],
+      "pathFlags": []
+    },
+    "high": {
+      "sourceSha256": {
+        "full": "e9285404fc520031b98ba643c5e8749c7d12899ad78d60100379c63aec25fced",
+        "audit": "953c3ca16dbace43fb13af86f19ef3815aaeb9e8d565311c89cfb6367c19cc11",
+        "deviations": "f37189fc2967d27afd68a52fa201e62227aaeec9e180b2d7019c8c1cbddf4349",
+        "usage": "e39395c80e5ccea73f05fa73264a45c89bc12cc8b90ba646dd41a06e6da333e7",
+        "matched": "f38acd757bb4fcfcc12f0089852e53b62a4a2478d90e86af232b5e2ffa3430db",
+        "exposure": "791c6004f86257c960b9dc43964a8280422b424afa72b06196f67f5bd79fdbb4",
+        "pathFlags": "b5e74a3127f62873f78046f2c6826ae7559fb58aa1f1fadf31a50c5210e53955",
+        "limitStops": "71e5d66cccab953fe1e99b21b669d890149af8e7d4a14935632058d44899e05a"
+      },
+      "assemblyDeviations": [
+        {
+          "runId": "claude-opus__cypher__RAN1_C",
+          "study": "full667",
+          "firstWriteSha256": "9322170bcde3c9512bfa7d53d7c4b5dcb12921db54347885b9c02276949e7fa6",
+          "deliveredSha256": "eda56a5b493040094ba7bc0a78c437db15141a33b3d29a5ad518ec2a4e5a8c04"
+        }
+      ],
+      "pathFlags": [
+        {
+          "runId": "claude-haiku__cypher__RAN2_A",
+          "toolResult": "File does not exist",
+          "requestedInput": "own tool-output path, mistyped",
+          "returnedContent": false,
+          "auditTraceSha256": "4b8c13e681ab13779f32d8d51799d0c85cbcb312042ca3cd2fc2a88fdcdf5c56"
+        },
+        {
+          "runId": "claude-haiku__sql__RAN3_I",
+          "toolResult": "File does not exist",
+          "requestedInput": "own tool-output path, mistyped",
+          "returnedContent": false,
+          "auditTraceSha256": "f356986e746bb4dfe5df7f0b8cfd268469615cf1dc258826fc35c00742d9f7c5"
+        },
+        {
+          "runId": "claude-haiku__cypher__RAN5_J",
+          "toolResult": "File does not exist",
+          "requestedInput": "own tool-output path, mistyped",
+          "returnedContent": false,
+          "auditTraceSha256": "d11c7d9d5e95effbc0adca1825028248837ba9bfe2e0ce611dcd862a3c0e08d1"
+        }
+      ],
+      "limitStops": [
+        {
+          "study": "full667",
+          "runId": "claude-fable__cypher__RAN2_F",
+          "attempt": 1,
+          "recordedStatus": "model_no_submission",
+          "receiptSha256": "55c58e857022fb91dbc48877689ea5ce22e225d463ec69d885f7fd5ef9994b0a"
+        },
+        {
+          "study": "full667",
+          "runId": "claude-fable__sql__RAN2_F",
+          "attempt": 1,
+          "recordedStatus": "model_no_submission",
+          "receiptSha256": "ac45285489a83e9310dc010f443645f84b7ca15e0a08e1b971eb9b61c40256c6"
+        },
+        {
+          "study": "full667",
+          "runId": "claude-fable__cypher__RAN3_F",
+          "attempt": 1,
+          "recordedStatus": "model_no_submission",
+          "receiptSha256": "d32f5378a5dd0906ce07e918f41a06b988ef8c222c6114598702d38a00efe9aa"
+        },
+        {
+          "study": "full667",
+          "runId": "claude-fable__sql__RAN4_F",
+          "attempt": 1,
+          "recordedStatus": "model_no_submission",
+          "receiptSha256": "9b51e04d8d33f2e8866f4d9cc79db58325081739c552d4036f8556157158800a"
+        }
+      ]
+    }
+  },
+  "intervalMethod": {
+    "bootstrapUnit": "WG/family cluster",
+    "bootstrapResamples": 10000,
+    "bootstrapSeed": 20261112
+  },
+  "full667Sensitivity": [
+    {
+      "effort": "low",
+      "model": "claude-fable-5-2",
+      "language": "cypher",
+      "omittedRepetitions": [
+        "F"
+      ],
+      "allExact": 3774,
+      "allAssignments": 6670,
+      "otherExact": 3407,
+      "otherAssignments": 6003
+    },
+    {
+      "effort": "low",
+      "model": "claude-haiku-5-5",
+      "language": "cypher",
+      "omittedRepetitions": [
+        "B",
+        "F"
+      ],
+      "allExact": 1836,
+      "allAssignments": 6670,
+      "otherExact": 1381,
+      "otherAssignments": 5336
+    },
+    {
+      "effort": "low",
+      "model": "claude-haiku-5-5",
+      "language": "sql",
+      "omittedRepetitions": [
+        "E"
+      ],
+      "allExact": 899,
+      "allAssignments": 6670,
+      "otherExact": 813,
+      "otherAssignments": 6003
+    },
+    {
+      "effort": "medium",
+      "model": "claude-haiku-5-5",
+      "language": "sql",
+      "omittedRepetitions": [
+        "B",
+        "J"
+      ],
+      "allExact": 841,
+      "allAssignments": 6670,
+      "otherExact": 669,
+      "otherAssignments": 5336
+    },
+    {
+      "effort": "high",
+      "model": "claude-opus-5-5",
+      "language": "cypher",
+      "omittedRepetitions": [
+        "C"
+      ],
+      "allExact": 6135,
+      "allAssignments": 6670,
+      "otherExact": 5606,
+      "otherAssignments": 6003
+    }
+  ]
+}

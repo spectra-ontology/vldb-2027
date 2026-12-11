@@ -1,0 +1,1124 @@
+{
+  "settings": 48,
+  "assignments": 48000,
+  "contrasts": [
+    {
+      "platform": "Claude",
+      "model": "claude-fable-5-2",
+      "effort": "low",
+      "language": "cypher",
+      "conditions": {
+        "schema_only": {
+          "assigned": 500,
+          "exact": 255,
+          "exactAllTen": 10
+        },
+        "schema_domains": {
+          "assigned": 500,
+          "exact": 490,
+          "exactAllTen": 45
+        }
+      },
+      "change": {
+        "exact": 235,
+        "exactAllTen": 35
+      }
+    },
+    {
+      "platform": "Claude",
+      "model": "claude-fable-5-2",
+      "effort": "low",
+      "language": "sql",
+      "conditions": {
+        "schema_only": {
+          "assigned": 500,
+          "exact": 100,
+          "exactAllTen": 10
+        },
+        "schema_domains": {
+          "assigned": 500,
+          "exact": 500,
+          "exactAllTen": 50
+        }
+      },
+      "change": {
+        "exact": 400,
+        "exactAllTen": 40
+      }
+    },
+    {
+      "platform": "Claude",
+      "model": "claude-fable-5-2",
+      "effort": "medium",
+      "language": "cypher",
+      "conditions": {
+        "schema_only": {
+          "assigned": 500,
+          "exact": 245,
+          "exactAllTen": 10
+        },
+        "schema_domains": {
+          "assigned": 500,
+          "exact": 485,
+          "exactAllTen": 45
+        }
+      },
+      "change": {
+        "exact": 240,
+        "exactAllTen": 35
+      }
+    },
+    {
+      "platform": "Claude",
+      "model": "claude-fable-5-2",
+      "effort": "medium",
+      "language": "sql",
+      "conditions": {
+        "schema_only": {
+          "assigned": 500,
+          "exact": 100,
+          "exactAllTen": 10
+        },
+        "schema_domains": {
+          "assigned": 500,
+          "exact": 500,
+          "exactAllTen": 50
+        }
+      },
+      "change": {
+        "exact": 400,
+        "exactAllTen": 40
+      }
+    },
+    {
+      "platform": "Claude",
+      "model": "claude-haiku-5-5",
+      "effort": "low",
+      "language": "cypher",
+      "conditions": {
+        "schema_only": {
+          "assigned": 500,
+          "exact": 135,
+          "exactAllTen": 10
+        },
+        "schema_domains": {
+          "assigned": 500,
+          "exact": 440,
+          "exactAllTen": 0
+        }
+      },
+      "change": {
+        "exact": 305,
+        "exactAllTen": -10
+      }
+    },
+    {
+      "platform": "Claude",
+      "model": "claude-haiku-5-5",
+      "effort": "low",
+      "language": "sql",
+      "conditions": {
+        "schema_only": {
+          "assigned": 500,
+          "exact": 80,
+          "exactAllTen": 5
+        },
+        "schema_domains": {
+          "assigned": 500,
+          "exact": 227,
+          "exactAllTen": 5
+        }
+      },
+      "change": {
+        "exact": 147,
+        "exactAllTen": 0
+      }
+    },
+    {
+      "platform": "Claude",
+      "model": "claude-haiku-5-5",
+      "effort": "medium",
+      "language": "cypher",
+      "conditions": {
+        "schema_only": {
+          "assigned": 500,
+          "exact": 123,
+          "exactAllTen": 0
+        },
+        "schema_domains": {
+          "assigned": 500,
+          "exact": 449,
+          "exactAllTen": 0
+        }
+      },
+      "change": {
+        "exact": 326,
+        "exactAllTen": 0
+      }
+    },
+    {
+      "platform": "Claude",
+      "model": "claude-haiku-5-5",
+      "effort": "medium",
+      "language": "sql",
+      "conditions": {
+        "schema_only": {
+          "assigned": 500,
+          "exact": 100,
+          "exactAllTen": 0
+        },
+        "schema_domains": {
+          "assigned": 500,
+          "exact": 426,
+          "exactAllTen": 7
+        }
+      },
+      "change": {
+        "exact": 326,
+        "exactAllTen": 7
+      }
+    },
+    {
+      "platform": "Claude",
+      "model": "claude-opus-5-5",
+      "effort": "low",
+      "language": "cypher",
+      "conditions": {
+        "schema_only": {
+          "assigned": 500,
+          "exact": 138,
+          "exactAllTen": 10
+        },
+        "schema_domains": {
+          "assigned": 500,
+          "exact": 488,
+          "exactAllTen": 43
+        }
+      },
+      "change": {
+        "exact": 350,
+        "exactAllTen": 33
+      }
+    },
+    {
+      "platform": "Claude",
+      "model": "claude-opus-5-5",
+      "effort": "low",
+      "language": "sql",
+      "conditions": {
+        "schema_only": {
+          "assigned": 500,
+          "exact": 195,
+          "exactAllTen": 6
+        },
+        "schema_domains": {
+          "assigned": 500,
+          "exact": 439,
+          "exactAllTen": 23
+        }
+      },
+      "change": {
+        "exact": 244,
+        "exactAllTen": 17
+      }
+    },
+    {
+      "platform": "Claude",
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "language": "cypher",
+      "conditions": {
+        "schema_only": {
+          "assigned": 500,
+          "exact": 177,
+          "exactAllTen": 10
+        },
+        "schema_domains": {
+          "assigned": 500,
+          "exact": 471,
+          "exactAllTen": 43
+        }
+      },
+      "change": {
+        "exact": 294,
+        "exactAllTen": 33
+      }
+    },
+    {
+      "platform": "Claude",
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "language": "sql",
+      "conditions": {
+        "schema_only": {
+          "assigned": 500,
+          "exact": 135,
+          "exactAllTen": 6
+        },
+        "schema_domains": {
+          "assigned": 500,
+          "exact": 422,
+          "exactAllTen": 15
+        }
+      },
+      "change": {
+        "exact": 287,
+        "exactAllTen": 9
+      }
+    },
+    {
+      "platform": "Claude",
+      "model": "claude-sonnet-5-5",
+      "effort": "low",
+      "language": "cypher",
+      "conditions": {
+        "schema_only": {
+          "assigned": 500,
+          "exact": 137,
+          "exactAllTen": 10
+        },
+        "schema_domains": {
+          "assigned": 500,
+          "exact": 500,
+          "exactAllTen": 50
+        }
+      },
+      "change": {
+        "exact": 363,
+        "exactAllTen": 40
+      }
+    },
+    {
+      "platform": "Claude",
+      "model": "claude-sonnet-5-5",
+      "effort": "low",
+      "language": "sql",
+      "conditions": {
+        "schema_only": {
+          "assigned": 500,
+          "exact": 140,
+          "exactAllTen": 10
+        },
+        "schema_domains": {
+          "assigned": 500,
+          "exact": 500,
+          "exactAllTen": 50
+        }
+      },
+      "change": {
+        "exact": 360,
+        "exactAllTen": 40
+      }
+    },
+    {
+      "platform": "Claude",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "language": "cypher",
+      "conditions": {
+        "schema_only": {
+          "assigned": 500,
+          "exact": 140,
+          "exactAllTen": 10
+        },
+        "schema_domains": {
+          "assigned": 500,
+          "exact": 500,
+          "exactAllTen": 50
+        }
+      },
+      "change": {
+        "exact": 360,
+        "exactAllTen": 40
+      }
+    },
+    {
+      "platform": "Claude",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "language": "sql",
+      "conditions": {
+        "schema_only": {
+          "assigned": 500,
+          "exact": 100,
+          "exactAllTen": 10
+        },
+        "schema_domains": {
+          "assigned": 500,
+          "exact": 500,
+          "exactAllTen": 50
+        }
+      },
+      "change": {
+        "exact": 400,
+        "exactAllTen": 40
+      }
+    },
+    {
+      "platform": "Codex",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "language": "cypher",
+      "conditions": {
+        "schema_only": {
+          "assigned": 500,
+          "exact": 95,
+          "exactAllTen": 5
+        },
+        "schema_domains": {
+          "assigned": 500,
+          "exact": 357,
+          "exactAllTen": 8
+        }
+      },
+      "change": {
+        "exact": 262,
+        "exactAllTen": 3
+      }
+    },
+    {
+      "platform": "Codex",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "language": "sql",
+      "conditions": {
+        "schema_only": {
+          "assigned": 500,
+          "exact": 55,
+          "exactAllTen": 5
+        },
+        "schema_domains": {
+          "assigned": 500,
+          "exact": 311,
+          "exactAllTen": 10
+        }
+      },
+      "change": {
+        "exact": 256,
+        "exactAllTen": 5
+      }
+    },
+    {
+      "platform": "Codex",
+      "model": "gpt-6-luna",
+      "effort": "low",
+      "language": "cypher",
+      "conditions": {
+        "schema_only": {
+          "assigned": 500,
+          "exact": 34,
+          "exactAllTen": 0
+        },
+        "schema_domains": {
+          "assigned": 500,
+          "exact": 176,
+          "exactAllTen": 0
+        }
+      },
+      "change": {
+        "exact": 142,
+        "exactAllTen": 0
+      }
+    },
+    {
+      "platform": "Codex",
+      "model": "gpt-6-luna",
+      "effort": "low",
+      "language": "sql",
+      "conditions": {
+        "schema_only": {
+          "assigned": 500,
+          "exact": 45,
+          "exactAllTen": 0
+        },
+        "schema_domains": {
+          "assigned": 500,
+          "exact": 224,
+          "exactAllTen": 0
+        }
+      },
+      "change": {
+        "exact": 179,
+        "exactAllTen": 0
+      }
+    },
+    {
+      "platform": "Codex",
+      "model": "gpt-6-luna",
+      "effort": "medium",
+      "language": "cypher",
+      "conditions": {
+        "schema_only": {
+          "assigned": 500,
+          "exact": 60,
+          "exactAllTen": 0
+        },
+        "schema_domains": {
+          "assigned": 500,
+          "exact": 66,
+          "exactAllTen": 0
+        }
+      },
+      "change": {
+        "exact": 6,
+        "exactAllTen": 0
+      }
+    },
+    {
+      "platform": "Codex",
+      "model": "gpt-6-luna",
+      "effort": "medium",
+      "language": "sql",
+      "conditions": {
+        "schema_only": {
+          "assigned": 500,
+          "exact": 25,
+          "exactAllTen": 0
+        },
+        "schema_domains": {
+          "assigned": 500,
+          "exact": 123,
+          "exactAllTen": 0
+        }
+      },
+      "change": {
+        "exact": 98,
+        "exactAllTen": 0
+      }
+    },
+    {
+      "platform": "Codex",
+      "model": "gpt-6.1-terra",
+      "effort": "high",
+      "language": "cypher",
+      "conditions": {
+        "schema_only": {
+          "assigned": 500,
+          "exact": 100,
+          "exactAllTen": 10
+        },
+        "schema_domains": {
+          "assigned": 500,
+          "exact": 480,
+          "exactAllTen": 40
+        }
+      },
+      "change": {
+        "exact": 380,
+        "exactAllTen": 30
+      }
+    },
+    {
+      "platform": "Codex",
+      "model": "gpt-6.1-terra",
+      "effort": "high",
+      "language": "sql",
+      "conditions": {
+        "schema_only": {
+          "assigned": 500,
+          "exact": 100,
+          "exactAllTen": 10
+        },
+        "schema_domains": {
+          "assigned": 500,
+          "exact": 500,
+          "exactAllTen": 50
+        }
+      },
+      "change": {
+        "exact": 400,
+        "exactAllTen": 40
+      }
+    },
+    {
+      "platform": "Codex",
+      "model": "gpt-6.1-terra",
+      "effort": "low",
+      "language": "cypher",
+      "conditions": {
+        "schema_only": {
+          "assigned": 500,
+          "exact": 100,
+          "exactAllTen": 10
+        },
+        "schema_domains": {
+          "assigned": 500,
+          "exact": 481,
+          "exactAllTen": 40
+        }
+      },
+      "change": {
+        "exact": 381,
+        "exactAllTen": 30
+      }
+    },
+    {
+      "platform": "Codex",
+      "model": "gpt-6.1-terra",
+      "effort": "low",
+      "language": "sql",
+      "conditions": {
+        "schema_only": {
+          "assigned": 500,
+          "exact": 100,
+          "exactAllTen": 10
+        },
+        "schema_domains": {
+          "assigned": 500,
+          "exact": 500,
+          "exactAllTen": 50
+        }
+      },
+      "change": {
+        "exact": 400,
+        "exactAllTen": 40
+      }
+    },
+    {
+      "platform": "Codex",
+      "model": "gpt-6.1-terra",
+      "effort": "medium",
+      "language": "cypher",
+      "conditions": {
+        "schema_only": {
+          "assigned": 500,
+          "exact": 100,
+          "exactAllTen": 10
+        },
+        "schema_domains": {
+          "assigned": 500,
+          "exact": 480,
+          "exactAllTen": 40
+        }
+      },
+      "change": {
+        "exact": 380,
+        "exactAllTen": 30
+      }
+    },
+    {
+      "platform": "Codex",
+      "model": "gpt-6.1-terra",
+      "effort": "medium",
+      "language": "sql",
+      "conditions": {
+        "schema_only": {
+          "assigned": 500,
+          "exact": 100,
+          "exactAllTen": 10
+        },
+        "schema_domains": {
+          "assigned": 500,
+          "exact": 500,
+          "exactAllTen": 50
+        }
+      },
+      "change": {
+        "exact": 400,
+        "exactAllTen": 40
+      }
+    },
+    {
+      "platform": "Codex",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "language": "cypher",
+      "conditions": {
+        "schema_only": {
+          "assigned": 500,
+          "exact": 100,
+          "exactAllTen": 10
+        },
+        "schema_domains": {
+          "assigned": 500,
+          "exact": 500,
+          "exactAllTen": 50
+        }
+      },
+      "change": {
+        "exact": 400,
+        "exactAllTen": 40
+      }
+    },
+    {
+      "platform": "Codex",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "language": "sql",
+      "conditions": {
+        "schema_only": {
+          "assigned": 500,
+          "exact": 100,
+          "exactAllTen": 10
+        },
+        "schema_domains": {
+          "assigned": 500,
+          "exact": 500,
+          "exactAllTen": 50
+        }
+      },
+      "change": {
+        "exact": 400,
+        "exactAllTen": 40
+      }
+    },
+    {
+      "platform": "Codex",
+      "model": "gpt-6.2-astra",
+      "effort": "low",
+      "language": "cypher",
+      "conditions": {
+        "schema_only": {
+          "assigned": 500,
+          "exact": 100,
+          "exactAllTen": 10
+        },
+        "schema_domains": {
+          "assigned": 500,
+          "exact": 500,
+          "exactAllTen": 50
+        }
+      },
+      "change": {
+        "exact": 400,
+        "exactAllTen": 40
+      }
+    },
+    {
+      "platform": "Codex",
+      "model": "gpt-6.2-astra",
+      "effort": "low",
+      "language": "sql",
+      "conditions": {
+        "schema_only": {
+          "assigned": 500,
+          "exact": 100,
+          "exactAllTen": 10
+        },
+        "schema_domains": {
+          "assigned": 500,
+          "exact": 496,
+          "exactAllTen": 49
+        }
+      },
+      "change": {
+        "exact": 396,
+        "exactAllTen": 39
+      }
+    },
+    {
+      "platform": "Codex",
+      "model": "gpt-6.2-astra",
+      "effort": "medium",
+      "language": "cypher",
+      "conditions": {
+        "schema_only": {
+          "assigned": 500,
+          "exact": 100,
+          "exactAllTen": 10
+        },
+        "schema_domains": {
+          "assigned": 500,
+          "exact": 495,
+          "exactAllTen": 45
+        }
+      },
+      "change": {
+        "exact": 395,
+        "exactAllTen": 35
+      }
+    },
+    {
+      "platform": "Codex",
+      "model": "gpt-6.2-astra",
+      "effort": "medium",
+      "language": "sql",
+      "conditions": {
+        "schema_only": {
+          "assigned": 500,
+          "exact": 100,
+          "exactAllTen": 10
+        },
+        "schema_domains": {
+          "assigned": 500,
+          "exact": 500,
+          "exactAllTen": 50
+        }
+      },
+      "change": {
+        "exact": 400,
+        "exactAllTen": 40
+      }
+    },
+    {
+      "platform": "Codex",
+      "model": "gpt-6.2-sol",
+      "effort": "high",
+      "language": "cypher",
+      "conditions": {
+        "schema_only": {
+          "assigned": 500,
+          "exact": 100,
+          "exactAllTen": 10
+        },
+        "schema_domains": {
+          "assigned": 500,
+          "exact": 479,
+          "exactAllTen": 39
+        }
+      },
+      "change": {
+        "exact": 379,
+        "exactAllTen": 29
+      }
+    },
+    {
+      "platform": "Codex",
+      "model": "gpt-6.2-sol",
+      "effort": "high",
+      "language": "sql",
+      "conditions": {
+        "schema_only": {
+          "assigned": 500,
+          "exact": 100,
+          "exactAllTen": 10
+        },
+        "schema_domains": {
+          "assigned": 500,
+          "exact": 500,
+          "exactAllTen": 50
+        }
+      },
+      "change": {
+        "exact": 400,
+        "exactAllTen": 40
+      }
+    },
+    {
+      "platform": "Codex",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "language": "cypher",
+      "conditions": {
+        "schema_only": {
+          "assigned": 500,
+          "exact": 100,
+          "exactAllTen": 10
+        },
+        "schema_domains": {
+          "assigned": 500,
+          "exact": 405,
+          "exactAllTen": 17
+        }
+      },
+      "change": {
+        "exact": 305,
+        "exactAllTen": 7
+      }
+    },
+    {
+      "platform": "Codex",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "language": "sql",
+      "conditions": {
+        "schema_only": {
+          "assigned": 500,
+          "exact": 100,
+          "exactAllTen": 10
+        },
+        "schema_domains": {
+          "assigned": 500,
+          "exact": 497,
+          "exactAllTen": 47
+        }
+      },
+      "change": {
+        "exact": 397,
+        "exactAllTen": 37
+      }
+    },
+    {
+      "platform": "Codex",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "language": "cypher",
+      "conditions": {
+        "schema_only": {
+          "assigned": 500,
+          "exact": 100,
+          "exactAllTen": 10
+        },
+        "schema_domains": {
+          "assigned": 500,
+          "exact": 480,
+          "exactAllTen": 35
+        }
+      },
+      "change": {
+        "exact": 380,
+        "exactAllTen": 25
+      }
+    },
+    {
+      "platform": "Codex",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "language": "sql",
+      "conditions": {
+        "schema_only": {
+          "assigned": 500,
+          "exact": 100,
+          "exactAllTen": 10
+        },
+        "schema_domains": {
+          "assigned": 500,
+          "exact": 500,
+          "exactAllTen": 50
+        }
+      },
+      "change": {
+        "exact": 400,
+        "exactAllTen": 40
+      }
+    },
+    {
+      "platform": "Claude",
+      "model": "claude-fable-5-2",
+      "effort": "high",
+      "language": "cypher",
+      "conditions": {
+        "schema_only": {
+          "assigned": 500,
+          "exact": 340,
+          "exactAllTen": 10
+        },
+        "schema_domains": {
+          "assigned": 500,
+          "exact": 495,
+          "exactAllTen": 45
+        }
+      },
+      "change": {
+        "exact": 155,
+        "exactAllTen": 35
+      }
+    },
+    {
+      "platform": "Claude",
+      "model": "claude-fable-5-2",
+      "effort": "high",
+      "language": "sql",
+      "conditions": {
+        "schema_only": {
+          "assigned": 500,
+          "exact": 380,
+          "exactAllTen": 10
+        },
+        "schema_domains": {
+          "assigned": 500,
+          "exact": 500,
+          "exactAllTen": 50
+        }
+      },
+      "change": {
+        "exact": 120,
+        "exactAllTen": 40
+      }
+    },
+    {
+      "platform": "Claude",
+      "model": "claude-haiku-5-5",
+      "effort": "high",
+      "language": "cypher",
+      "conditions": {
+        "schema_only": {
+          "assigned": 500,
+          "exact": 100,
+          "exactAllTen": 10
+        },
+        "schema_domains": {
+          "assigned": 500,
+          "exact": 500,
+          "exactAllTen": 50
+        }
+      },
+      "change": {
+        "exact": 400,
+        "exactAllTen": 40
+      }
+    },
+    {
+      "platform": "Claude",
+      "model": "claude-haiku-5-5",
+      "effort": "high",
+      "language": "sql",
+      "conditions": {
+        "schema_only": {
+          "assigned": 500,
+          "exact": 98,
+          "exactAllTen": 5
+        },
+        "schema_domains": {
+          "assigned": 500,
+          "exact": 455,
+          "exactAllTen": 5
+        }
+      },
+      "change": {
+        "exact": 357,
+        "exactAllTen": 0
+      }
+    },
+    {
+      "platform": "Claude",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "language": "cypher",
+      "conditions": {
+        "schema_only": {
+          "assigned": 500,
+          "exact": 210,
+          "exactAllTen": 10
+        },
+        "schema_domains": {
+          "assigned": 500,
+          "exact": 455,
+          "exactAllTen": 45
+        }
+      },
+      "change": {
+        "exact": 245,
+        "exactAllTen": 35
+      }
+    },
+    {
+      "platform": "Claude",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "language": "sql",
+      "conditions": {
+        "schema_only": {
+          "assigned": 500,
+          "exact": 111,
+          "exactAllTen": 6
+        },
+        "schema_domains": {
+          "assigned": 500,
+          "exact": 495,
+          "exactAllTen": 45
+        }
+      },
+      "change": {
+        "exact": 384,
+        "exactAllTen": 39
+      }
+    },
+    {
+      "platform": "Claude",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "language": "cypher",
+      "conditions": {
+        "schema_only": {
+          "assigned": 500,
+          "exact": 180,
+          "exactAllTen": 10
+        },
+        "schema_domains": {
+          "assigned": 500,
+          "exact": 500,
+          "exactAllTen": 50
+        }
+      },
+      "change": {
+        "exact": 320,
+        "exactAllTen": 40
+      }
+    },
+    {
+      "platform": "Claude",
+      "model": "claude-sonnet-5-5",
+      "effort": "high",
+      "language": "sql",
+      "conditions": {
+        "schema_only": {
+          "assigned": 500,
+          "exact": 100,
+          "exactAllTen": 10
+        },
+        "schema_domains": {
+          "assigned": 500,
+          "exact": 500,
+          "exactAllTen": 50
+        }
+      },
+      "change": {
+        "exact": 400,
+        "exactAllTen": 40
+      }
+    }
+  ],
+  "byFamily": {
+    "clause_history": {
+      "assignedPerInput": 2400,
+      "schema_only": 205,
+      "schema_domains": 2082
+    },
+    "clause_neighbours": {
+      "assignedPerInput": 2400,
+      "schema_only": 195,
+      "schema_domains": 2095
+    },
+    "disposition_pack": {
+      "assignedPerInput": 2400,
+      "schema_only": 203,
+      "schema_domains": 2127
+    },
+    "first_change": {
+      "assignedPerInput": 2400,
+      "schema_only": 192,
+      "schema_domains": 2095
+    },
+    "full_chain": {
+      "assignedPerInput": 2400,
+      "schema_only": 200,
+      "schema_domains": 2104
+    },
+    "pack_lookup": {
+      "assignedPerInput": 2400,
+      "schema_only": 2085,
+      "schema_domains": 2218
+    },
+    "pack_lookup_empty": {
+      "assignedPerInput": 2400,
+      "schema_only": 2296,
+      "schema_domains": 2300
+    },
+    "pack_origin": {
+      "assignedPerInput": 2400,
+      "schema_only": 209,
+      "schema_domains": 2219
+    },
+    "previous_pack": {
+      "assignedPerInput": 2400,
+      "schema_only": 177,
+      "schema_domains": 1958
+    },
+    "revision_chain": {
+      "assignedPerInput": 2400,
+      "schema_only": 171,
+      "schema_domains": 2089
+    },
+    "both_pack_lookup_families": {
+      "assignedPerInput": 4800,
+      "schema_only": 4381,
+      "schema_domains": 4518
+    },
+    "other_eight_families": {
+      "assignedPerInput": 19200,
+      "schema_only": 1552,
+      "schema_domains": 16769
+    }
+  }
+}

@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use the records, the benchmark or the stored results, please cite the paper below."
+type: dataset
+title: "Reproducibility package of SPECTRA: An Ontology and Benchmark for 3GPP Traceability"
+abstract: >-
+  Source-bound traceability records of the five 3GPP Radio Access Network
+  working groups in JSON-LD and SQLite, the OWL ontology and SHACL shapes
+  they instantiate, a benchmark of 667 chain questions in seven families
+  with its build gate, the stored responses and scores of every evaluated
+  condition, the per-item diagnosis of agent misses, and the scripts that
+  produced them. The package refers to 3GPP documents by identifier,
+  archive path, SHA-256 and locator, and a restore script fetches the cited
+  meeting reports from the public 3GPP archive.
+  Project-authored components use CC BY 4.0; source-derived content retains
+  its original rights, as detailed in LICENSE.
+authors:
+  - family-names: Choi
+    given-names: Sihyeon
+    affiliation: "Samsung Electronics"
+keywords:
+  - 3GPP
+  - Standardization process
+  - Document traceability
+  - Benchmark
+  - Text-to-SQL
+  - Text-to-Cypher
+  - Ontology
+  - Knowledge graph
+url: "https://github.com/spectra-ontology/vldb-2027"
+repository-code: "https://github.com/spectra-ontology/vldb-2027"
+preferred-citation:
+  type: article
+  title: "SPECTRA: An Ontology and Benchmark for 3GPP Traceability [Experiment, Analysis & Benchmark]"
+  authors:
+    - family-names: Choi
+      given-names: Sihyeon
+      affiliation: "Samsung Electronics"
+  year: 2026
+  notes: "Manuscript in preparation; reproducibility package publicly available."
+  url: "https://github.com/spectra-ontology/vldb-2027"

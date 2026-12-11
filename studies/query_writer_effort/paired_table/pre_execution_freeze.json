@@ -1,0 +1,32 @@
+{
+  "frozenUtc": "2026-12-03T01:10:38.654961+00:00",
+  "caseCount": 20,
+  "assigned": 1000,
+  "scheduleSha256": "dfcbe0f87b2fe8be00391c27cdf5022fbfa5e153d48b589728d5bccd222138cd",
+  "protocolSha256": "0461dbc13d00e90580d990c52bdedbbc927571cc627bb6a9aaf3e5aea480b3de",
+  "sourceSha256": {
+    "codex_effort_sweep/collect.py": "00f4e1c22146019c061b395c001bc864538c8c11877b67f58791ca73eef15f34",
+    "codex_effort_sweep/evaluate.py": "6e958634cbaa3768dc738360a0769523a1c4ac0b4a43ba282f17f968082e0585",
+    "codex_effort_sweep/recover_attempt.py": "1f38891ff7584f3e888247ac3fd0434b9486b24a42d311c46d31b228f9d306c8",
+    "codex_effort_sweep/effort_scope.py": "1a438f9e54e2e10528c0ccea42b1374f81424dcd2cd5162380e0b0470386bdfa",
+    "codex_effort_sweep/writer_audit.py": "9ecdcf4a789645ea738bb68077bd2ce8fd4f657d1307b426251e00c62fa99b17",
+    "codex_effort_sweep/writer_sensitivity.py": "ea25d2f4cf13f804566bfc59f2bdfee0699b484d2bbd65df86b53acf1a91de79",
+    "figure3_full_benchmark/score.py": "2bc9cad72e8dc271616c918d67a4bf72fb46b5c99bddf8776ea245933f95c91d",
+    "figure3_full_benchmark/score_pending.py": "39b5879afbe4e0b8ed981d1d203732df262d6fa9ee17cf5eeb5b23d950043b87",
+    "multimodel/cohort_manifest.json": "d91632ff1cad7c6e1ba39f0b8916e2fe2e7ada694f8ad4d8fbfb85dad5b4ec2e"
+  },
+  "originalScheduleSha256": "2c18ded06722394b89b98780b8e71256746adbd65ff726fdc6cd080811709c74",
+  "packetSha256": {
+    "multimodel/packets/cypher_schema_only.txt": "df7d9c24b87c16372c68fc3e6d5b11c3f159432e2ca6788be9683c824404b72b",
+    "multimodel/packets/cypher_schema_domains.txt": "9470f0c2048cc449749f4eb7a1aa20e2e5e384d29a1264e5cd5fea5f922b62bb"
+  },
+  "releaseScoringInputSha256": {
+    "benchmark/items_final/gate/core/chain_items_admitted.jsonl": "9f1b58a248ae56485d0349e4254d66e786f091fd7d838f0a8b1cedab5e6a0be2",
+    "benchmark/items_final/gate/ran5/chain_items_admitted.jsonl": "2ef1d3bab23f9d3e7fb8827fb976ad7179454bac093198d2be3a28ab39c16d64",
+    "studies/matched_domains/rescore.py": "f260c56f766acf330ce49b46d6b2f9ed2d336625b2508be50df246e301c31c33",
+    "studies/matched_domains/evidence/meeting_identity_source.json": "ff85c147dc3a2c675f44f1928eb9d70b05c58eb6ed2ac330b6228eb0ca3fab4d",
+    "studies/codex_model_comparison/replay_queries.py": "c33979fd691947aa45625aab1df4df1404afc3cbc18363b358c5b697b729c553",
+    "studies/matched_domains/frozen/protocol.json": "f490a539d000be9f92357811a3eb721bf5a7213f7de442c6e8992b3142186260",
+    "studies/matched_domains/gold/selected_items.json": "d88080633e73e93a3d46feac0a9b10be13741ef36db5cfbbc2a411d0e9acf726"
+  }
+}
