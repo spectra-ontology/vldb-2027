@@ -89,7 +89,21 @@ def main():
                            "distinct_exact_observed_within_60s": len(observed[version])}
     original_old_only = exact[old] - exact[new]
     assert all(passes[new][key]["error"] == "interrupted" for key in original_old_only)
+    new_only = exact[new] - exact[old]
+    assert all(passes[old][k]["error"] == "interrupted" for k in new_only)
+    assert selected == archive - exact[old] and exact[old] <= archive
+    assert all(passes[old][k]["family"] == "full_chain" for k in selected)
+    assert all(passes[new][k]["family"] == "revision_chain" for k in new_only)
+    summary = read(ANALYSIS / "release_replay_summary.json")
+    assert new_only == {tuple(r["key"]) for r in summary["gainedUnderNew"]}
+    assert selected == {tuple(r["key"]) for r in summary["oldReplayDiffersFromStored"]}
+    comparison = {"exact_on_both": len(exact[old] & exact[new]),
+                  "exact_only_on_3.37.2": len(original_old_only),
+                  "exact_only_on_3.50.4_revision_chain": len(new_only),
+                  "net_difference": len(exact[old]) - len(exact[new])}
     print(json.dumps({"archive": archive_counts, "sqlite_releases": counts,
+                      "archived_exact_interrupted_on_3.37.2_full_chain": len(selected),
+                      "paired_first_pass": comparison,
                       "first_pass_plan_comparison": original_plan_cohort(original_old_only)}, indent=2))
 
 

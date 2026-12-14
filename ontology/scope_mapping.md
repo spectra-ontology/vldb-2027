@@ -16,6 +16,25 @@ The U003 example links disposition `RAN5:DOC-107-R5-253194-b8632:R5-253194` to t
 
 Across the released graph records, dispositions linked to marked resolutions span all three target scopes. They include 330,405 `whole_target`, 130 `subdocument` and 21,540 `undetermined` records.
 
+## Cypher filters on report entries
+
+The archived Codex queries illustrate why the two scope fields matter. With the [schema alone](../responses/chain_eval/codex/), all 481 questions requiring a disposition returned empty results in both languages. The SQL filters omitted `whole_target` from their lists of target scopes. The Cypher filters tested the event marker and omitted its stored value, `document_disposition`.
+
+Codex answered 665 of 667 questions exactly in Cypher under each of two conditions, [value domains](../responses/chain_eval/codex_v2/responses/RAN1_cy_dom_codex.jsonl) and [exploration](../responses/chain_eval/codex_v2/responses/RAN1_cy_exp_codex.jsonl). On the two remaining questions, the queries in both conditions required the document-entry marker and returned the same rows.
+
+| Question | Gold rows | Returned | Omitted endorsements |
+|---|---:|---:|---:|
+| [Disposition and pack for R1-2009625](../benchmark/items_final/gate/core/chain_items_admitted.jsonl#L31) | 2 | 1 | 1 |
+| [Origins of RP-253013](../benchmark/items_final/gate/core/chain_items_admitted.jsonl#L97) | 28 | 18 | 10 |
+
+A subsequent static check traced all 11 omitted endorsements to [agreement entries](../records/phase-2/RAN1/resolutions_agreements.jsonld) without the marker. For every omission, both queries returned an `agreed` row for the same document and meeting in the same report. Both [dispositions](../records/phase-2/RAN1/decision_dispositions.jsonld) satisfy `source_verified` and `whole_target`, but only the `agreed` row has a marked source. The filter separates decisions by where they appear in the report even when both cover the whole document.
+
+The [original diagnosis](../responses/final/codex_rerun/cypher_miss_diagnosis.json) retains the label `unclassified` and [shows up to five omitted rows per question](../code/scripts/publication/paper/ongoing/vldb-2027-experiment-analysis-benchmark/diagnose_subagent_misses.py#L264). The [offline check](check_cypher_filters.py) compares the full archived rows, predicates and supporting records. Run it from the release root with Python's standard library.
+
+```sh
+python3 -B ontology/check_cypher_filters.py
+```
+
 ## Verification evidence
 
 | Procedure | Coverage and what it checks |

@@ -18,6 +18,8 @@ The first classification contains 28 interpretation units, four mixed units and 
 
 U004 explicitly requests two of the six benchmark elements: clause-to-CR history and the WG meeting associated with a disposition. The other four process/mixed units request content outside those elements under the first classification. The U003 disagreement remains visible in the data. These classifications describe the requested components in this collection; they are separate from a measured ability to answer a complete engineering question.
 
+The family labels above describe which parts of a request the readers associated with a query. In the correspondence coding, `pack_lookup_empty` lists the disposition needed to support an empty answer. The [benchmark contract](../../benchmark/ANSWER_CONTRACT.md) defines the actual lookup, including the pack and plenary fields, and the checks that establish an empty result.
+
 ## A question, an anchored subquery and the remaining explanation
 
 [workflow_example.json](workflow_example.json) preserves the existing U004 derivation. The requester reports PC1.5 wording in TS 38.101 v16 and its absence in v17, and asks why and whether a meeting discussed it. The original request leaves the specification part and exact editions unspecified. The existing inspection locates the wording in TS 38.101-1 clause 6.2.1, version 16.26.0, and observes its absence in the available version 17.21.0.

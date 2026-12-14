@@ -1,10 +1,12 @@
 # SQLite replay of archived Opus submissions
 
-Table 11 follows 6,670 archived Opus SQL submissions across two SQLite releases. The archive records 6,342 exact answers and 29 interruptions. Its original engine version is unrecorded. A [full first pass](../../code/vldb_analysis/analysis/release_replay_summary.json) executed the same submissions once per release under a 60-second cap. SQLite 3.37.2 returned 6,339 exact answers with 32 interruptions. SQLite 3.50.4 returned 5,990 with 381 interruptions. In this first pass, 352 submissions were exact only on 3.37.2. In 347 of those cases the plan switched from materializing a common table expression to a co-routine. A materialization hint on 3.50.4 restored the exact rows within 60 seconds in 337 cases.
+Table 11 follows 6,670 archived Opus SQL submissions across two SQLite releases under [recorded-notation scoring](../../code/scripts/publication/paper/ongoing/vldb-2027-experiment-analysis-benchmark/score_chain_eval.py). The archive records 6,342 exact answers and 29 interruptions. Its original engine version is unrecorded. A [full first pass](../../code/vldb_analysis/analysis/release_replay_summary.json) executed the same submissions once per release under a 60-second cap. SQLite 3.37.2 returned 6,339 exact answers with 32 interruptions. SQLite 3.50.4 returned 5,990 with 381 interruptions.
+
+Of the 6,670 submissions, 5,987 were exact on both first passes. Another 352 were exact only on 3.37.2, and three revision-chain submissions were exact only on 3.50.4. The resulting gap is 349. In 347 of the 352 cases the plan switched from materializing a common table expression to a co-routine. A materialization hint on 3.50.4 restored the exact rows within 60 seconds in 337 cases.
 
 ## Submission selection and initial timing check
 
-Three of the archived matches reached the time limit in the SQLite 3.37.2 first pass. We ran each stored SQL statement once on the same released database with the deadline removed. Each returned its one-row archived answer and matched the gold under both meeting-notation rules.
+A separate comparison with the archive identified three full-chain submissions that were exact in the archive and reached the time limit in the SQLite 3.37.2 first pass. We ran each stored SQL statement once on the same released database with the deadline removed. Each returned its one-row archived answer and matched the gold under both meeting-notation rules.
 
 | Stored query and run | Archive (s) | Capped replay (s) | Follow-up wall time (s) |
 |---|---:|---:|---:|
@@ -33,6 +35,29 @@ The [Table 11 verifier](table11.py) joins the archived outcomes, the full replay
 python3 -B studies/sqlite_timeout_followup/table11.py
 ```
 
+## Repeat the full first pass
+
+Start at the artifact root with Python 3.10 or later. The [launcher](replay_first_pass.py) stages the [original worker](../../code/vldb_analysis/analysis/replay_stored_sql.py), scorer, five databases, 667 questions and 65 response files in a temporary directory. Allow about 450 MiB of temporary space. Set `TMPDIR` to choose the location.
+
+```sh
+python3 -B studies/sqlite_timeout_followup/replay_first_pass.py --check-inputs
+```
+
+This checks file hashes, question IDs and text digests, and the presence of one SQL submission per response. It stops before SQL execution and scoring. Expect 6,670 Opus submissions and 2,001 Codex submissions. Within each working group, the archived worker processes ten Opus runs followed by three Codex conditions. **Table 11 counts only the Opus runs.**
+
+For fresh timings, use Linux with `taskset` and interpreters linked to the two SQLite libraries. The archived runs used CPython 3.11.14 with SQLite 3.50.4, then CPython 3.10.12 with SQLite 3.37.2. Substitute your interpreter paths below. The launcher checks the linked library against `--sqlite` and requires a new output directory per release.
+
+```sh
+study=studies/sqlite_timeout_followup
+run_dir=$(mktemp -d)
+python3.11 -B "$study/replay_first_pass.py" --sqlite 3.50.4 --out "$run_dir/sqlite350"
+python3.10 -B "$study/replay_first_pass.py" --sqlite 3.37.2 --out "$run_dir/sqlite337"
+```
+
+Each worker opens its database read-only and applies the original 60-second progress handler to each query. The original workers used logical CPUs 10–14. The launcher takes the first five CPUs in the process affinity mask and queues groups when fewer CPUs are available. On a compatible host, prefix each command with `taskset -c 10-14` to match the original assignment. The full run can take hours.
+
+Each output directory contains `RAN1.json` through `RAN5.json` with per-query outcomes and `summary.json` with Opus first-pass counts. Compare `first_pass_exact_within_60s` and `first_pass_interrupted` with the corresponding fields from `table11.py`. Host load and processor speed can change which queries finish by the deadline. The additional timing checks below contribute to the separate count of distinct submissions observed exact within 60 seconds.
+
 ## Check the saved results
 
 From the release root, copy the saved record to a temporary directory and verify it against the original queries, released gold and scoring rules.
@@ -46,7 +71,7 @@ python3 -B "$study/verify_receipt.py" --artifact . --receipt "$run_dir/saved.jso
 
 Each output line gives the item ID, row count, recorded wall time, exact match under recorded meeting notation, and exact match under meeting identity.
 
-## Replay the SQL
+## Replay the three timed submissions
 
 Use CPython 3.10.12 linked to SQLite 3.37.2 on Linux. The run used logical CPU 10. Select an available logical CPU on your machine. The output path must be new.
 

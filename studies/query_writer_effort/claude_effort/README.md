@@ -16,13 +16,17 @@ For the high-effort matched cohort, Fable averaged 34.0/50 on Cypher and 38.0/50
 
 ## Table 10 and deposited responses
 
-Run this command from the release root to reconstruct [all 48 matched contrasts](matched_table.json) from the archived scores:
+Run the following command from the release root to reconstruct [all 48 matched contrasts](matched_table.json) from the archived scores.
 
 ```sh
 python3 -B studies/query_writer_effort/claude_effort/table10.py --check
 ```
 
-The command combines the [preceding 40 contrasts](../paired_table/results.json) with eight high-effort Claude contrasts. It checks the hashes of all 560 high-effort [delivered files](high_submissions.jsonl.gz) against the [run index](high_runs.json), compares the stored exact-match flags with the completed native analyses, and reconstructs each gain and family total. Each row of the [high-effort observation file](claude-high.jsonl.gz) records its run, question, submitted query, returned rows and saved scores. The [packet index](../../repeated_query_writers/packet_sources.json) identifies the shared inputs. The [low/medium archives](../README.md#reproduce-the-scores) and the [repetition totals](full_repetitions.json) cover the corresponding earlier cohorts. The [native replay instructions](../../codex_model_comparison/README.md) describe the engines and graph inputs.
+The command sums the saved `identityExact` flags for the same 50 questions in each session. For the [first 40 settings](../paired_table/results.json), it checks the selected `runIds` against the [Codex](../codex-runs.json), [Claude](../claude-runs.json) and [replication](../paired_table/runs.json) indexes. It then adds the eight [high-effort Claude settings](claude-high.jsonl.gz). It checks the exact totals, the number of questions answered correctly in all ten runs, the differences between inputs and the totals by question family.
+
+For low-effort Luna Cypher, the command checks two series separately. The [original A–J series](../codex-gpt-6-luna-low.jsonl.gz) yielded 50 exact answers with the schema alone and 119 with stored values (+69). The [R01–R10 replication](../paired_table/observations.jsonl.gz) yielded 34 and 176 (+142). Each input has 500 assignments per series. Table 10 and its family totals use R01–R10 for this setting, as recorded in the [paired protocol](../paired_table/protocol.md) and the [run selection](../paired_table/results.json).
+
+For Claude at high effort, the command also checks all 560 [delivered files](high_submissions.jsonl.gz) against their [indexed hashes](high_runs.json) and compares full-workload totals with the [repetition counts](full_repetitions.json). The [packet index](../../repeated_query_writers/packet_sources.json) identifies the shared inputs. The [score reproduction guide](../README.md#reproduce-the-scores) and [native replay instructions](../../codex_model_comparison/README.md) describe the scoring procedure, engines and graph inputs.
 
 ## Delivery audit
 

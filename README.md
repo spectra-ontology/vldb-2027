@@ -15,7 +15,7 @@ cd vldb-2027
 
 To reproduce the exact snapshot cited in the paper, run `git checkout --detach <commit-id>` using the commit ID from its artifact link.
 
-**Table 10.** On the same 50 questions, supplying the stored categorical values increased the ten-run total of exact answers in all 48 combinations of eight writers, three effort settings and two query languages. The [table data](studies/query_writer_effort/claude_effort/matched_table.json) give both totals out of 500 per combination. This command reconstructs the table from the archived scores.
+**Table 10.** On the same 50 questions, supplying the stored categorical values increased the ten-run total of exact answers in all 48 combinations of eight writers, three effort settings and two query languages. The [table data](studies/query_writer_effort/claude_effort/matched_table.json) give both totals out of 500 per combination. The following command sums the archived scores for all 48,000 assignments and checks the [ten pairs of sessions used for each comparison](studies/query_writer_effort/README.md#which-runs-enter-table-10).
 
 ```sh
 python3 -B studies/query_writer_effort/claude_effort/table10.py --check
@@ -45,7 +45,7 @@ After dependency installation, the replay runs offline and writes `work/replay/r
 | [Query writers across effort settings](studies/query_writer_effort/README.md) | Compare low, medium and high effort on 667 questions and categorical-value guidance on 50 matched questions | The [Claude effort study](studies/query_writer_effort/claude_effort/README.md) reports exact answers and session times at each effort, with a sensitivity analysis for revised submissions. |
 | [Codex high and xhigh effort](studies/query_writer_effort/codex_xhigh/README.md) | Four Codex writers on the 667-question and matched 50-question workloads | Eight high-to-xhigh comparisons with all ten repetition scores and median batch times. |
 | [Scope-value replay](studies/scope_intervention/README.md) | A one-literal intervention on fixed saved queries | All 298 preclassified scope failures recover their gold sets. |
-| [SQLite release replay](studies/sqlite_timeout_followup/README.md) | The same 6,670 stored Opus SQL submissions on two SQLite builds | Reproduce Table 11 and inspect the ten completion times per build for each of three queries. |
+| [SQLite release replay](studies/sqlite_timeout_followup/README.md) | The same 6,670 stored Opus SQL submissions on two SQLite builds | Reconstruct Table 11 from saved outcomes or [repeat the first pass](studies/sqlite_timeout_followup/README.md#repeat-the-full-first-pass) with a local SQLite build. |
 | [Semantic witnesses](studies/semantic_witnesses/README.md) and [anchor comparison](studies/witness_selection_value/README.md) | Data that distinguish grouping, set, tie and composition errors | In the same 66 available cells, witness selection detects 162/200 fixed controls versus 93/200 under the hash baseline. |
 | [Semantic coverage census](studies/semantic_witnesses/coverage_census/README.md) | Raw candidate properties, joint witness predicates and their construction trace | Recounts 2,269,290 candidate memberships across 95 property/working-group cells and accounts for the 66 supported and 29 unavailable cells. |
 | [Full-candidate sensitivity](studies/witness_selection_value/full_candidate_sensitivity/README.md) | Exact uniform-anchor policies over all 2,269,290 frozen candidate/cell memberships | Across 66 available cells, expected discrimination is 80.77% under eligible-anchor selection and 48.76% under pre-predicate selection; the 87 other controls improve by 12.28 percentage points under control-slot weighting. Complete distributions and all 29 unavailable cells are retained. |
@@ -63,7 +63,7 @@ For the [full-candidate policy census](studies/witness_selection_value/full_cand
 |---|---|
 | `records/` | 48 JSON-LD files, partitioned by phase and WG; eight large files use gzip. RAN5 pack/clause records are in `records/RAN5_graph_export/RAN5/`. |
 | `sqlite/` | Five query databases, each with 11 tables; four use gzip. `SHA256SUMS.txt` covers the database bytes before and after compression. |
-| `ontology/` | The construction vocabulary and SHACL snapshots (7.3.0), with the [disposition-scope mapping](ontology/scope_mapping.md) used by the graph, SQL and gold records. |
+| `ontology/` | The construction vocabulary and SHACL snapshots (7.3.0), with the [disposition-scope mapping](ontology/scope_mapping.md) used by the graph, SQL and gold records. [Two Cypher examples](ontology/scope_mapping.md#cypher-filters-on-report-entries) show how report entry type affects the rows returned. |
 | `docs/` | The package vocabulary 1.2.0, 44 companion SHACL shapes, documentation and build provenance. Current term sets match the internal snapshot. |
 | `metadata/` | [DCAT and VoID descriptions](metadata/dcat_void.ttl) and [archived body-graph descriptions](metadata/archived_body_graphs.ttl) of the package and its 57 RDF/SQLite distributions, with paths, formats, sizes and rights scopes; annotation normalization code. |
 | `benchmark/` | 670 drawn main items, their 667 admitted items and gate reports; fixed anchors; 300 drawn order-extension items and 297 admitted items; [family answer contract](benchmark/ANSWER_CONTRACT.md), [archived prompts and new-run wrapper](benchmark/task_exposure/README.md). |

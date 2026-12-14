@@ -1,6 +1,6 @@
 # Query writers with and without categorical value lists
 
-On the same 50 questions, listing the categorical values stored in the database increased the ten-run total of exact answers in all 48 combinations of writer, effort and query language in Table 10. Both inputs gave the writer the question text, schema and scope mapping. The second also gave it the stored values, such as `whole_target` in SQL and `document_disposition` on graph resolution nodes.
+On the same 50 questions, listing the categorical values stored in the database increased the ten-run total of exact answers in all 48 combinations of writer, effort and query language in Table 10. Both inputs gave the writer the question text, schema and scope mapping. For both languages, the second input added SQL and Cypher value lists. For example, `whole_target` describes how much of a document a decision covers, while `document_disposition` identifies its [source entry in a report](../../ontology/scope_mapping.md#cypher-filters-on-report-entries).
 
 ## Results on the 50 matched questions
 
@@ -32,6 +32,17 @@ The two platforms used the same 14 packet files. Codex received the full packet 
 
 The [Claude effort comparison](claude_effort/README.md) reports full-workload accuracy intervals and session times at low, medium and high effort. The [Codex high-to-xhigh comparison](codex_xhigh/README.md) reports all eight model–language pairs on both workloads.
 
+## Which runs enter Table 10
+
+Each setting contributes ten sessions per input. Table 10 uses A–J in 47 settings. For low-effort Luna Cypher, we selected a paired replication after inspecting the original output. The [protocol](paired_table/protocol.md) fixed both inputs and the [schedule](paired_table/schedule.jsonl) before collection. All 500 assignments per input count, including missing queries.
+
+| Low-effort Luna Cypher | Exact with schema | Exact with values | Gain | Missing queries, schema / values |
+|---|---:|---:|---:|---:|
+| [Original A–J](results.json) | 50 | 119 | +69 | 200 / 200 |
+| [R01–R10 used in Table 10](paired_table/results.json) | 34 | 176 | +142 | 250 / 100 |
+
+Both series show a gain. The difference in submission coverage also changes how many queries can return an exact answer. [Original observations](codex-gpt-6-luna-low.jsonl.gz) · [Replication observations](paired_table/observations.jsonl.gz)
+
 ## Reproduce the scores
 
 Run this command from the release root to reconstruct all 48 entries of Table 10 from the archived scores. The complete table covers 48,000 assignments across the two inputs. [Verifier and deposited responses](claude_effort/README.md#table-10-and-deposited-responses)
@@ -40,9 +51,7 @@ Run this command from the release root to reconstruct all 48 entries of Table 10
 python3 -B studies/query_writer_effort/claude_effort/table10.py --check
 ```
 
-Table 10 uses ten scheduled pairs per setting. The run IDs are A–J in 47 settings and R01–R10 in one. The replication protocol records the cohort selection, the frozen inputs and the scoring rule. [Replication protocol](paired_table/protocol.md) · [Scheduled sessions](paired_table/schedule.jsonl) · [Original A–J scores](results.json)
-
-The next command verifies the 40 settings collected before the eight high-effort Claude settings. It checks all 40,000 assignments and binds the replication sessions to their packets, first submissions and graph inputs. The cohort file identifies the twenty run IDs for each setting. [Cohort and run IDs](paired_table/results.json) · [First submissions](paired_table/first_responses.jsonl.gz) · [Native outcomes](paired_table/observations.jsonl.gz)
+For a separate check, the next command recomputes scores from archived responses for the 40 settings collected before the eight high-effort Claude settings. It checks all 40,000 assignments and binds the replication sessions to their packets, first submissions and graph inputs. The cohort file identifies the twenty run IDs for each setting. [Cohort and run IDs](paired_table/results.json) · [First submissions](paired_table/first_responses.jsonl.gz) · [Native outcomes](paired_table/observations.jsonl.gz)
 
 ```sh
 python3 -B studies/query_writer_effort/paired_table/verify.py --check
