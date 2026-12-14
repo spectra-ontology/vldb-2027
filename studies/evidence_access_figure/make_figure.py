@@ -3,6 +3,7 @@ import argparse
 import json
 from pathlib import Path
 import re
+import statistics
 import sys
 
 
@@ -10,7 +11,9 @@ PATHS = {
     "BM25": ("bm25_8x1500", "bm25_12x4000"),
     "Rank fusion": ("rrf_8x1500", "rrf_12x4000"),
     "ID lookup": ("idkey_1500", "idkey_full", "idany_1500", "idany_full"),
-    "ID lookup + hop": ("hopkey_1500", "hopkey_full", "hopany_1500", "hopany_full"),
+    "One hop by key": ("hopkey_1500", "hopkey_full"),
+    "+ mentions (1,500)": ("hopany_1500",),
+    "+ mentions (full)": ("hopany_full",),
 }
 
 
@@ -44,6 +47,14 @@ def covers(item, observation):
     return bool(rows) and "missing" not in rows
 
 
+def measurements(items, route, reported):
+    count = sum(covers(item, obs) for item, obs in items)
+    median = statistics.median(obs["chunks"] for item, obs in items if item["goldRows"])
+    check((count, median) == (reported["allRows"], reported["chunksMedian"]),
+          f"Coverage or chunk median differs for {route}")
+    return count, median
+
+
 def coverage(root):
     data = root / "responses" / "final"
     items = read_items(data / "text_route_ceiling" / "items.jsonl")
@@ -57,62 +68,71 @@ def coverage(root):
     check((n, empty) == (581, 86), "Expected the released 667-item workload")
     route_totals = summary(data / "text_route_ceiling" / "ceiling.json", n, empty)["routes"]
     dense_totals = summary(data / "dense_ceiling_by_k.json", n, empty)["byK"]
-    counts = {}
+    values = {}
     for routes in PATHS.values():
         for route in routes:
-            counts[route] = sum(covers(item, item["routes"][route]) for item in items.values())
-            check(counts[route] == route_totals[route]["allRows"], f"Summary differs for {route}")
+            observations = [(item, item["routes"][route]) for item in items.values()]
+            values[route] = measurements(observations, route, route_totals[route])
     for k in ("8", "256"):
-        counts[k] = sum(covers(item, item["byK"][k]["meta"]) for item in dense.values())
-        check(counts[k] == dense_totals[k]["meta"]["allRows"], f"Dense summary differs at {k} chunks")
-    check(counts["8"] == route_totals["dense_8x1500"]["allRows"], "Eight-chunk studies disagree")
-    return n, counts
+        observations = [(item, item["byK"][k]["meta"]) for item in dense.values()]
+        values[k] = measurements(observations, k, dense_totals[k]["meta"])
+    check(values["8"] == (route_totals["dense_8x1500"]["allRows"],
+                          route_totals["dense_8x1500"]["chunksMedian"]), "Eight-chunk studies disagree")
+    check(values["hopkey_1500"] == values["hopkey_full"], "Key-only settings differ")
+    return n, values
 
 
-def render(n, counts):
-    rows = [("Dense (8 chunks)", counts["8"], counts["8"]), ("Dense (256)", counts["256"], counts["256"])]
-    for label, routes in PATHS.items():
-        values = [counts[route] for route in routes]
-        rows.append((label, min(values), max(values)))
+def span(values, sep="--"):
+    lo, hi = min(values), max(values)
+    return str(lo) if lo == hi else f"{lo}{sep}{hi}"
+
+
+def render(n, values):
+    rows = {"Dense (top 8)": ("8",), "Dense (top 256)": ("256",), **PATHS}
     lines = [
         r"\begin{figure}[t]",
         r"\centering",
-        r"\begin{tikzpicture}[font=\fontsize{8}{10}\selectfont]",
-        r"\node[anchor=south east, inner sep=0pt, font=\fontsize{8}{10}\selectfont\bfseries] at (-0.18,0.46) {Access path};",
-        r"\node[anchor=south, inner sep=0pt, font=\fontsize{8}{10}\selectfont] at (2.20,0.46) {All gold fields present};",
-        r"\node[anchor=south east, inner sep=0pt, font=\fontsize{8}{10}\selectfont\bfseries] at (5.72,0.46) {Count};",
+        r"\begin{tikzpicture}[font=\fontsize{8}{10}\selectfont,inner sep=0pt]",
+        r"\node[anchor=west] at (0,0.51) {\textbf{Access path}};",
+        r"\node at (4.35,0.51) {\textbf{Questions covered}};",
+        r"\node[anchor=east] at (7.03,0.51) {\textbf{Count}};",
+        r"\node[anchor=east] at (8.37,0.51) {\textbf{Chunks}};",
     ]
-    scale = 4.4 / n
-    for i, (name, lo, hi) in enumerate(rows):
-        y = -i * 0.52
-        left = f"{lo * scale:.3f}"
-        low, high = f"{y - 0.11:.2f}", f"{y + 0.11:.2f}"
-        lines.append(rf"\node[anchor=east, inner sep=0pt] at (-0.18,{y:.2f}) {{{name}}};")
-        if hi > lo:
-            lines.append(rf"\fill[SpineFill, draw=SpineStroke, line width=0.4pt] ({left},{low}) rectangle ({hi * scale:.3f},{high});")
-        lines.append(rf"\fill[SpineStroke] (0,{low}) rectangle ({left},{high});")
-        count_label = str(lo) if lo == hi else f"{lo}--{hi}"
-        lines.append(rf"\node[anchor=east, inner sep=0pt] at (5.72,{y:.2f}) {{{count_label}}};")
+    left, width = 2.95, 2.8
+    bottom = -0.40 * (len(rows) - 1) - 0.30
+    for tick in (0, 200, 400, n):
+        x = left + width * tick / n
+        lines.append(rf"\draw[black!20,line width=0.35pt] ({x:.3f},0.19) -- ({x:.3f},{bottom:.2f}) "
+                     rf"node[below=2pt,text=black!80] {{{tick}}};")
+    lines.append(r"\draw[black!25,line width=0.35pt] (0,-1.80) -- (8.37,-1.80);")
+    description = []
+    for i, (name, routes) in enumerate(rows.items()):
+        y = -0.40 * i - (0.10 if i >= 5 else 0)
+        counts, medians = zip(*(values[key] for key in routes))
+        lo = left + width * min(counts) / n
+        hi = left + width * max(counts) / n
+        lines.append(rf"\node[anchor=west] at (0,{y:.2f}) {{{name}}};")
+        if lo == hi:
+            lines.append(rf"\fill[SpineStroke] ({lo:.3f},{y:.2f}) circle[radius=1.75pt];")
+        else:
+            lines.append(rf"\draw[SpineStroke,line width=3.5pt,line cap=round] ({lo:.3f},{y:.2f}) -- ({hi:.3f},{y:.2f});")
+        lines.extend([
+            rf"\node[anchor=east] at (7.03,{y:.2f}) {{{span(counts)}}};",
+            rf"\node[anchor=east] at (8.37,{y:.2f}) {{{span(medians)}}};",
+        ])
+        unit = "question" if max(counts) == 1 else "questions"
+        path = name.replace("+ mentions", "One hop including mentions")
+        description.append(f"{path} covers {span(counts, ' to ')} {unit} at {span(medians, ' to ')} chunks.")
     lines.extend([
-        r"\draw[black!60, line width=0.4pt] (0,0.27) -- (0,-2.90) -- (4.400,-2.90);",
-        r"\draw[black!45, densely dashed, line width=0.4pt] (4.400,0.27) -- (4.400,-2.90);",
-        rf"\foreach \v in {{0,200,400,{n}}} \draw[black!60, line width=0.4pt] (\v*{scale:.6f},-2.90) -- ++(0,-0.07) node[below, inner sep=2pt] {{\v}};",
-        r"\node[anchor=north, inner sep=0pt] at (2.20,-3.39) {Answerable items};",
         r"\end{tikzpicture}",
-        rf"\caption{{Literal field coverage on {n} answerable items. An item counts",
-        "when its context contains every gold field string. Solid bars show minima",
-        "and pale extensions reach maxima across retrieval settings. ID lookup",
-        "matches the question's identifiers by key or also by mention. The hop",
-        "follows identifiers found in those chunks once.}",
+        rf"\caption{{Coverage on {n} questions with nonempty answers.",
+        r"All reference values must occur in the retrieved chunks after",
+        r"case and \texttt{bis} normalization. The last column gives median",
+        r"chunks per question. Ranges span settings. One hop follows",
+        r"IDs found in the initial lookup. The last two rows also match",
+        r"mentions and use the first 1,500 characters or full chunk text.}",
+        rf"\Description{{Coverage out of {n} and median chunks per question. " + " ".join(description) + "}",
     ])
-    check(counts["hopkey_1500"] == counts["hopkey_full"], "The two key-only bars have different coverage")
-    lines.append(
-        rf"\Description{{Horizontal bars for six access paths. Dense retrieval contains {counts['8']} item at eight "
-        f"chunks and {counts['256']} at 256; BM25 contains {rows[2][1]} to {rows[2][2]}; rank fusion of the two "
-        f"{rows[3][1]} to {rows[3][2]}; the chunks of the question's identifiers {rows[4][1]} to {rows[4][2]}; "
-        f"following the identifiers seen there once more covers {counts['hopkey_full']} by key and {counts['hopany_1500']} "
-        f"to {counts['hopany_full']} when chunk text and metadata are also searched. All counts are out of {n} answerable items.}}"
-    )
     return "\n".join(lines + [r"\label{fig:access}", r"\end{figure}", ""]).encode("utf-8")
 
 

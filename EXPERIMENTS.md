@@ -22,6 +22,12 @@ The paper compares search, SQL and Cypher on TraceChain. This guide records what
 | Synthetic contract stress | Disposable copies of released SQL data, fixed anchors and stored SQL | The separate SQLite 3.37.2 workflow tests marked synthetic perturbations and preserves original gold and responses. |
 | Disposition-stage rebuild | Prepared text and existing links | The measured stage reconstructs dispositions. Source acquisition and the rest of the process graph have their own construction steps. |
 
+## Fitting the evidence into a prompt
+
+Figure 2 measures field coverage before prompt packing. With one hop, [record keys](responses/final/text_route_ceiling/ceiling.json) reached all reference values on 554 of 581 questions at a median of 34 chunks. Matching mentions as well reached 573 at 550 chunks with the first 1,500 characters of each body and 575 at 961 chunks with full bodies.
+
+Section 7.2 compares record keys with a separate [WG and plenary text route](responses/final/raw_source_route/ceiling.json). At 1,500 characters per body, this route also covered 575 questions, at a median of 2,299 chunks. With the [12,288-token budget](responses/final/identifier_route/budget_containment.json), 440 record-key contexts and 305 raw-text contexts retained all reference values. On those same 581 questions, [qwen2.5:14b returned the exact rows](responses/final/identifier_route/summary.json) on 352 and 56, respectively.
+
 ## Reproduction status
 
 The [reproduction guide](REPRODUCING.md) gives the commands for Table 10, the 667-question evaluations, source checks and benchmark reconstruction. The general offline replay reproduces 60 historical score entries and 37 search and query-writing conditions under both scoring rules.

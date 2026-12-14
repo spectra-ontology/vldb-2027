@@ -8,14 +8,16 @@ Each entry is the gain in exact answers with the value list. Each input had 500 
 
 | Writer | Low, SQL / Cypher | Medium, SQL / Cypher | High, SQL / Cypher |
 |---|---:|---:|---:|
-| Sol 6.2 | +397 / +305 | +400 / +380 | +400 / +379 |
-| Astra 6.2 | +396 / +400 | +400 / +395 | +400 / +400 |
-| Terra 6.1 | +400 / +381 | +400 / +380 | +400 / +380 |
-| Luna 6 | +179 / +142 | +98 / +6 | +256 / +262 |
 | Opus 5.5 | +244 / +350 | +287 / +294 | +384 / +245 |
 | Sonnet 5.5 | +360 / +363 | +400 / +360 | +400 / +320 |
 | Fable 5.2 | +400 / +235 | +400 / +240 | +120 / +155 |
 | Haiku 5.5 | +147 / +305 | +326 / +326 | +357 / +400 |
+| Sol 6.2 | +397 / +305 | +400 / +380 | +400 / +379 |
+| Astra 6.2 | +396 / +400 | +400 / +395 | +400 / +400 |
+| Terra 6.1 | +400 / +381 | +400 / +380 | +400 / +380 |
+| Luna 6 | +179 / +142 | +98 / +6 | +256 / +262 |
+
+A smaller gain can reflect a higher score with the schema alone. Fable SQL reached 500 exact answers with the list at all three efforts. Its schema-only score was 100 at low and medium effort and 380 at high, so the gain fell from 400 to 120.
 
 Most of the gain came from the 40 questions that require a qualifying disposition. Across all 48 settings, exact answers on these questions rose from 1,552 to 16,769 per 19,200 assignments. On the ten pack lookups they rose from 4,381 to 4,518 per 4,800. A second measure counts questions answered exactly in every one of the ten repetitions. That count increased in 20 of 24 Codex settings and 20 of 24 Claude settings. [Counts by family and setting](claude_effort/matched_table.json)
 

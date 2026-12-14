@@ -7,7 +7,7 @@ This study joins each submitted SQL or Cypher query to its benchmark question, n
 | Full workload | 667 questions from seven families. Four Codex and four Claude Code configurations, ten repetitions per language, one working group per session. Every configuration was assigned the same schema-only task packet within each language and group. | 106,720 |
 | Matched value-domain study | 50 fixed questions (35 main, 15 order extension). Each language and model receives a schema and scope mapping with or without categorical value domains. Codex has two repetitions and Claude Code has ten per condition. | 9,600 |
 
-Figure 3(c) uses the 667-question results from this medium-effort study. Table 10 compares two inputs on 50 questions across low, medium and high effort. The two studies share the Claude medium submissions and use separate Codex sessions. [Table 10 and its scoring procedure](../query_writer_effort/README.md)
+[Figure 3(c)](repeat_accuracy.pdf) shows medium-effort results on the 667 questions. Each marker gives mean exact-set accuracy over ten runs. Each line connects the lowest and highest observed accuracies. [Figure 3(a,b)](../first_response_cost/README.md#figure-3ab) uses separate archived Opus sessions. Table 10 compares two inputs on 50 questions across low, medium and high effort. The two studies share the Claude medium submissions and use separate Codex sessions. [Table 10 and its scoring procedure](../query_writer_effort/README.md)
 
 The full study contains 800 sessions. A repetition pools five working-group batches and uses the same 667 questions. The matched study contains 192 sessions of 50 assigned questions each. Repetitions measure variability on these fixed questions. The shared A/B repetitions support the matched comparison across both cohorts. All configurations requested medium effort. The run table records the observed model and effort when the session receipt contains them. For full-workload Claude runs it also counts nonempty packet lines and lines absent from the recorded tool output. Execution used SQLite 3.37.2 and Neo4j 5.26.0 with a 60-second query limit and at most 2,000 returned rows. The historical prompt experiments have their own exposure conditions and run counts in [the experiment guide](../../EXPERIMENTS.md).
 
@@ -59,12 +59,13 @@ Add `--first-write` on one of the three reconstructed batches to replay its firs
 
 ## What changed the returned rows
 
-The [SQL output-field diagnostic](IDENTIFIER_PROJECTION.md) reconstructs saved answer sets using the display fields named in the questions. The Cypher pack-origin diagnostic binds the pack named in each of 20 RAN3 questions. Verify the query edits and answer sets against the release, or supply a read-only RAN3 Bolt URI for native replay. Figure 3(c) reads the per-repetition counts in the full-workload summary. It was rendered with Python 3.10.12 and Matplotlib 3.10.8.
+The [SQL output-field diagnostic](IDENTIFIER_PROJECTION.md) reconstructs saved answer sets using the display fields named in the questions. The Cypher pack-origin diagnostic binds the pack named in each of 20 RAN3 questions. Verify the query edits and answer sets against the release, or supply a read-only RAN3 Bolt URI for native replay. The [plotter](plot_repeats.py) checks every repetition against the full-workload summary before drawing Figure 3(c). The published panel uses Python 3.10.12 and Matplotlib 3.10.8.
 
 ```sh
 python3 -B verify_pack_anchor.py --release ../..
 python3 -B verify_pack_anchor.py --release ../.. --bolt "$RAN3_BOLT_URI"
-python3 -B plot_repeats.py summary.json repeat_accuracy.pdf
+mkdir -p ../../work
+python3 -B plot_repeats.py summary.json ../../work/repeat_accuracy.pdf
 ```
 
 To reproduce the cohort comparisons accompanying Figure 3(c), run the following from this directory. Each group pools four writers and ten repetitions of the same 667 questions. The last column counts queries that returned the empty set for a nonempty reference answer. The exact column includes empty answers that match the reference.

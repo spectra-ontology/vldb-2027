@@ -39,6 +39,39 @@ the separately recorded initial database execution time; document routes execute
 their retrieval tools inside the session. Inputs count processed new tokens,
 cache writes and cache reads. These units support batch resource accounting.
 
+## Figure 3(a,b)
+
+[The archived Opus panels](accuracy_cost.pdf) pair exact-set accuracy under
+meeting-identity scoring with mean processed input per item, in thousands of
+tokens. Each bar uses the first-submission total from [the five corresponding
+routes](summary.json) divided by the number of assigned items. [The score
+extract](figure3_identity.json) gives the exact counts by run and the 95%
+cluster intervals reported in Table 9. It records SHA-256 digests for both
+the [37-condition analysis](../../sources/current_tables_reference.json)
+and the cost summary.
+
+To draw the panels from saved results, run these commands from the release
+root with Python and Matplotlib. The published figure uses Python 3.10.12
+and Matplotlib 3.10.8.
+
+```sh
+mkdir -p work
+python3 -B studies/first_response_cost/plot_accuracy_cost.py work/accuracy_cost.pdf
+```
+
+For an independent check of the extract, follow the [37-condition replay
+instructions](../../README.md#replay-the-37-search-and-query-writing-conditions)
+and supply the resulting analysis. The plotter checks the complete file digest,
+each run count and each cluster interval before rendering.
+
+```sh
+python3 -B studies/first_response_cost/plot_accuracy_cost.py work/accuracy_cost.pdf \
+  --analysis work/m2_template_session.json
+```
+
+[Figure 3(c)](../repeated_query_writers/README.md) uses separate medium-effort
+sessions on the same questions and shows the range across ten runs.
+
 ## Results
 
 | Route | Completed sessions | Instances | Processed input / instance | Median elapsed / batch item | Mean elapsed / batch item |

@@ -1,0 +1,76 @@
+{
+  "analysisSha256": "ff85c147dc3a2c675f44f1928eb9d70b05c58eb6ed2ac330b6228eb0ca3fab4d",
+  "costSummarySha256": "47dfdc0d09c5d1974cb02c0ddd4271d33c5950e860e39aae2beee30ac1a8b169",
+  "questionsPerRun": 667,
+  "score": "identity",
+  "methods": {
+    "claude_text2cypher": {
+      "exactByRun": {
+        "claude_text2cypher_runA": 666,
+        "claude_text2cypher_runB": 665,
+        "claude_text2cypher_runC": 667,
+        "claude_text2cypher_runD": 625,
+        "claude_text2cypher_runE": 627,
+        "claude_text2cypher_runF": 667,
+        "claude_text2cypher_runG": 667,
+        "claude_text2cypher_runH": 666,
+        "claude_text2cypher_runI": 646,
+        "claude_text2cypher_runJ": 665
+      },
+      "cluster95Percent": [
+        96.77,
+        99.63
+      ]
+    },
+    "claude_text2sql": {
+      "exactByRun": {
+        "claude_text2sql_runA": 567,
+        "claude_text2sql_runB": 664,
+        "claude_text2sql_runC": 569,
+        "claude_text2sql_runD": 641,
+        "claude_text2sql_runE": 567,
+        "claude_text2sql_runF": 667,
+        "claude_text2sql_runG": 667,
+        "claude_text2sql_runH": 667,
+        "claude_text2sql_runI": 666,
+        "claude_text2sql_runJ": 667
+      },
+      "cluster95Percent": [
+        92.32,
+        97.66
+      ]
+    },
+    "text_search": {
+      "exactByRun": {
+        "text_search_runA": 652,
+        "text_search_runB": 654,
+        "text_search_runC": 654
+      },
+      "cluster95Percent": [
+        96.9,
+        98.88
+      ]
+    },
+    "raw_index": {
+      "exactByRun": {
+        "raw_index_runA": 637,
+        "raw_index_runB": 636
+      },
+      "cluster95Percent": [
+        93.65,
+        97.02
+      ]
+    },
+    "text_search_text_only": {
+      "exactByRun": {
+        "text_search_text_only_runA": 239,
+        "text_search_text_only_runB": 231,
+        "text_search_text_only_runC": 236
+      },
+      "cluster95Percent": [
+        25.18,
+        46.12
+      ]
+    }
+  }
+}

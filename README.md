@@ -21,6 +21,8 @@ To reproduce the exact snapshot cited in the paper, run `git checkout --detach <
 python3 -B studies/query_writer_effort/claude_effort/table10.py --check
 ```
 
+**Figures 2 and 3.** [Figure 2](studies/evidence_access_figure/README.md) compares field coverage and the number of chunks returned. [Figure 3(a,b)](studies/first_response_cost/README.md#figure-3ab) pairs accuracy with input volume for five archived Opus methods. [Figure 3(c)](studies/repeated_query_writers/README.md) shows ten-run means and ranges for eight query writers in a separate study. Each guide provides a plotting command that uses the saved results.
+
 **Stored-response replay.** The following commands check the package hashes, replay 60 historical score entries and reproduce 37 search and query-writing conditions.
 
 ```sh

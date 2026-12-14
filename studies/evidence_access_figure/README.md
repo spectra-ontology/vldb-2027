@@ -1,17 +1,33 @@
 # Reproduce Figure 2
 
-Figure 2 counts questions for which the retrieved context contains every field of every gold row. The script joins the two sets of 667 item records by question ID, checks the question and gold hashes, and recounts the 581 questions with nonempty gold answers. It compares these counts with the released route and dense-retrieval summaries before drawing each bar. [Per-item route data](../../responses/final/text_route_ceiling/items.jsonl) · [Route summary](../../responses/final/text_route_ceiling/ceiling.json) · [Per-item dense data](../../responses/final/dense_ceiling_by_k_items.jsonl) · [Dense summary](../../responses/final/dense_ceiling_by_k.json)
+Following document and pack identifiers by key covers 554 of 581 questions at a median of 34 chunks per question. Including mentions covers up to 575, with a larger retrieved context. The two rightmost columns of Figure 2 show how often the context contains every reference value and how many chunks the retrieval method returns.
 
-From the repository root, run the Python 3 standard-library script to write the TikZ figure, caption and accessibility description.
+| One identifier hop | Body visible per chunk | Questions covered | Median chunks |
+| --- | --- | ---: | ---: |
+| Key only | First 1,500 characters or full text | 554 | 34 |
+| Key or mention | First 1,500 characters | 573 | 550 |
+| Key or mention | Full text | 575 | 961 |
+
+## Generate the figure
+
+Run the Python 3 standard-library script from the repository root to write the TikZ figure, caption and accessibility description.
 
 ```sh
 python3 studies/evidence_access_figure/make_figure.py > figure2.tex
 ```
 
-To compare the output byte for byte with the figure labeled `fig:access` in a manuscript, supply its source path.
+To check the figure against the block labeled `fig:access` in a manuscript, pass its source path. The comparison requires a byte-for-byte match.
 
 ```sh
 python3 studies/evidence_access_figure/make_figure.py --check-paper /path/to/main.tex > figure2.tex
 ```
 
-Each dark bar ends at the smallest count for its access path. The pale extension reaches the largest. One identifier hop follows the document and pack numbers visible in the initial chunks. Matching by key covers 554 items at both body lengths. Also matching identifiers mentioned in text or metadata covers 573 with the first 1,500 body characters per chunk and 575 with full bodies. [Retrieval and coverage definitions](../../code/scripts/publication/paper/ongoing/vldb-2027-experiment-analysis-benchmark/measure_text_route_ceiling.py)
+## Read the measurements
+
+The script joins the [route observations](../../responses/final/text_route_ceiling/items.jsonl) and [dense observations](../../responses/final/dense_ceiling_by_k_items.jsonl) for all 667 questions by ID. It checks the question and answer hashes, field lists and reference row counts. It then computes both columns on the 581 questions with nonempty reference sets and checks them against the [route summary](../../responses/final/text_route_ceiling/ceiling.json) and [dense summary](../../responses/final/dense_ceiling_by_k.json).
+
+A question counts as covered when the retrieved context contains every field value in every reference row after case and `bis` normalization. Values may occur in different chunks. The median includes all 581 questions, including those with incomplete coverage. These measurements describe retrieval before prompt packing. The [input-budget comparison](../../responses/final/identifier_route/budget_containment.json) tracks the values retained in the reader's prompt.
+
+A dot marks one coverage count. A horizontal segment spans the smallest and largest counts across settings. The two BM25 and rank-fusion settings use eight chunks with 1,500 body characters each or twelve with 4,000. ID lookup starts from the identifiers in the question. Its range covers key and mention matching at both body lengths shown in the table above.
+
+One hop follows document and pack identifiers visible in the initial results. Key matching uses record fields. Mention matching also finds identifiers in text or metadata. The body length determines what the traversal can follow and which reference values are visible. The [retrieval implementation](../../code/scripts/publication/paper/ongoing/vldb-2027-experiment-analysis-benchmark/measure_text_route_ceiling.py) defines these rules.
