@@ -10,6 +10,8 @@ SPECTRA records the reach of a decision on the assertion linking a meeting decis
 
 The [disposition builder](../code/scripts/tsg/RAN/formal/common/decision_disposition.py) sets `undetermined` for ambiguous outcomes and `subdocument` for partial agreement or a predicate about specific content. The [document-event builder](../code/scripts/tsg/RAN/formal/common/document_decision_storage.py) assigns the resolution marker. The [SQLite exporter](../code/scripts/publication/paper/ongoing/vldb-2027-experiment-analysis-benchmark/export_chain_records_sqlite.py) writes the extracted key to its own column. Disposition-based benchmark rows use `d.evidence_status = 'source_verified' AND d.scope = 'whole_target'` under the conditions listed for each family. [Answer contract](../benchmark/ANSWER_CONTRACT.md)
 
+[Agreement scope](agreement_scope.md) compares the stored code with the scope label. Admitting all 90 partial-scope agreements as whole-document records preserves the 964 reference answers in both directions.
+
 ## Worked record
 
 The U003 example links disposition `RAN5:DOC-107-R5-253194-b8632:R5-253194` to the source entry for CR 5008. The disposition's `assessmentMethod` contains `"scope": "whole_target"`. Its `dispositionOf` points to `tdoc:resolution/DOC-107-R5-253194-b8632`, whose event marker is `document_disposition` and whose meeting is RAN5 #107. The SQLite row stores the parsed scope and the same resolution ID. [Disposition record and source location](../studies/practitioner_questions/decomposition/source_record.json) · [RAN5 document-entry resolutions](../records/phase-2/RAN5/resolutions_document_dispositions.jsonld)

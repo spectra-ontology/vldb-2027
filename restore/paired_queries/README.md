@@ -23,6 +23,8 @@ Each contrast after the first row uses the submissions that passed the base case
 * **Revision numbering.** Twelve RAN5 run B queries required document numbers to increase along the revision path. The generated successor sorted earlier than their anchors. Replacing it with a higher number in a separate check gave 814/814 base matches and 814/814 extra subdocument rows. The original twelve remain in the first row above.
 * **Common submissions.** Restricting to question and run labels that passed the base case in both languages gives 4,388 pairs. The scope change exposed 182 SQL and 4,388 Cypher errors. In the 877 clause-history pairs, the release change exposed 200 SQL and zero Cypher errors.
 
+[Clause-history pairs](../semantic_stress/CLAUSE_HISTORY.md) hold the 877 question and run pairs fixed for both contrasts. The partial decision entered 39 SQL and all 877 Cypher results. Changing the target release instead produced an extra row for 200 SQL and zero Cypher queries.
+
 ## Observed records and constructed controls
 
 The [record check](observed.py) joins assignments to report entries across all five WGs. Of 1,607 verified subdocument decisions, 130 have the document-entry marker. Among the 833 subdocument endorsements, one has it. The synthetic pair uses the same code to isolate scope. Real examples include R2-2203993 and R1-2009532. In each, the same meeting recorded a whole-document agreement and a partial decision coded `partially_agreed`. Both decisions have the marker in the first example and only the agreement has it in the second.

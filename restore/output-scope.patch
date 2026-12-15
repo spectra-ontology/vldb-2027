@@ -1,0 +1,79 @@
+--- a/scripts/tsg/RAN/formal/common/decision_disposition.py
++++ b/scripts/tsg/RAN/formal/common/decision_disposition.py
+@@ -457,11 +457,28 @@
+             for decision in report.get(group, [])] + document_decisions(report, root)[0]
+
+
++def output_scope_context(context, target):
++    """Use the final document's own approval sentence when its subject is explicit."""
++    from document_decision_source import approval_outputs
++    mentions = [sentence for sentence in sentence_contexts(context)
++                if any(match[0].upper() == target.upper() for match in TDOC.finditer(sentence))]
++    if len(mentions) == 1:
++        sentence = mentions[0]
++        if (re.match(r'(?:The\s+)?Final\s+(?:CRs?(?:\d+(?:r\d+)?)?|LS|version)\b', sentence, re.I)
++                and approval_outputs(sentence) == [target.upper()]):
++            return sentence
++    return context
++
++
+ def assess_decision(report, decision, source, target, root=ROOT):
+     from document_decision_source import classify_document_decision
+     subject = decision.get('subject_tdoc') == target and source['subjectChecked']
+     code, context, method = (classify_document_decision(decision, target) if 'document_entry' in decision else
+                             classify_statement(source['decisionText'], target, subject=subject, meeting_id=report['meeting_id']))
++    # The classifier checked the complete field. Keep its code and source span,
++    # but avoid attributing an earlier draft's content words to the final output.
++    if method in {'explicit_document_revision_output_clause_approval', 'explicit_document_revision_output_approval'}:
++        context = output_scope_context(context, target)
+     scope = ('undetermined' if code == 'ambiguous' else
+              'subdocument' if code == 'partially_agreed' or target_content_scope(context, target) else 'whole_target')
+     identity = f'{report["meeting_id"].split("#")[0]}:{decision["decision_id"]}:{target}'
+--- a/scripts/tsg/RAN/formal/common/test_document_decision_source.py
++++ b/scripts/tsg/RAN/formal/common/test_document_decision_source.py
+@@ -398,6 +398,45 @@
+         self.assertEqual(self.codes('Agreed R2-1904609'), {self.HEADER: 'agreed'})
+
+
++class OutputScope(unittest.TestCase):
++    """Keep the real classifier and scope rule, isolate the later file identity checks."""
++    TARGET = 'R1-1800078'
++
++    def assess(self, text):
++        row = event(text, target='R1-1800011')
++        row.update(meeting_id='RAN1#95', decision_id='example', body_blocks=[3, 4])
++        with patch('document_decision_storage.assess_document_identity',
++                   side_effect=lambda row, target, code, assessment, root: (code, assessment)), \
++                patch.object(d, 'assess_identity',
++                             side_effect=lambda identity, code, assessment, source, root: (code, assessment)):
++            _, code, assessment = d.assess_decision(row, row, {'subjectChecked': True}, self.TARGET)
++        return code, assessment['scope'], assessment['rule']
++
++    def test_prior_content_does_not_narrow_a_final_document(self):
++        for text in ('The draft CR is endorsed after removing issue 3. '
++                     'Final CR (38.213, Rel-17, CR0485, Cat F) is agreed in R1-1800078.',
++                     'The change is endorsed. Final CR0678 to 36.213 is agreed in R1-1800078.',
++                     'Text proposals are endorsed. Final CRs are agreed in R1-1800078.',
++                     'The draft LS is endorsed with updates. Final LS is approved in R1-1800078.',
++                     'The draft LS is endorsed with updates. Final version is approved in R1-1800078.'):
++            with self.subTest(text=text):
++                self.assertEqual(self.assess(text), ('agreed', 'whole_target',
++                                                     'explicit_document_revision_output_clause_approval'))
++
++    def test_an_output_can_still_be_partial(self):
++        self.assertEqual(self.assess('The document is noted. TP is agreed in R1-1800078.'),
++                         ('agreed', 'subdocument', 'explicit_document_revision_output_clause_approval'))
++        self.assertEqual(self.assess('Agreed with the first change only in R1-1800078.'),
++                         ('agreed', 'subdocument', 'explicit_document_revision_output_approval'))
++
++    def test_full_field_still_governs_the_code(self):
++        draft = 'The draft CR is endorsed after removing issue 3. '
++        self.assertEqual(self.assess(draft + 'Final CR is agreed in principle in R1-1800078.')[0],
++                         'conditionally_agreed')
++        self.assertEqual(self.assess(draft + 'Final CR is agreed in R1-1800078. R1-1800078 is withdrawn.')[:2],
++                         ('ambiguous', 'undetermined'))
++
++
+ class OutputClauseInLongerField(unittest.TestCase):
+     """An approval clause that names an output inside a longer Decision field settles that output alone."""
+     HEADER, OUTPUT, SECOND = 'R1-1706000', 'R1-1706707', 'R1-1706708'

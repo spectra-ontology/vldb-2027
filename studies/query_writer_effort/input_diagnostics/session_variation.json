@@ -1,0 +1,78 @@
+{
+  "questions": {
+    "main": {
+      "available": 667,
+      "selected": 35,
+      "medianRowsAvailable": 1,
+      "medianRowsSelected": 1
+    },
+    "extension": {
+      "available": 297,
+      "selected": 15,
+      "medianRowsAvailable": 6,
+      "medianRowsSelected": 12
+    }
+  },
+  "draws": 10000,
+  "seed": 503580,
+  "decision": {
+    "full": {
+      "pairs": 480,
+      "schema": 1552,
+      "lists": 16737,
+      "improved": 425,
+      "tied": 48,
+      "declined": 7
+    },
+    "retained": {
+      "pairs": 446,
+      "schema": 1387,
+      "lists": 16143,
+      "improved": 409,
+      "tied": 33,
+      "declined": 4
+    },
+    "excluded": {
+      "pairs": 34,
+      "schema": 165,
+      "lists": 594,
+      "improved": 16,
+      "tied": 15,
+      "declined": 3
+    },
+    "central95pp": [
+      76.69792,
+      81.35417
+    ]
+  },
+  "pack": {
+    "full": {
+      "pairs": 480,
+      "schema": 4397,
+      "lists": 4493,
+      "improved": 41,
+      "tied": 418,
+      "declined": 21
+    },
+    "retained": {
+      "pairs": 446,
+      "schema": 4217,
+      "lists": 4323,
+      "improved": 35,
+      "tied": 398,
+      "declined": 13
+    },
+    "excluded": {
+      "pairs": 34,
+      "schema": 180,
+      "lists": 170,
+      "improved": 6,
+      "tied": 20,
+      "declined": 8
+    },
+    "central95pp": [
+      0.10417,
+      3.91667
+    ]
+  }
+}

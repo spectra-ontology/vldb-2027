@@ -82,6 +82,16 @@ sessions on the same questions and shows the range across ten runs.
 | Document bodies | 45 | 2,001 | 282,765.33 | 31.2817 s | 55.8097 s |
 | Raw document search | 30 | 1,334 | 252,254.07 | 31.7063 s | 34.5499 s |
 
+The following totals cover the same first-submission interval. The [usage records](message_usage.jsonl) count each streamed assistant message once. A message can contain several tool calls or none. These are recorded message and tool counts. The logs do not enumerate physical requests to the model provider.
+
+| Route | Assistant messages | Tool calls | Processed input tokens | Output tokens |
+|---|---:|---:|---:|---:|
+| SQL | 469 | 459 | 37,837,647 | 1,552,860 |
+| Cypher | 407 | 405 | 31,725,125 | 1,634,054 |
+| Chunk search | 2,876 | 2,883 | 282,316,017 | 1,964,755 |
+| Document bodies | 5,536 | 5,534 | 565,813,433 | 3,601,935 |
+| Raw document search | 3,302 | 3,304 | 336,506,925 | 2,014,849 |
+
 The SQL and Cypher processed-input ratios to raw search are 2.24885% and
 1.88556%. The separate subsequent interval contains 775,795 SQL input tokens
 and 1,055,790 Cypher input tokens. Its elapsed span includes the coordinator

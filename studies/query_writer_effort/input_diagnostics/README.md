@@ -10,6 +10,8 @@ Listing stored values raised the ten-run total of exact answers in all 48 settin
 
 On empty lookups, the schema-only input produced 50 missing queries, 44 execution errors and five nonempty results. The input with lists produced 80 missing queries, 35 execution errors and zero nonempty results. Among the 2,290 pairs with two submitted queries, the exact counts were 2,261 and 2,260. Both queries completed in 2,238 pairs and returned the correct empty set in every such pair.
 
+The [writer and session breakdown](session_pairs.md) reports gains on each fixed decision question, the effect of restricting the comparison to 446 session pairs, and variability across sessions.
+
 ## How the comparison changes with the scoring rule
 
 Table 10 uses meeting identity throughout, including all 15 questions from the order extension. The separate 297-question study uses recorded meeting notation. Each row below is a separate recount of the archived A–J scores. A pair for this comparison holds the writer, effort, language, repetition and question fixed across the two inputs.

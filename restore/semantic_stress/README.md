@@ -7,6 +7,10 @@ Section 5.4 varies the query on the released snapshot, then varies the records f
 | Reference queries, 481 questions | Omit the whole-document condition, source verification or both | Removing either condition alone preserves all answers. Removing both changes 29. |
 | Stored SQL, 25 questions × 13 conditions | Add synthetic decisions about parts of documents | On SQLite 3.37.2, 283 of 325 executions returned the expected rows before insertion. Two broad scope tests in Opus run D admit 14 extra rows across 10 of those 283 results. |
 
+The [decision shortcut](DECISION_SHORTCUT.md) tests how much the joins alone can recover. Given the family and anchor ID, it matches 658 of 667 answers using a constant decision code and the meeting at which a document was presented.
+
+[Clause histories before sampling](CLAUSE_HISTORY.md) extend this check to 34,599 eligible sections and compare the filters on 877 matched pairs of submitted SQL and Cypher queries.
+
 ## Reference queries on the released snapshot
 
 From the [release root](../../), run the [checker](check_predicates.py) with Python 3.10 or later and the standard library.

@@ -1,0 +1,2414 @@
+{
+  "original": {
+    "sessionsPerInput": 480,
+    "all": {
+      "questions": 50,
+      "assignmentsPerInput": 24000,
+      "schema_only": {
+        "exact": 5949,
+        "sessionsAllExact": 25,
+        "sessionsZeroExact": 17
+      },
+      "schema_domains": {
+        "exact": 21230,
+        "sessionsAllExact": 338,
+        "sessionsZeroExact": 21
+      },
+      "bySetting": {
+        "up": 48,
+        "tied": 0,
+        "down": 0
+      },
+      "byQuestion": {
+        "up": 45,
+        "tied": 2,
+        "down": 3
+      },
+      "byWriterQuestion": {
+        "up": 334,
+        "tied": 61,
+        "down": 5
+      },
+      "writerQuestionGainRange": [
+        -6,
+        60
+      ]
+    },
+    "decisionRequired": {
+      "questions": 40,
+      "assignmentsPerInput": 19200,
+      "schema_only": {
+        "exact": 1552,
+        "sessionsAllExact": 25,
+        "sessionsZeroExact": 437
+      },
+      "schema_domains": {
+        "exact": 16737,
+        "sessionsAllExact": 338,
+        "sessionsZeroExact": 27
+      },
+      "bySetting": {
+        "up": 48,
+        "tied": 0,
+        "down": 0
+      },
+      "byQuestion": {
+        "up": 40,
+        "tied": 0,
+        "down": 0
+      },
+      "byWriterQuestion": {
+        "up": 320,
+        "tied": 0,
+        "down": 0
+      },
+      "writerQuestionGainRange": [
+        8,
+        60
+      ]
+    },
+    "packLookups": {
+      "questions": 10,
+      "assignmentsPerInput": 4800,
+      "schema_only": {
+        "exact": 4397,
+        "sessionsAllExact": 415,
+        "sessionsZeroExact": 17
+      },
+      "schema_domains": {
+        "exact": 4493,
+        "sessionsAllExact": 441,
+        "sessionsZeroExact": 22
+      },
+      "bySetting": {
+        "up": 8,
+        "tied": 36,
+        "down": 4
+      },
+      "byQuestion": {
+        "up": 5,
+        "tied": 2,
+        "down": 3
+      },
+      "byWriterQuestion": {
+        "up": 14,
+        "tied": 61,
+        "down": 5
+      },
+      "writerQuestionGainRange": [
+        -6,
+        16
+      ]
+    },
+    "pack_lookup": {
+      "questions": 5,
+      "assignmentsPerInput": 2400,
+      "schema_only": {
+        "exact": 2096,
+        "sessionsAllExact": 415,
+        "sessionsZeroExact": 58
+      },
+      "schema_domains": {
+        "exact": 2208,
+        "sessionsAllExact": 441,
+        "sessionsZeroExact": 38
+      },
+      "bySetting": {
+        "up": 8,
+        "tied": 37,
+        "down": 3
+      },
+      "byQuestion": {
+        "up": 5,
+        "tied": 0,
+        "down": 0
+      },
+      "byWriterQuestion": {
+        "up": 12,
+        "tied": 28,
+        "down": 0
+      },
+      "writerQuestionGainRange": [
+        0,
+        16
+      ]
+    },
+    "pack_lookup_empty": {
+      "questions": 5,
+      "assignmentsPerInput": 2400,
+      "schema_only": {
+        "exact": 2301,
+        "sessionsAllExact": 456,
+        "sessionsZeroExact": 17
+      },
+      "schema_domains": {
+        "exact": 2285,
+        "sessionsAllExact": 456,
+        "sessionsZeroExact": 22
+      },
+      "bySetting": {
+        "up": 4,
+        "tied": 39,
+        "down": 5
+      },
+      "byQuestion": {
+        "up": 0,
+        "tied": 2,
+        "down": 3
+      },
+      "byWriterQuestion": {
+        "up": 2,
+        "tied": 33,
+        "down": 5
+      },
+      "writerQuestionGainRange": [
+        -6,
+        6
+      ]
+    }
+  },
+  "strict": {
+    "sessionsPerInput": 446,
+    "all": {
+      "questions": 50,
+      "assignmentsPerInput": 22300,
+      "schema_only": {
+        "exact": 5604,
+        "sessionsAllExact": 24,
+        "sessionsZeroExact": 3
+      },
+      "schema_domains": {
+        "exact": 20466,
+        "sessionsAllExact": 328,
+        "sessionsZeroExact": 4
+      },
+      "bySetting": {
+        "up": 47,
+        "tied": 0,
+        "down": 1
+      },
+      "byQuestion": {
+        "up": 47,
+        "tied": 0,
+        "down": 3
+      },
+      "byWriterQuestion": {
+        "up": 334,
+        "tied": 61,
+        "down": 5
+      },
+      "writerQuestionGainRange": [
+        -3,
+        60
+      ]
+    },
+    "decisionRequired": {
+      "questions": 40,
+      "assignmentsPerInput": 17840,
+      "schema_only": {
+        "exact": 1387,
+        "sessionsAllExact": 24,
+        "sessionsZeroExact": 408
+      },
+      "schema_domains": {
+        "exact": 16143,
+        "sessionsAllExact": 328,
+        "sessionsZeroExact": 10
+      },
+      "bySetting": {
+        "up": 48,
+        "tied": 0,
+        "down": 0
+      },
+      "byQuestion": {
+        "up": 40,
+        "tied": 0,
+        "down": 0
+      },
+      "byWriterQuestion": {
+        "up": 320,
+        "tied": 0,
+        "down": 0
+      },
+      "writerQuestionGainRange": [
+        8,
+        60
+      ]
+    },
+    "packLookups": {
+      "questions": 10,
+      "assignmentsPerInput": 4460,
+      "schema_only": {
+        "exact": 4217,
+        "sessionsAllExact": 399,
+        "sessionsZeroExact": 3
+      },
+      "schema_domains": {
+        "exact": 4323,
+        "sessionsAllExact": 424,
+        "sessionsZeroExact": 5
+      },
+      "bySetting": {
+        "up": 8,
+        "tied": 37,
+        "down": 3
+      },
+      "byQuestion": {
+        "up": 7,
+        "tied": 0,
+        "down": 3
+      },
+      "byWriterQuestion": {
+        "up": 14,
+        "tied": 61,
+        "down": 5
+      },
+      "writerQuestionGainRange": [
+        -3,
+        15
+      ]
+    },
+    "pack_lookup": {
+      "questions": 5,
+      "assignmentsPerInput": 2230,
+      "schema_only": {
+        "exact": 2016,
+        "sessionsAllExact": 399,
+        "sessionsZeroExact": 40
+      },
+      "schema_domains": {
+        "exact": 2123,
+        "sessionsAllExact": 424,
+        "sessionsZeroExact": 21
+      },
+      "bySetting": {
+        "up": 8,
+        "tied": 37,
+        "down": 3
+      },
+      "byQuestion": {
+        "up": 5,
+        "tied": 0,
+        "down": 0
+      },
+      "byWriterQuestion": {
+        "up": 12,
+        "tied": 28,
+        "down": 0
+      },
+      "writerQuestionGainRange": [
+        0,
+        15
+      ]
+    },
+    "pack_lookup_empty": {
+      "questions": 5,
+      "assignmentsPerInput": 2230,
+      "schema_only": {
+        "exact": 2201,
+        "sessionsAllExact": 436,
+        "sessionsZeroExact": 3
+      },
+      "schema_domains": {
+        "exact": 2200,
+        "sessionsAllExact": 439,
+        "sessionsZeroExact": 5
+      },
+      "bySetting": {
+        "up": 4,
+        "tied": 42,
+        "down": 2
+      },
+      "byQuestion": {
+        "up": 2,
+        "tied": 0,
+        "down": 3
+      },
+      "byWriterQuestion": {
+        "up": 2,
+        "tied": 33,
+        "down": 5
+      },
+      "writerQuestionGainRange": [
+        -3,
+        6
+      ]
+    }
+  },
+  "excludedSessions": [
+    {
+      "writer": "claude-haiku-5-5",
+      "effort": "low",
+      "language": "cypher",
+      "repetition": "B",
+      "input": "schema_domains",
+      "reasons": [
+        "missingQueries"
+      ]
+    },
+    {
+      "writer": "claude-haiku-5-5",
+      "effort": "medium",
+      "language": "cypher",
+      "repetition": "C",
+      "input": "schema_only",
+      "reasons": [
+        "missingQueries"
+      ]
+    },
+    {
+      "writer": "claude-haiku-5-5",
+      "effort": "medium",
+      "language": "cypher",
+      "repetition": "E",
+      "input": "schema_domains",
+      "reasons": [
+        "missingQueries"
+      ]
+    },
+    {
+      "writer": "claude-haiku-5-5",
+      "effort": "medium",
+      "language": "sql",
+      "repetition": "C",
+      "input": "schema_only",
+      "reasons": [
+        "missingQueries"
+      ]
+    },
+    {
+      "writer": "claude-opus-5-5",
+      "effort": "low",
+      "language": "cypher",
+      "repetition": "A",
+      "input": "schema_domains",
+      "reasons": [
+        "exposureIncomplete"
+      ]
+    },
+    {
+      "writer": "claude-opus-5-5",
+      "effort": "low",
+      "language": "cypher",
+      "repetition": "B",
+      "input": "schema_only",
+      "reasons": [
+        "exposureIncomplete"
+      ]
+    },
+    {
+      "writer": "claude-opus-5-5",
+      "effort": "low",
+      "language": "cypher",
+      "repetition": "C",
+      "input": "schema_only",
+      "reasons": [
+        "assemblyDeviation"
+      ]
+    },
+    {
+      "writer": "claude-opus-5-5",
+      "effort": "low",
+      "language": "cypher",
+      "repetition": "F",
+      "input": "schema_only",
+      "reasons": [
+        "exposureIncomplete"
+      ]
+    },
+    {
+      "writer": "claude-opus-5-5",
+      "effort": "low",
+      "language": "cypher",
+      "repetition": "G",
+      "input": "schema_domains",
+      "reasons": [
+        "exposureIncomplete",
+        "assemblyDeviation"
+      ]
+    },
+    {
+      "writer": "claude-opus-5-5",
+      "effort": "low",
+      "language": "cypher",
+      "repetition": "H",
+      "input": "schema_only",
+      "reasons": [
+        "exposureIncomplete"
+      ]
+    },
+    {
+      "writer": "claude-opus-5-5",
+      "effort": "low",
+      "language": "cypher",
+      "repetition": "J",
+      "input": "schema_domains",
+      "reasons": [
+        "exposureIncomplete"
+      ]
+    },
+    {
+      "writer": "claude-opus-5-5",
+      "effort": "low",
+      "language": "cypher",
+      "repetition": "J",
+      "input": "schema_only",
+      "reasons": [
+        "exposureIncomplete"
+      ]
+    },
+    {
+      "writer": "claude-opus-5-5",
+      "effort": "medium",
+      "language": "cypher",
+      "repetition": "E",
+      "input": "schema_only",
+      "reasons": [
+        "exposureIncomplete"
+      ]
+    },
+    {
+      "writer": "claude-opus-5-5",
+      "effort": "medium",
+      "language": "cypher",
+      "repetition": "H",
+      "input": "schema_only",
+      "reasons": [
+        "exposureIncomplete"
+      ]
+    },
+    {
+      "writer": "claude-opus-5-5",
+      "effort": "medium",
+      "language": "cypher",
+      "repetition": "I",
+      "input": "schema_only",
+      "reasons": [
+        "exposureIncomplete"
+      ]
+    },
+    {
+      "writer": "claude-opus-5-5",
+      "effort": "medium",
+      "language": "cypher",
+      "repetition": "J",
+      "input": "schema_only",
+      "reasons": [
+        "exposureIncomplete",
+        "assemblyDeviation"
+      ]
+    },
+    {
+      "writer": "gpt-6-luna",
+      "effort": "low",
+      "language": "cypher",
+      "repetition": "C",
+      "input": "schema_domains",
+      "reasons": [
+        "missingQueries"
+      ]
+    },
+    {
+      "writer": "gpt-6-luna",
+      "effort": "low",
+      "language": "cypher",
+      "repetition": "D",
+      "input": "schema_domains",
+      "reasons": [
+        "helperFlag"
+      ]
+    },
+    {
+      "writer": "gpt-6-luna",
+      "effort": "low",
+      "language": "cypher",
+      "repetition": "E",
+      "input": "schema_domains",
+      "reasons": [
+        "missingQueries"
+      ]
+    },
+    {
+      "writer": "gpt-6-luna",
+      "effort": "low",
+      "language": "cypher",
+      "repetition": "E",
+      "input": "schema_only",
+      "reasons": [
+        "missingQueries"
+      ]
+    },
+    {
+      "writer": "gpt-6-luna",
+      "effort": "low",
+      "language": "cypher",
+      "repetition": "F",
+      "input": "schema_domains",
+      "reasons": [
+        "missingQueries"
+      ]
+    },
+    {
+      "writer": "gpt-6-luna",
+      "effort": "low",
+      "language": "cypher",
+      "repetition": "G",
+      "input": "schema_only",
+      "reasons": [
+        "missingQueries"
+      ]
+    },
+    {
+      "writer": "gpt-6-luna",
+      "effort": "low",
+      "language": "cypher",
+      "repetition": "I",
+      "input": "schema_only",
+      "reasons": [
+        "missingQueries"
+      ]
+    },
+    {
+      "writer": "gpt-6-luna",
+      "effort": "low",
+      "language": "cypher",
+      "repetition": "J",
+      "input": "schema_domains",
+      "reasons": [
+        "missingQueries"
+      ]
+    },
+    {
+      "writer": "gpt-6-luna",
+      "effort": "low",
+      "language": "cypher",
+      "repetition": "J",
+      "input": "schema_only",
+      "reasons": [
+        "missingQueries"
+      ]
+    },
+    {
+      "writer": "gpt-6-luna",
+      "effort": "low",
+      "language": "sql",
+      "repetition": "D",
+      "input": "schema_domains",
+      "reasons": [
+        "missingQueries"
+      ]
+    },
+    {
+      "writer": "gpt-6-luna",
+      "effort": "low",
+      "language": "sql",
+      "repetition": "E",
+      "input": "schema_only",
+      "reasons": [
+        "missingQueries"
+      ]
+    },
+    {
+      "writer": "gpt-6-luna",
+      "effort": "low",
+      "language": "sql",
+      "repetition": "J",
+      "input": "schema_domains",
+      "reasons": [
+        "missingQueries"
+      ]
+    },
+    {
+      "writer": "gpt-6-luna",
+      "effort": "medium",
+      "language": "cypher",
+      "repetition": "B",
+      "input": "schema_domains",
+      "reasons": [
+        "missingQueries"
+      ]
+    },
+    {
+      "writer": "gpt-6-luna",
+      "effort": "medium",
+      "language": "cypher",
+      "repetition": "C",
+      "input": "schema_only",
+      "reasons": [
+        "missingQueries"
+      ]
+    },
+    {
+      "writer": "gpt-6-luna",
+      "effort": "medium",
+      "language": "cypher",
+      "repetition": "D",
+      "input": "schema_domains",
+      "reasons": [
+        "missingQueries"
+      ]
+    },
+    {
+      "writer": "gpt-6-luna",
+      "effort": "medium",
+      "language": "cypher",
+      "repetition": "I",
+      "input": "schema_domains",
+      "reasons": [
+        "missingQueries"
+      ]
+    },
+    {
+      "writer": "gpt-6-luna",
+      "effort": "medium",
+      "language": "cypher",
+      "repetition": "I",
+      "input": "schema_only",
+      "reasons": [
+        "missingQueries"
+      ]
+    },
+    {
+      "writer": "gpt-6-luna",
+      "effort": "medium",
+      "language": "cypher",
+      "repetition": "J",
+      "input": "schema_domains",
+      "reasons": [
+        "missingQueries"
+      ]
+    },
+    {
+      "writer": "gpt-6-luna",
+      "effort": "medium",
+      "language": "sql",
+      "repetition": "B",
+      "input": "schema_domains",
+      "reasons": [
+        "missingQueries"
+      ]
+    },
+    {
+      "writer": "gpt-6-luna",
+      "effort": "medium",
+      "language": "sql",
+      "repetition": "C",
+      "input": "schema_domains",
+      "reasons": [
+        "missingQueries"
+      ]
+    },
+    {
+      "writer": "gpt-6-luna",
+      "effort": "medium",
+      "language": "sql",
+      "repetition": "I",
+      "input": "schema_domains",
+      "reasons": [
+        "missingQueries"
+      ]
+    },
+    {
+      "writer": "gpt-6-luna",
+      "effort": "medium",
+      "language": "sql",
+      "repetition": "J",
+      "input": "schema_domains",
+      "reasons": [
+        "missingQueries"
+      ]
+    },
+    {
+      "writer": "gpt-6-luna",
+      "effort": "medium",
+      "language": "sql",
+      "repetition": "J",
+      "input": "schema_only",
+      "reasons": [
+        "missingQueries"
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "writer": "claude-fable-5-2",
+      "effort": "low",
+      "language": "sql",
+      "original": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 100,
+          "schema_domains": 500
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 400
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      },
+      "strict": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 100,
+          "schema_domains": 500
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 400
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      }
+    },
+    {
+      "writer": "claude-fable-5-2",
+      "effort": "low",
+      "language": "cypher",
+      "original": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 255,
+          "schema_domains": 490
+        },
+        "decisionRequired": {
+          "schema_only": 155,
+          "schema_domains": 390
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      },
+      "strict": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 255,
+          "schema_domains": 490
+        },
+        "decisionRequired": {
+          "schema_only": 155,
+          "schema_domains": 390
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      }
+    },
+    {
+      "writer": "claude-fable-5-2",
+      "effort": "medium",
+      "language": "sql",
+      "original": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 100,
+          "schema_domains": 500
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 400
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      },
+      "strict": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 100,
+          "schema_domains": 500
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 400
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      }
+    },
+    {
+      "writer": "claude-fable-5-2",
+      "effort": "medium",
+      "language": "cypher",
+      "original": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 245,
+          "schema_domains": 485
+        },
+        "decisionRequired": {
+          "schema_only": 145,
+          "schema_domains": 385
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      },
+      "strict": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 245,
+          "schema_domains": 485
+        },
+        "decisionRequired": {
+          "schema_only": 145,
+          "schema_domains": 385
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      }
+    },
+    {
+      "writer": "claude-fable-5-2",
+      "effort": "high",
+      "language": "sql",
+      "original": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 380,
+          "schema_domains": 500
+        },
+        "decisionRequired": {
+          "schema_only": 280,
+          "schema_domains": 400
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      },
+      "strict": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 380,
+          "schema_domains": 500
+        },
+        "decisionRequired": {
+          "schema_only": 280,
+          "schema_domains": 400
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      }
+    },
+    {
+      "writer": "claude-fable-5-2",
+      "effort": "high",
+      "language": "cypher",
+      "original": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 340,
+          "schema_domains": 495
+        },
+        "decisionRequired": {
+          "schema_only": 240,
+          "schema_domains": 395
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      },
+      "strict": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 340,
+          "schema_domains": 495
+        },
+        "decisionRequired": {
+          "schema_only": 240,
+          "schema_domains": 395
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      }
+    },
+    {
+      "writer": "claude-haiku-5-5",
+      "effort": "low",
+      "language": "sql",
+      "original": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 80,
+          "schema_domains": 227
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 162
+        },
+        "packLookups": {
+          "schema_only": 80,
+          "schema_domains": 65
+        }
+      },
+      "strict": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 80,
+          "schema_domains": 227
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 162
+        },
+        "packLookups": {
+          "schema_only": 80,
+          "schema_domains": 65
+        }
+      }
+    },
+    {
+      "writer": "claude-haiku-5-5",
+      "effort": "low",
+      "language": "cypher",
+      "original": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 135,
+          "schema_domains": 440
+        },
+        "decisionRequired": {
+          "schema_only": 35,
+          "schema_domains": 350
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 90
+        }
+      },
+      "strict": {
+        "repetitions": "ACDEFGHIJ",
+        "all": {
+          "schema_only": 90,
+          "schema_domains": 440
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 350
+        },
+        "packLookups": {
+          "schema_only": 90,
+          "schema_domains": 90
+        }
+      }
+    },
+    {
+      "writer": "claude-haiku-5-5",
+      "effort": "medium",
+      "language": "sql",
+      "original": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 100,
+          "schema_domains": 426
+        },
+        "decisionRequired": {
+          "schema_only": 40,
+          "schema_domains": 336
+        },
+        "packLookups": {
+          "schema_only": 60,
+          "schema_domains": 90
+        }
+      },
+      "strict": {
+        "repetitions": "ABDEFGHIJ",
+        "all": {
+          "schema_only": 100,
+          "schema_domains": 377
+        },
+        "decisionRequired": {
+          "schema_only": 40,
+          "schema_domains": 297
+        },
+        "packLookups": {
+          "schema_only": 60,
+          "schema_domains": 80
+        }
+      }
+    },
+    {
+      "writer": "claude-haiku-5-5",
+      "effort": "medium",
+      "language": "cypher",
+      "original": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 123,
+          "schema_domains": 449
+        },
+        "decisionRequired": {
+          "schema_only": 33,
+          "schema_domains": 359
+        },
+        "packLookups": {
+          "schema_only": 90,
+          "schema_domains": 90
+        }
+      },
+      "strict": {
+        "repetitions": "ABDFGHIJ",
+        "all": {
+          "schema_only": 113,
+          "schema_domains": 399
+        },
+        "decisionRequired": {
+          "schema_only": 33,
+          "schema_domains": 319
+        },
+        "packLookups": {
+          "schema_only": 80,
+          "schema_domains": 80
+        }
+      }
+    },
+    {
+      "writer": "claude-haiku-5-5",
+      "effort": "high",
+      "language": "sql",
+      "original": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 98,
+          "schema_domains": 455
+        },
+        "decisionRequired": {
+          "schema_only": 18,
+          "schema_domains": 360
+        },
+        "packLookups": {
+          "schema_only": 80,
+          "schema_domains": 95
+        }
+      },
+      "strict": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 98,
+          "schema_domains": 455
+        },
+        "decisionRequired": {
+          "schema_only": 18,
+          "schema_domains": 360
+        },
+        "packLookups": {
+          "schema_only": 80,
+          "schema_domains": 95
+        }
+      }
+    },
+    {
+      "writer": "claude-haiku-5-5",
+      "effort": "high",
+      "language": "cypher",
+      "original": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 100,
+          "schema_domains": 500
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 400
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      },
+      "strict": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 100,
+          "schema_domains": 500
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 400
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      }
+    },
+    {
+      "writer": "claude-opus-5-5",
+      "effort": "low",
+      "language": "sql",
+      "original": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 195,
+          "schema_domains": 439
+        },
+        "decisionRequired": {
+          "schema_only": 103,
+          "schema_domains": 339
+        },
+        "packLookups": {
+          "schema_only": 92,
+          "schema_domains": 100
+        }
+      },
+      "strict": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 195,
+          "schema_domains": 439
+        },
+        "decisionRequired": {
+          "schema_only": 103,
+          "schema_domains": 339
+        },
+        "packLookups": {
+          "schema_only": 92,
+          "schema_domains": 100
+        }
+      }
+    },
+    {
+      "writer": "claude-opus-5-5",
+      "effort": "low",
+      "language": "cypher",
+      "original": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 138,
+          "schema_domains": 488
+        },
+        "decisionRequired": {
+          "schema_only": 38,
+          "schema_domains": 388
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      },
+      "strict": {
+        "repetitions": "DEI",
+        "all": {
+          "schema_only": 30,
+          "schema_domains": 143
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 113
+        },
+        "packLookups": {
+          "schema_only": 30,
+          "schema_domains": 30
+        }
+      }
+    },
+    {
+      "writer": "claude-opus-5-5",
+      "effort": "medium",
+      "language": "sql",
+      "original": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 135,
+          "schema_domains": 422
+        },
+        "decisionRequired": {
+          "schema_only": 47,
+          "schema_domains": 326
+        },
+        "packLookups": {
+          "schema_only": 88,
+          "schema_domains": 96
+        }
+      },
+      "strict": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 135,
+          "schema_domains": 422
+        },
+        "decisionRequired": {
+          "schema_only": 47,
+          "schema_domains": 326
+        },
+        "packLookups": {
+          "schema_only": 88,
+          "schema_domains": 96
+        }
+      }
+    },
+    {
+      "writer": "claude-opus-5-5",
+      "effort": "medium",
+      "language": "cypher",
+      "original": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 177,
+          "schema_domains": 471
+        },
+        "decisionRequired": {
+          "schema_only": 77,
+          "schema_domains": 371
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      },
+      "strict": {
+        "repetitions": "ABCDFG",
+        "all": {
+          "schema_only": 60,
+          "schema_domains": 276
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 216
+        },
+        "packLookups": {
+          "schema_only": 60,
+          "schema_domains": 60
+        }
+      }
+    },
+    {
+      "writer": "claude-opus-5-5",
+      "effort": "high",
+      "language": "sql",
+      "original": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 111,
+          "schema_domains": 495
+        },
+        "decisionRequired": {
+          "schema_only": 19,
+          "schema_domains": 395
+        },
+        "packLookups": {
+          "schema_only": 92,
+          "schema_domains": 100
+        }
+      },
+      "strict": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 111,
+          "schema_domains": 495
+        },
+        "decisionRequired": {
+          "schema_only": 19,
+          "schema_domains": 395
+        },
+        "packLookups": {
+          "schema_only": 92,
+          "schema_domains": 100
+        }
+      }
+    },
+    {
+      "writer": "claude-opus-5-5",
+      "effort": "high",
+      "language": "cypher",
+      "original": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 210,
+          "schema_domains": 455
+        },
+        "decisionRequired": {
+          "schema_only": 110,
+          "schema_domains": 355
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      },
+      "strict": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 210,
+          "schema_domains": 455
+        },
+        "decisionRequired": {
+          "schema_only": 110,
+          "schema_domains": 355
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      }
+    },
+    {
+      "writer": "claude-sonnet-5-5",
+      "effort": "low",
+      "language": "sql",
+      "original": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 140,
+          "schema_domains": 500
+        },
+        "decisionRequired": {
+          "schema_only": 40,
+          "schema_domains": 400
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      },
+      "strict": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 140,
+          "schema_domains": 500
+        },
+        "decisionRequired": {
+          "schema_only": 40,
+          "schema_domains": 400
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      }
+    },
+    {
+      "writer": "claude-sonnet-5-5",
+      "effort": "low",
+      "language": "cypher",
+      "original": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 137,
+          "schema_domains": 500
+        },
+        "decisionRequired": {
+          "schema_only": 37,
+          "schema_domains": 400
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      },
+      "strict": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 137,
+          "schema_domains": 500
+        },
+        "decisionRequired": {
+          "schema_only": 37,
+          "schema_domains": 400
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      }
+    },
+    {
+      "writer": "claude-sonnet-5-5",
+      "effort": "medium",
+      "language": "sql",
+      "original": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 100,
+          "schema_domains": 500
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 400
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      },
+      "strict": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 100,
+          "schema_domains": 500
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 400
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      }
+    },
+    {
+      "writer": "claude-sonnet-5-5",
+      "effort": "medium",
+      "language": "cypher",
+      "original": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 140,
+          "schema_domains": 500
+        },
+        "decisionRequired": {
+          "schema_only": 40,
+          "schema_domains": 400
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      },
+      "strict": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 140,
+          "schema_domains": 500
+        },
+        "decisionRequired": {
+          "schema_only": 40,
+          "schema_domains": 400
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      }
+    },
+    {
+      "writer": "claude-sonnet-5-5",
+      "effort": "high",
+      "language": "sql",
+      "original": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 100,
+          "schema_domains": 500
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 400
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      },
+      "strict": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 100,
+          "schema_domains": 500
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 400
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      }
+    },
+    {
+      "writer": "claude-sonnet-5-5",
+      "effort": "high",
+      "language": "cypher",
+      "original": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 180,
+          "schema_domains": 500
+        },
+        "decisionRequired": {
+          "schema_only": 80,
+          "schema_domains": 400
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      },
+      "strict": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 180,
+          "schema_domains": 500
+        },
+        "decisionRequired": {
+          "schema_only": 80,
+          "schema_domains": 400
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      }
+    },
+    {
+      "writer": "gpt-6-luna",
+      "effort": "low",
+      "language": "sql",
+      "original": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 45,
+          "schema_domains": 224
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 159
+        },
+        "packLookups": {
+          "schema_only": 45,
+          "schema_domains": 65
+        }
+      },
+      "strict": {
+        "repetitions": "ABCFGHI",
+        "all": {
+          "schema_only": 35,
+          "schema_domains": 198
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 143
+        },
+        "packLookups": {
+          "schema_only": 35,
+          "schema_domains": 55
+        }
+      }
+    },
+    {
+      "writer": "gpt-6-luna",
+      "effort": "low",
+      "language": "cypher",
+      "original": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 50,
+          "schema_domains": 119
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 79
+        },
+        "packLookups": {
+          "schema_only": 50,
+          "schema_domains": 40
+        }
+      },
+      "strict": {
+        "repetitions": "ABH",
+        "all": {
+          "schema_only": 25,
+          "schema_domains": 20
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 10
+        },
+        "packLookups": {
+          "schema_only": 25,
+          "schema_domains": 10
+        }
+      }
+    },
+    {
+      "writer": "gpt-6-luna",
+      "effort": "medium",
+      "language": "sql",
+      "original": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 25,
+          "schema_domains": 123
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 81
+        },
+        "packLookups": {
+          "schema_only": 25,
+          "schema_domains": 42
+        }
+      },
+      "strict": {
+        "repetitions": "ADEFGH",
+        "all": {
+          "schema_only": 20,
+          "schema_domains": 123
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 81
+        },
+        "packLookups": {
+          "schema_only": 20,
+          "schema_domains": 42
+        }
+      }
+    },
+    {
+      "writer": "gpt-6-luna",
+      "effort": "medium",
+      "language": "cypher",
+      "original": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 60,
+          "schema_domains": 66
+        },
+        "decisionRequired": {
+          "schema_only": 15,
+          "schema_domains": 36
+        },
+        "packLookups": {
+          "schema_only": 45,
+          "schema_domains": 30
+        }
+      },
+      "strict": {
+        "repetitions": "AEFGH",
+        "all": {
+          "schema_only": 35,
+          "schema_domains": 66
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 36
+        },
+        "packLookups": {
+          "schema_only": 35,
+          "schema_domains": 30
+        }
+      }
+    },
+    {
+      "writer": "gpt-6-luna",
+      "effort": "high",
+      "language": "sql",
+      "original": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 55,
+          "schema_domains": 311
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 216
+        },
+        "packLookups": {
+          "schema_only": 55,
+          "schema_domains": 95
+        }
+      },
+      "strict": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 55,
+          "schema_domains": 311
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 216
+        },
+        "packLookups": {
+          "schema_only": 55,
+          "schema_domains": 95
+        }
+      }
+    },
+    {
+      "writer": "gpt-6-luna",
+      "effort": "high",
+      "language": "cypher",
+      "original": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 95,
+          "schema_domains": 357
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 262
+        },
+        "packLookups": {
+          "schema_only": 95,
+          "schema_domains": 95
+        }
+      },
+      "strict": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 95,
+          "schema_domains": 357
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 262
+        },
+        "packLookups": {
+          "schema_only": 95,
+          "schema_domains": 95
+        }
+      }
+    },
+    {
+      "writer": "gpt-6.1-terra",
+      "effort": "low",
+      "language": "sql",
+      "original": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 100,
+          "schema_domains": 500
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 400
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      },
+      "strict": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 100,
+          "schema_domains": 500
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 400
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      }
+    },
+    {
+      "writer": "gpt-6.1-terra",
+      "effort": "low",
+      "language": "cypher",
+      "original": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 100,
+          "schema_domains": 481
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 381
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      },
+      "strict": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 100,
+          "schema_domains": 481
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 381
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      }
+    },
+    {
+      "writer": "gpt-6.1-terra",
+      "effort": "medium",
+      "language": "sql",
+      "original": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 100,
+          "schema_domains": 500
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 400
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      },
+      "strict": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 100,
+          "schema_domains": 500
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 400
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      }
+    },
+    {
+      "writer": "gpt-6.1-terra",
+      "effort": "medium",
+      "language": "cypher",
+      "original": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 100,
+          "schema_domains": 480
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 380
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      },
+      "strict": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 100,
+          "schema_domains": 480
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 380
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      }
+    },
+    {
+      "writer": "gpt-6.1-terra",
+      "effort": "high",
+      "language": "sql",
+      "original": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 100,
+          "schema_domains": 500
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 400
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      },
+      "strict": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 100,
+          "schema_domains": 500
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 400
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      }
+    },
+    {
+      "writer": "gpt-6.1-terra",
+      "effort": "high",
+      "language": "cypher",
+      "original": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 100,
+          "schema_domains": 480
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 380
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      },
+      "strict": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 100,
+          "schema_domains": 480
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 380
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      }
+    },
+    {
+      "writer": "gpt-6.2-astra",
+      "effort": "low",
+      "language": "sql",
+      "original": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 100,
+          "schema_domains": 496
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 396
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      },
+      "strict": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 100,
+          "schema_domains": 496
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 396
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      }
+    },
+    {
+      "writer": "gpt-6.2-astra",
+      "effort": "low",
+      "language": "cypher",
+      "original": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 100,
+          "schema_domains": 500
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 400
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      },
+      "strict": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 100,
+          "schema_domains": 500
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 400
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      }
+    },
+    {
+      "writer": "gpt-6.2-astra",
+      "effort": "medium",
+      "language": "sql",
+      "original": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 100,
+          "schema_domains": 500
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 400
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      },
+      "strict": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 100,
+          "schema_domains": 500
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 400
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      }
+    },
+    {
+      "writer": "gpt-6.2-astra",
+      "effort": "medium",
+      "language": "cypher",
+      "original": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 100,
+          "schema_domains": 495
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 395
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      },
+      "strict": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 100,
+          "schema_domains": 495
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 395
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      }
+    },
+    {
+      "writer": "gpt-6.2-astra",
+      "effort": "high",
+      "language": "sql",
+      "original": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 100,
+          "schema_domains": 500
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 400
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      },
+      "strict": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 100,
+          "schema_domains": 500
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 400
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      }
+    },
+    {
+      "writer": "gpt-6.2-astra",
+      "effort": "high",
+      "language": "cypher",
+      "original": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 100,
+          "schema_domains": 500
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 400
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      },
+      "strict": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 100,
+          "schema_domains": 500
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 400
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      }
+    },
+    {
+      "writer": "gpt-6.2-sol",
+      "effort": "low",
+      "language": "sql",
+      "original": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 100,
+          "schema_domains": 497
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 397
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      },
+      "strict": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 100,
+          "schema_domains": 497
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 397
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      }
+    },
+    {
+      "writer": "gpt-6.2-sol",
+      "effort": "low",
+      "language": "cypher",
+      "original": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 100,
+          "schema_domains": 405
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 305
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      },
+      "strict": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 100,
+          "schema_domains": 405
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 305
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      }
+    },
+    {
+      "writer": "gpt-6.2-sol",
+      "effort": "medium",
+      "language": "sql",
+      "original": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 100,
+          "schema_domains": 500
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 400
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      },
+      "strict": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 100,
+          "schema_domains": 500
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 400
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      }
+    },
+    {
+      "writer": "gpt-6.2-sol",
+      "effort": "medium",
+      "language": "cypher",
+      "original": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 100,
+          "schema_domains": 480
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 380
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      },
+      "strict": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 100,
+          "schema_domains": 480
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 380
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      }
+    },
+    {
+      "writer": "gpt-6.2-sol",
+      "effort": "high",
+      "language": "sql",
+      "original": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 100,
+          "schema_domains": 500
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 400
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      },
+      "strict": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 100,
+          "schema_domains": 500
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 400
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      }
+    },
+    {
+      "writer": "gpt-6.2-sol",
+      "effort": "high",
+      "language": "cypher",
+      "original": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 100,
+          "schema_domains": 479
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 379
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      },
+      "strict": {
+        "repetitions": "ABCDEFGHIJ",
+        "all": {
+          "schema_only": 100,
+          "schema_domains": 479
+        },
+        "decisionRequired": {
+          "schema_only": 0,
+          "schema_domains": 379
+        },
+        "packLookups": {
+          "schema_only": 100,
+          "schema_domains": 100
+        }
+      }
+    }
+  ]
+}

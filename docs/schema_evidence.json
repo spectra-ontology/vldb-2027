@@ -53,6 +53,24 @@
       "verification_boundary": []
     },
     {
+      "citation_key": "dong2026evolution",
+      "inspected_sources": [
+        {
+          "uri": "https://arxiv.org/pdf/2611.39386v1",
+          "version": "3GPP-EvoCorp, arXiv 2611.39386v1, 39 pages",
+          "sections": "Sections 3.1 and 3.3 and Appendices B and C describe approved CRs, deduplication, version nodes and affects edges. Appendix J gives the history of CR 0339 and pack SP-090811.",
+          "source_sha256": "cab3600ef68df3489bf3b99e737b84e11e115150e701f4957a2ce9e70edb4ab6",
+          "access_form": "relevant_sections"
+        }
+      ],
+      "schema_interpretation": [
+        "E6 is explicit. The graph links 101,204 CRs to clause versions using affects edges. Its supersedes edges relate versions of a clause. E3 in the comparison concerns a proposal document and its revision."
+      ],
+      "verification_boundary": [
+        "E1–E5 and total family coverage remain undetermined. The authors describe a pack history and approval dates. The comparison requires typed fields or relations for the specific process elements."
+      ]
+    },
+    {
       "citation_key": "deepspecs2025",
       "inspected_sources": [
         {

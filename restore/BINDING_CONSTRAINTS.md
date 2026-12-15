@@ -1,9 +1,11 @@
 # Verifying evidence for agreed decisions
 
-All **99,564** unconditional agreements in the five released working groups
+All **99,564** records coded `agreed` in the five released working groups
 carry `evidenceStatus = source_verified`. The check below exercises the
 [SHACL constraint](../docs/spectra-shapes.ttl#L132) on controlled inputs and
 checks the same implication directly on all 358,062 decision records.
+The [scope check](../ontology/agreement_scope.md) examines a separate field.
+Of the agreements, 99,474 have whole-document scope and 90 have a partial scope label.
 
 From the release root, use Python 3.11 with the [source-check dependencies](../requirements-sources.txt).
 
@@ -48,7 +50,7 @@ pySHACL. The stored values and published shape files remain unchanged.
 
 The script verifies each file hash and its code counts against the
 [release inventory](../ontology/decision_code_counts.json), checks the status
-of every unconditional agreement and independently matches the complete
+of every record coded `agreed` and independently matches the complete
 document number and digest against their patterns in all 358,062 records.
 
 | Working group | Decision records | Agreed | Agreed with source_verified |

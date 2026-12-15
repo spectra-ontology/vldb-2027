@@ -4,6 +4,8 @@ Each effort covers 400 full-workload sessions and 160 matched-input sessions. Th
 
 ## Full workload
 
+The eight medium-effort Codex entries in [full_repetitions.json](full_repetitions.json) belong to the file-reading study in Figure 3(c). The [separate Codex effort comparison](../README.md) supplied the packet in the prompt.
+
 The [effort comparison](effort_comparison.json) contains all 24 model/language/effort series, their 95% working-group/family cluster-bootstrap intervals, the 50-question results, delivery counts and median session times. Medium is the main cohort in Figure 3(c). Among the low and high intervals compared with the medium interval for the same model and language, the two disjoint intervals both belong to Fable at high effort.
 
 | Fable, 667 questions | Low | Medium | High |

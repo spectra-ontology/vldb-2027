@@ -42,6 +42,8 @@ The two platforms used the same 14 packet files. Codex received the full packet 
 
 The [Claude effort comparison](claude_effort/README.md) reports full-workload accuracy intervals and session times at low, medium and high effort. The [Codex high-to-xhigh comparison](codex_xhigh/README.md) reports all eight model–language pairs on both workloads.
 
+[Session comparisons](input_diagnostics/session_pairs.md) separate questions requiring a qualifying decision from pack lookups and examine how the totals vary across sessions.
+
 ## Which runs enter Table 10
 
 Table 10 uses the first ten repetitions (A–J) for every setting. Each input contributes 500 assignments. Missing queries and execution errors score zero. In a separate sensitivity check, we kept only pairs with a submitted query for both inputs at the same setting, repetition and question. Exact answers rose from 5,834 to 21,050 across 22,900 pairs, with gains in all 48 settings.
