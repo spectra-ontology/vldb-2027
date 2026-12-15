@@ -1,11 +1,11 @@
-# When does a missing decision filter change an answer?
+# When does a decision filter change an answer?
 
 Section 5.4 varies the query on the released snapshot, then varies the records for a sample of stored queries. These two checks use different units.
 
 | Check | What changes | Result |
 |---|---|---|
 | Reference queries, 481 questions | Omit the whole-document condition, source verification or both | Removing either condition alone preserves all answers. Removing both changes 29. |
-| Stored SQL, 25 questions × 13 conditions | Add a synthetic decision about part of a document | On SQLite 3.37.2, 283 of 325 executions returned the expected rows before insertion. The added decision changes 10 of those 283 results, all in Opus run D. |
+| Stored SQL, 25 questions × 13 conditions | Add synthetic decisions about parts of documents | On SQLite 3.37.2, 283 of 325 executions returned the expected rows before insertion. Two broad scope tests in Opus run D admit 14 extra rows across 10 of those 283 results. |
 
 ## Reference queries on the released snapshot
 
@@ -27,6 +27,57 @@ The checker verifies the input hashes and executes four versions of each [refere
 The 29 changes span clause history (13), pack origin (11), disposition and pack (3), and full chain (2). All 82 revision answers remain unchanged. The [record counts](reference_full.json) explain the asymmetry. All 331,932 whole-document dispositions are verified, so removing verification alone cannot admit another record. The 1,607 verified subdocument dispositions contribute no new distinct rows on these questions. Adding a subdocument decision for a selected target lets us test the scope condition directly.
 
 [scope_481.json](scope_481.json) preserves the predicate definitions, totals and item-level diagnostics from the [original analysis](../../code/scripts/publication/paper/ongoing/vldb-2027-experiment-analysis-benchmark/analyze_scope_condition.py). For each question and variant it records equality to the reference set and counts of returned, extra and missing rows. The SQL replay checks all four fields. The graph comparison uses archived Cypher diagnostics for the same IDs. It checks agreement of those fields, without rerunning Neo4j or inferring equality of the extra rows themselves. The [manifest](manifest.json) identifies the original report by hash, lists the retained fields and binds the release inputs.
+
+## What the scope tests admit
+
+The [RAN1](../../responses/chain_eval/text2sql/RAN1_text2sql_runD.jsonl) and
+[RAN2](../../responses/chain_eval/text2sql/RAN2_text2sql_runD.jsonl) batches of
+Opus run D each use a distinct scope expression. Both contain `LIKE '%doc%'`,
+which matches the middle of `subdocument`. The following check isolates that
+test on the three scope values observed in the snapshot.
+
+| Expression | `whole_target` | `subdocument` | `undetermined` |
+|---|---|---|---|
+| Either original expression | Pass | Pass | Reject |
+| Replace only `LIKE '%doc%'` with `= 'doc'` | Pass | Reject | Reject |
+| Reference condition `scope = 'whole_target'` | Pass | Reject | Reject |
+
+The middle row keeps every other spelling test in each expression. The
+reference query compares the canonical value directly. The two expressions
+occur in 83 and 100 disposition queries, respectively. The archived insertion
+test covers five of those queries per batch, one per family. All ten retained
+the original rows and gained 14 output rows in total.
+
+From the release root, run the [offline check](check_decision_effects.py)
+with Python 3.10 or later and the standard library.
+
+```sh
+python3 -B restore/semantic_stress/check_decision_effects.py
+```
+
+The checker verifies the five run-D files, question hashes and all 25 sampled
+run-D SQL hashes against the archive. It compares each scope expression
+verbatim with the submitted text and evaluates the isolated conditions in
+memory. It reads the stored changes from [reference_full.json](reference_full.json)
+and runs only reference SQL on the read-only snapshot. The
+[receipt](decision_effects.json) lists the affected SQL hashes, row counts
+and the checks below. Use `--print` to inspect the computed JSON.
+
+## Decision values and release selection
+
+- **Decision column.** The 481 reference sets contain 1,768 rows, comprising
+  1,755 `agreed`, 12 `endorsed` and one `not_treated`. Replacing only the
+  disposition with `agreed` while keeping the other gold fields fixed
+  preserves 477 sets. This measures the sensitivity of the output column.
+  A solver must still recover the qualifying documents and their linked fields.
+- **Clause history.** Hold the release-specific section ID fixed and remove
+  only `doc.target_release = s.release`. One of 100 histories grows from 3 to
+  26 rows. This verifies the [original condition check](../../responses/final/relational_equivalence.json).
+- **Full chain.** The reference projects the clause labels of all linked
+  sections. An [alternative definition](../../benchmark/task_exposure/full_chain/README.md)
+  restricts links to the release printed on the form. This removes 15 question–label pairs
+  across 11 of 100 questions, each explicitly listed on the corresponding form. Filtering on the stored CR target release
+  produces the same row sets as the form filter on all 100 questions.
 
 ## Stored SQL on synthetic counterexamples
 
@@ -74,7 +125,7 @@ Direct inspection of the builder established `ambiguous → pending/undetermined
 | Scope-only | 283 | 273 | 10 | 0 / 0 | 259.655 |
 | Combined | 283 | 283 | 0 | 0 / 0 | 260.361 |
 
-All ten row changes occur in Opus run D, in the five disposition-dependent families of RAN1 and RAN2. They add rows while retaining every original gold row. Opus run D has 24 eligible active instances and retains gold on 14 under scope-only stress. Codex schema-only has no eligible active instance, so it has no active robustness result. The separately reported 130 negative-control instances retain gold in each scenario.
+Opus run D has 24 initially exact results among its 25 disposition questions. Of these, 14 retain the same row sets and 10 gain rows under scope-only stress. The 25 Codex schema-only results fall outside the initially exact subset. The separately reported 130 negative-control instances retain gold in each scenario.
 
 These counterexamples show that particular snapshot-correct queries can include additional results after a scope change. Passing a finite perturbation set establishes gold retention under those perturbations; it does not prove semantic equivalence or literal inclusion of particular predicates. The fixed exploratory sample diagnoses stored-query behavior and does not estimate a corpus-wide failure rate, source-record truth, or a new historical benchmark score.
 

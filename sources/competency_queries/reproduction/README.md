@@ -16,15 +16,57 @@ per-question analyses.
 | RAN5 | 123 | 123 | 0 | 2 | 9 |
 | Total | 654 | 644 | 10 | 50 | 92 |
 
-The [strict comparison](comparison-all654.json) retains all 50 row-multiset and
-92 ordered-row hash differences. Complete graph enumeration verifies both actual
-selections for each of the 50 questions against the unchanged query: equal sort
-keys at a `LIMIT` boundary, selections without a complete ordering, or unordered
-collection members account for these differences. The analyses preserve strict
-inequality and the original measured outcomes. The saved diagnostic rows have
-[100 matching bindings](strict-diagnostic-row-bindings-all5.json) to the actual
-source and restored execution receipts; the [independent check](independent_checks/resource_closure_cq_rows.json)
-checks both ordered and multiset hashes.
+## What changed in the returned rows?
+
+The [strict comparison](comparison-all654.json) found 604 matching row
+multisets. Of these, 42 differed in row order alone. The remaining 50
+queries had different row multisets. The [per-query audit](row_differences.json)
+assigns each of these 50 to one category and preserves the original scores.
+
+| Group | Complete lists in different order | Ties at an ordered `LIMIT` | Unordered `LIMIT` | Unordered list slice | Total |
+|---|---:|---:|---:|---:|---:|
+| RAN1 | 4 | 17 | 1 | 1 | 23 |
+| RAN2 | 0 | 6 | 4 | 0 | 10 |
+| RAN3 | 2 | 5 | 3 | 0 | 10 |
+| RAN4 | 0 | 4 | 0 | 1 | 5 |
+| RAN5 | 0 | 2 | 0 | 0 | 2 |
+| Total | 6 | 34 | 8 | 2 | 50 |
+
+In six queries, sorting the members of complete, unordered `collect()`
+outputs makes the row multisets match. The comparison keeps duplicates.
+In 34 others, both executions returned every row strictly ahead of the
+cutoff and chose different rows tied for the remaining slots.
+For example, RAN1 phase 3 CQ027 has nine mandatory rows and two candidates
+for the last slot. Sorting its `specs` lists still leaves different
+agreement IDs in that slot.
+
+The last ten differences concern selections with unspecified order.
+Seven queries used a final `LIMIT` and one used an intermediate
+`WITH c LIMIT 5` (RAN2 phase 4 CQ4-2). For example, RAN2 phase 3 CQ3-7
+returned two disjoint sets of ten rows from 3,815 candidates. The other
+two queries took the first ten members of an unordered collection.
+RAN1 phase 4 CQ2-3 counted 157 CRs in both executions and shared three
+sample members. RAN4 phase 3 CQ1-14 counted 47 tables and shared two.
+Sorting each ten-member slice preserves these membership differences.
+
+## Verify the comparison
+
+Run the [audit](audit_differences.py) from the release root with Python 3.10
+or later and the standard library. Add `--json` to print the reconstructed
+report.
+
+```sh
+python3 -B sources/competency_queries/reproduction/audit_differences.py
+```
+
+The audit reads the two archived executions and checks query identities,
+counts, guard outcomes, status and both kinds of row hash. It recomputes
+both hashes for all 100 diagnostic row collections, checks complete-list
+order and mandatory prefixes, and reads candidate counts and membership
+checks from the archived graph enumerations below. The reported counts
+describe the saved rows under the original queries. All 50 strict differences
+remain in the comparison. See also the [digest bindings](strict-diagnostic-row-bindings-all5.json)
+and [independent row check](independent_checks/resource_closure_cq_rows.json).
 
 Per-group analyses provide the concrete candidate populations and selection checks:
 [RAN1](RAN1-selection-boundary-root.json),
@@ -32,6 +74,8 @@ Per-group analyses provide the concrete candidate populations and selection chec
 [RAN3](RAN3-row-difference-independent-classification.json),
 [RAN4](RAN4-row-difference-independent-classification.json), and
 [RAN5](RAN5-selection-boundary-cq.json).
+
+## Restoration and execution records
 
 The five restored views contain 2,325,599 nodes and 11,840,212 relationships.
 Full projected-content fingerprints, relative native node order, observed ordered

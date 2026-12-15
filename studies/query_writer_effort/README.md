@@ -2,6 +2,8 @@
 
 On the same 50 questions, listing the categorical values stored in the database increased the ten-run total of exact answers in all 48 combinations of writer, effort and query language in Table 10. Both inputs gave the writer the question text, schema and scope mapping. For both languages, the second input added SQL and Cypher value lists. For example, `whole_target` describes how much of a document a decision covers, while `document_disposition` identifies its [source entry in a report](../../ontology/scope_mapping.md#cypher-filters-on-report-entries).
 
+Only the SQL list names `whole_target`. The [input diagnostics](input_diagnostics/README.md) trace how Cypher queries used that value and compare the two inputs by repetition and question type.
+
 ## Results on the 50 matched questions
 
 Each entry is the gain in exact answers with the value list. Each input had 500 assignments per setting, ten repetitions of the same 35 main-workload questions and 15 questions from the order extension. [Both input scores for every setting](claude_effort/matched_table.json)

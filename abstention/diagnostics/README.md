@@ -99,3 +99,39 @@ serial number or specification can still vary between partners.
    breaking ties by document number. Pair in order with the archived
    documents sorted by number. Check uniqueness of all 80 document numbers,
    specification and CR-number pairs, and decision identifiers.
+
+## Do serial numbers carry information beyond the year?
+
+A document number also contains a serial. To inspect this cue, we held
+out one entire pair at a time. For each member, we predicted the label
+of the nearest remaining serial in the same WG and year. Ties go to the
+smaller serial. The rule uses only the numeric suffix after the two year
+digits within each group. This is a post hoc binary diagnostic.
+The archived model results still cover the original 160 questions.
+
+| Insufficient anchors | None controls | Median within-pair serial gap | Correct |
+|---|---|---:|---:|
+| All 40 | Original WG/year pairs | 2,413.5 | 68/80 |
+| 27 retained anchors | Their original controls | 2,623 | 44/54 |
+| Same 27 | Matched by meeting and serial proximity | 71 | 34/54 |
+
+The last two rows keep the same Insufficient documents and change the
+controls. We took the 311 eligible None candidates from the same pools
+as above. Within each WG, year and decision meeting (including the
+`bis` suffix), we formed as many distinct pairs as possible, then minimized
+the sum of absolute serial distances. Within a meeting we paired documents
+in serial order and broke equal-cost ties lexicographically. We used all eight
+matchable meeting cells. RAN3 meetings 95bis and 96 have only two and
+one eligible controls for seven and nine anchors respectively. Thus
+27 of 40 original anchors admit a simultaneous match without replacement.
+The rule still gets 34 of 54 labels right. Other features can vary within
+a pair, and one control appears in both 27-pair comparisons.
+
+Run the following command from the repository root. The [receipt](serials.json)
+lists every candidate-pool count, pair, selected decision meeting and
+out-of-pair neighbor. Add `--source-root /path/to/sources` to check the
+underlying reports for the original pairs and the new matched controls.
+
+~~~bash
+python3 -B abstention/diagnostics/serials.py
+~~~

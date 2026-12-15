@@ -1,0 +1,589 @@
+{
+  "queries": 654,
+  "matching_multisets": 604,
+  "matching_multisets_with_different_row_order": 42,
+  "differing_multisets": 50,
+  "by_difference": {
+    "limit_tie": 34,
+    "collection_order": 6,
+    "unordered_limit": 8,
+    "collection_slice": 2
+  },
+  "cases": [
+    {
+      "working_group": "RAN1",
+      "phase": 2,
+      "id": "CQ1-3",
+      "rows_per_side": 15,
+      "candidates": 64,
+      "shared_rows": 8,
+      "difference": "limit_tie",
+      "mandatory_rows": 0,
+      "tied_candidates": 24,
+      "available_slots": 15
+    },
+    {
+      "working_group": "RAN1",
+      "phase": 2,
+      "id": "CQ1-5",
+      "rows_per_side": 15,
+      "candidates": 4794,
+      "shared_rows": 5,
+      "difference": "limit_tie",
+      "mandatory_rows": 0,
+      "tied_candidates": 95,
+      "available_slots": 15
+    },
+    {
+      "working_group": "RAN1",
+      "phase": 2,
+      "id": "CQ1-7",
+      "rows_per_side": 10,
+      "candidates": 396,
+      "shared_rows": 7,
+      "difference": "limit_tie",
+      "mandatory_rows": 0,
+      "tied_candidates": 22,
+      "available_slots": 10
+    },
+    {
+      "working_group": "RAN1",
+      "phase": 2,
+      "id": "CQ2-3",
+      "rows_per_side": 15,
+      "complete_collection_fields": [
+        "approvedCRs"
+      ],
+      "difference": "collection_order"
+    },
+    {
+      "working_group": "RAN1",
+      "phase": 2,
+      "id": "CQ2-5",
+      "rows_per_side": 15,
+      "candidates": 701,
+      "shared_rows": 14,
+      "difference": "limit_tie",
+      "mandatory_rows": 0,
+      "tied_candidates": 22,
+      "available_slots": 15
+    },
+    {
+      "working_group": "RAN1",
+      "phase": 2,
+      "id": "CQ3-1",
+      "rows_per_side": 15,
+      "candidates": 2583,
+      "shared_rows": 12,
+      "difference": "limit_tie",
+      "mandatory_rows": 0,
+      "tied_candidates": 61,
+      "available_slots": 15
+    },
+    {
+      "working_group": "RAN1",
+      "phase": 2,
+      "id": "CQ3-4",
+      "rows_per_side": 10,
+      "candidates": 1396,
+      "shared_rows": 7,
+      "difference": "limit_tie",
+      "mandatory_rows": 0,
+      "tied_candidates": 34,
+      "available_slots": 10
+    },
+    {
+      "working_group": "RAN1",
+      "phase": 2,
+      "id": "CQ5-10",
+      "rows_per_side": 10,
+      "candidates": 178,
+      "shared_rows": 9,
+      "difference": "limit_tie",
+      "mandatory_rows": 9,
+      "tied_candidates": 5,
+      "available_slots": 1
+    },
+    {
+      "working_group": "RAN1",
+      "phase": 2,
+      "id": "CQ5-12",
+      "rows_per_side": 10,
+      "candidates": 57,
+      "shared_rows": 9,
+      "difference": "limit_tie",
+      "mandatory_rows": 6,
+      "tied_candidates": 14,
+      "available_slots": 4
+    },
+    {
+      "working_group": "RAN1",
+      "phase": 2,
+      "id": "CQ5-13",
+      "rows_per_side": 10,
+      "candidates": 565,
+      "shared_rows": 9,
+      "difference": "limit_tie",
+      "mandatory_rows": 0,
+      "tied_candidates": 11,
+      "available_slots": 10
+    },
+    {
+      "working_group": "RAN1",
+      "phase": 2,
+      "id": "CQ5-2",
+      "rows_per_side": 10,
+      "candidates": 432,
+      "shared_rows": 8,
+      "difference": "limit_tie",
+      "mandatory_rows": 0,
+      "tied_candidates": 12,
+      "available_slots": 10
+    },
+    {
+      "working_group": "RAN1",
+      "phase": 2,
+      "id": "CQ5-4",
+      "rows_per_side": 10,
+      "candidates": 1580,
+      "shared_rows": 7,
+      "difference": "limit_tie",
+      "mandatory_rows": 0,
+      "tied_candidates": 23,
+      "available_slots": 10
+    },
+    {
+      "working_group": "RAN1",
+      "phase": 2,
+      "id": "CQ5-7",
+      "rows_per_side": 10,
+      "candidates": 60,
+      "shared_rows": 8,
+      "difference": "limit_tie",
+      "mandatory_rows": 6,
+      "tied_candidates": 8,
+      "available_slots": 4
+    },
+    {
+      "working_group": "RAN1",
+      "phase": 2,
+      "id": "CQ5-8",
+      "rows_per_side": 10,
+      "candidates": 155,
+      "shared_rows": 9,
+      "difference": "limit_tie",
+      "mandatory_rows": 7,
+      "tied_candidates": 4,
+      "available_slots": 3
+    },
+    {
+      "working_group": "RAN1",
+      "phase": 3,
+      "id": "CQ015",
+      "rows_per_side": 20,
+      "candidates": 45,
+      "shared_rows": 12,
+      "difference": "unordered_limit",
+      "stage": "final"
+    },
+    {
+      "working_group": "RAN1",
+      "phase": 3,
+      "id": "CQ017",
+      "rows_per_side": 20,
+      "candidates": 5449,
+      "shared_rows": 9,
+      "difference": "limit_tie",
+      "mandatory_rows": 0,
+      "tied_candidates": 140,
+      "available_slots": 20
+    },
+    {
+      "working_group": "RAN1",
+      "phase": 3,
+      "id": "CQ018",
+      "rows_per_side": 15,
+      "candidates": 266,
+      "shared_rows": 11,
+      "difference": "limit_tie",
+      "mandatory_rows": 0,
+      "tied_candidates": 39,
+      "available_slots": 15
+    },
+    {
+      "working_group": "RAN1",
+      "phase": 3,
+      "id": "CQ020",
+      "rows_per_side": 20,
+      "candidates": 130,
+      "shared_rows": 16,
+      "difference": "limit_tie",
+      "mandatory_rows": 14,
+      "tied_candidates": 14,
+      "available_slots": 6
+    },
+    {
+      "working_group": "RAN1",
+      "phase": 3,
+      "id": "CQ027",
+      "rows_per_side": 10,
+      "complete_collection_fields": [
+        "specs"
+      ],
+      "candidates": 29,
+      "shared_rows": 9,
+      "difference": "limit_tie",
+      "mandatory_rows": 9,
+      "tied_candidates": 2,
+      "available_slots": 1
+    },
+    {
+      "working_group": "RAN1",
+      "phase": 3,
+      "id": "CQ031",
+      "rows_per_side": 2,
+      "complete_collection_fields": [
+        "sections"
+      ],
+      "difference": "collection_order"
+    },
+    {
+      "working_group": "RAN1",
+      "phase": 3,
+      "id": "CQ032",
+      "rows_per_side": 15,
+      "complete_collection_fields": [
+        "tables"
+      ],
+      "difference": "collection_order"
+    },
+    {
+      "working_group": "RAN1",
+      "phase": 3,
+      "id": "CQ033",
+      "rows_per_side": 28,
+      "complete_collection_fields": [
+        "tables"
+      ],
+      "difference": "collection_order"
+    },
+    {
+      "working_group": "RAN1",
+      "phase": 4,
+      "id": "CQ2-3",
+      "rows_per_side": 1,
+      "difference": "collection_slice",
+      "field": "sampleCRs",
+      "group_count": 157,
+      "sample_size": 10,
+      "shared_members": 3
+    },
+    {
+      "working_group": "RAN2",
+      "phase": 1,
+      "id": "CQ2-7",
+      "rows_per_side": 10,
+      "candidates": 37,
+      "shared_rows": 8,
+      "difference": "limit_tie",
+      "mandatory_rows": 7,
+      "tied_candidates": 7,
+      "available_slots": 3
+    },
+    {
+      "working_group": "RAN2",
+      "phase": 2,
+      "id": "CQ1-4",
+      "rows_per_side": 15,
+      "candidates": 88,
+      "shared_rows": 13,
+      "difference": "limit_tie",
+      "mandatory_rows": 13,
+      "tied_candidates": 6,
+      "available_slots": 2
+    },
+    {
+      "working_group": "RAN2",
+      "phase": 2,
+      "id": "CQ1-6",
+      "rows_per_side": 10,
+      "candidates": 3474,
+      "shared_rows": 0,
+      "difference": "limit_tie",
+      "mandatory_rows": 0,
+      "tied_candidates": 112,
+      "available_slots": 10
+    },
+    {
+      "working_group": "RAN2",
+      "phase": 2,
+      "id": "CQ1-7",
+      "rows_per_side": 10,
+      "candidates": 50009,
+      "shared_rows": 0,
+      "difference": "limit_tie",
+      "mandatory_rows": 0,
+      "tied_candidates": 701,
+      "available_slots": 10
+    },
+    {
+      "working_group": "RAN2",
+      "phase": 2,
+      "id": "CQ2-6",
+      "rows_per_side": 10,
+      "candidates": 1586,
+      "shared_rows": 1,
+      "difference": "limit_tie",
+      "mandatory_rows": 0,
+      "tied_candidates": 27,
+      "available_slots": 10
+    },
+    {
+      "working_group": "RAN2",
+      "phase": 3,
+      "id": "CQ2-3",
+      "rows_per_side": 10,
+      "candidates": 569,
+      "shared_rows": 9,
+      "difference": "limit_tie",
+      "mandatory_rows": 6,
+      "tied_candidates": 6,
+      "available_slots": 4
+    },
+    {
+      "working_group": "RAN2",
+      "phase": 3,
+      "id": "CQ2-5",
+      "rows_per_side": 10,
+      "candidates": 19,
+      "shared_rows": 8,
+      "difference": "unordered_limit",
+      "stage": "final"
+    },
+    {
+      "working_group": "RAN2",
+      "phase": 3,
+      "id": "CQ3-7",
+      "rows_per_side": 10,
+      "candidates": 3815,
+      "shared_rows": 0,
+      "difference": "unordered_limit",
+      "stage": "final"
+    },
+    {
+      "working_group": "RAN2",
+      "phase": 3,
+      "id": "CQ4-3",
+      "rows_per_side": 10,
+      "candidates": 3771,
+      "shared_rows": 5,
+      "difference": "unordered_limit",
+      "stage": "final"
+    },
+    {
+      "working_group": "RAN2",
+      "phase": 4,
+      "id": "CQ4-2",
+      "rows_per_side": 5,
+      "candidates": 12810,
+      "shared_rows": 4,
+      "difference": "unordered_limit",
+      "stage": "intermediate"
+    },
+    {
+      "working_group": "RAN3",
+      "phase": 1,
+      "id": "CQ2-2",
+      "rows_per_side": 1,
+      "complete_collection_fields": [
+        "sentTo",
+        "ccTo",
+        "originatedFrom"
+      ],
+      "difference": "collection_order"
+    },
+    {
+      "working_group": "RAN3",
+      "phase": 1,
+      "id": "CQ3-3",
+      "rows_per_side": 10,
+      "candidates": 94,
+      "shared_rows": 9,
+      "difference": "limit_tie",
+      "mandatory_rows": 9,
+      "tied_candidates": 2,
+      "available_slots": 1
+    },
+    {
+      "working_group": "RAN3",
+      "phase": 1,
+      "id": "CQ3-5",
+      "rows_per_side": 10,
+      "candidates": 555,
+      "shared_rows": 3,
+      "difference": "limit_tie",
+      "mandatory_rows": 0,
+      "tied_candidates": 28,
+      "available_slots": 10
+    },
+    {
+      "working_group": "RAN3",
+      "phase": 2,
+      "id": "CQ1-5",
+      "rows_per_side": 15,
+      "candidates": 8195,
+      "shared_rows": 8,
+      "difference": "limit_tie",
+      "mandatory_rows": 0,
+      "tied_candidates": 29,
+      "available_slots": 15
+    },
+    {
+      "working_group": "RAN3",
+      "phase": 2,
+      "id": "CQ4-1",
+      "rows_per_side": 10,
+      "candidates": 24,
+      "shared_rows": 9,
+      "difference": "limit_tie",
+      "mandatory_rows": 7,
+      "tied_candidates": 4,
+      "available_slots": 3
+    },
+    {
+      "working_group": "RAN3",
+      "phase": 3,
+      "id": "CQ2-3",
+      "rows_per_side": 10,
+      "candidates": 271,
+      "shared_rows": 9,
+      "difference": "limit_tie",
+      "mandatory_rows": 5,
+      "tied_candidates": 10,
+      "available_slots": 5
+    },
+    {
+      "working_group": "RAN3",
+      "phase": 3,
+      "id": "CQ2-5",
+      "rows_per_side": 10,
+      "candidates": 111,
+      "shared_rows": 1,
+      "difference": "unordered_limit",
+      "stage": "final"
+    },
+    {
+      "working_group": "RAN3",
+      "phase": 3,
+      "id": "CQ3-7",
+      "rows_per_side": 10,
+      "candidates": 2951,
+      "shared_rows": 0,
+      "difference": "unordered_limit",
+      "stage": "final"
+    },
+    {
+      "working_group": "RAN3",
+      "phase": 3,
+      "id": "CQ4-3",
+      "rows_per_side": 10,
+      "candidates": 2733,
+      "shared_rows": 2,
+      "difference": "unordered_limit",
+      "stage": "final"
+    },
+    {
+      "working_group": "RAN3",
+      "phase": 5,
+      "id": "TR-CQ-4-1",
+      "rows_per_side": 1,
+      "complete_collection_fields": [
+        "impacts"
+      ],
+      "difference": "collection_order"
+    },
+    {
+      "working_group": "RAN4",
+      "phase": 2,
+      "id": "CQ1-6",
+      "rows_per_side": 15,
+      "candidates": 4251,
+      "shared_rows": 1,
+      "difference": "limit_tie",
+      "mandatory_rows": 0,
+      "tied_candidates": 165,
+      "available_slots": 15
+    },
+    {
+      "working_group": "RAN4",
+      "phase": 3,
+      "id": "CQ1-13",
+      "rows_per_side": 25,
+      "candidates": 783,
+      "shared_rows": 24,
+      "difference": "limit_tie",
+      "mandatory_rows": 21,
+      "tied_candidates": 5,
+      "available_slots": 4
+    },
+    {
+      "working_group": "RAN4",
+      "phase": 3,
+      "id": "CQ1-14",
+      "rows_per_side": 1,
+      "difference": "collection_slice",
+      "field": "samples",
+      "group_count": 47,
+      "sample_size": 10,
+      "shared_members": 2
+    },
+    {
+      "working_group": "RAN4",
+      "phase": 3,
+      "id": "CQ1-15",
+      "rows_per_side": 25,
+      "candidates": 3862,
+      "shared_rows": 24,
+      "difference": "limit_tie",
+      "mandatory_rows": 21,
+      "tied_candidates": 5,
+      "available_slots": 4
+    },
+    {
+      "working_group": "RAN4",
+      "phase": 3,
+      "id": "CQ1-9",
+      "rows_per_side": 25,
+      "candidates": 6051,
+      "shared_rows": 24,
+      "difference": "limit_tie",
+      "mandatory_rows": 24,
+      "tied_candidates": 4,
+      "available_slots": 1
+    },
+    {
+      "working_group": "RAN5",
+      "phase": 3,
+      "id": "CQ1-8",
+      "rows_per_side": 25,
+      "candidates": 22393,
+      "shared_rows": 24,
+      "difference": "limit_tie",
+      "mandatory_rows": 24,
+      "tied_candidates": 3,
+      "available_slots": 1
+    },
+    {
+      "working_group": "RAN5",
+      "phase": 3,
+      "id": "CQ2-5",
+      "rows_per_side": 5,
+      "candidates": 7,
+      "shared_rows": 4,
+      "difference": "limit_tie",
+      "mandatory_rows": 3,
+      "tied_candidates": 4,
+      "available_slots": 2
+    }
+  ]
+}

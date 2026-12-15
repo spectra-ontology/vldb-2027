@@ -149,7 +149,7 @@ def key_for_control(doc):
     return sha256(("pack_status3/year-control/" + doc).encode("ascii")).hexdigest()
 
 
-def match(wg, items, source_root):
+def match(wg, items, source_root, visit_pool=None):
     summary = read(ABS / wg / "abstention_items_summary.json")
     reports = {r["path"]: r["sha256"] for r in summary["reportsScanned"]}
     sources = indexed(ROOT / "sources/manifest.jsonl", "path")
@@ -196,6 +196,8 @@ def match(wg, items, source_root):
                 if v["class"] == "none" and not v["gated"] and not v["problems"]:
                     require(v["gold"] == [] and v["basis"] == gate.BASIS["none"], identifier)
                     eligible.append(evidence(v, ctx, reports))
+            if visit_pool:
+                visit_pool(prefix, db, ctx, anchors, eligible)
             eligible.sort(key=lambda d: (key_for_control(d["document"]), d["document"]))
             require(len(eligible) >= len(anchors), prefix)
             pools[prefix] = {"insufficient": len(anchors), "eligibleNone": len(eligible),

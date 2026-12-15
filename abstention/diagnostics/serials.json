@@ -1,0 +1,1677 @@
+{
+  "poolsByYearAndMeeting": {
+    "R3-16/tdoc:meeting/RAN3_93bis": {
+      "insufficient": 0,
+      "none": 6,
+      "pairs": 0
+    },
+    "R3-16/tdoc:meeting/RAN3_94": {
+      "insufficient": 3,
+      "none": 18,
+      "pairs": 3
+    },
+    "R3-17/tdoc:meeting/RAN3_95": {
+      "insufficient": 0,
+      "none": 4,
+      "pairs": 0
+    },
+    "R3-17/tdoc:meeting/RAN3_95bis": {
+      "insufficient": 7,
+      "none": 2,
+      "pairs": 2
+    },
+    "R3-17/tdoc:meeting/RAN3_96": {
+      "insufficient": 9,
+      "none": 1,
+      "pairs": 1
+    },
+    "R3-17/tdoc:meeting/RAN3_97": {
+      "insufficient": 0,
+      "none": 8,
+      "pairs": 0
+    },
+    "R3-17/tdoc:meeting/RAN3_97bis": {
+      "insufficient": 1,
+      "none": 13,
+      "pairs": 1
+    },
+    "R3-17/tdoc:meeting/RAN3_98": {
+      "insufficient": 0,
+      "none": 6,
+      "pairs": 0
+    },
+    "R4-16/tdoc:meeting/RAN4_78": {
+      "insufficient": 5,
+      "none": 14,
+      "pairs": 5
+    },
+    "R4-16/tdoc:meeting/RAN4_78bis": {
+      "insufficient": 5,
+      "none": 15,
+      "pairs": 5
+    },
+    "R4-16/tdoc:meeting/RAN4_79": {
+      "insufficient": 4,
+      "none": 22,
+      "pairs": 4
+    },
+    "R4-16/tdoc:meeting/RAN4_80": {
+      "insufficient": 0,
+      "none": 48,
+      "pairs": 0
+    },
+    "R4-16/tdoc:meeting/RAN4_80bis": {
+      "insufficient": 6,
+      "none": 90,
+      "pairs": 6
+    },
+    "R4-16/tdoc:meeting/RAN4_81": {
+      "insufficient": 0,
+      "none": 64,
+      "pairs": 0
+    }
+  },
+  "original": {
+    "correct": 68,
+    "n": 80,
+    "correctByPrefix": {
+      "R3-16": 6,
+      "R3-17": 29,
+      "R4-16": 33
+    },
+    "medianPairGap": 2413.5,
+    "pairs": [
+      {
+        "insufficient": "R3-163132",
+        "none": "R3-162915"
+      },
+      {
+        "insufficient": "R3-163133",
+        "none": "R3-162900"
+      },
+      {
+        "insufficient": "R3-163188",
+        "none": "R3-162393"
+      },
+      {
+        "insufficient": "R3-171176",
+        "none": "R3-173685"
+      },
+      {
+        "insufficient": "R3-171270",
+        "none": "R3-173893"
+      },
+      {
+        "insufficient": "R3-171283",
+        "none": "R3-174054"
+      },
+      {
+        "insufficient": "R3-171294",
+        "none": "R3-171199"
+      },
+      {
+        "insufficient": "R3-171374",
+        "none": "R3-173514"
+      },
+      {
+        "insufficient": "R3-171377",
+        "none": "R3-173509"
+      },
+      {
+        "insufficient": "R3-171389",
+        "none": "R3-173792"
+      },
+      {
+        "insufficient": "R3-171525",
+        "none": "R3-171198"
+      },
+      {
+        "insufficient": "R3-171526",
+        "none": "R3-173516"
+      },
+      {
+        "insufficient": "R3-171563",
+        "none": "R3-173987"
+      },
+      {
+        "insufficient": "R3-171675",
+        "none": "R3-174056"
+      },
+      {
+        "insufficient": "R3-171678",
+        "none": "R3-170578"
+      },
+      {
+        "insufficient": "R3-171911",
+        "none": "R3-174529"
+      },
+      {
+        "insufficient": "R3-171913",
+        "none": "R3-173627"
+      },
+      {
+        "insufficient": "R3-171947",
+        "none": "R3-170462"
+      },
+      {
+        "insufficient": "R3-172024",
+        "none": "R3-174050"
+      },
+      {
+        "insufficient": "R3-174198",
+        "none": "R3-171559"
+      },
+      {
+        "insufficient": "R4-160388",
+        "none": "R4-165807"
+      },
+      {
+        "insufficient": "R4-160389",
+        "none": "R4-1609813"
+      },
+      {
+        "insufficient": "R4-160724",
+        "none": "R4-1610256"
+      },
+      {
+        "insufficient": "R4-160956",
+        "none": "R4-162051"
+      },
+      {
+        "insufficient": "R4-161102",
+        "none": "R4-168223"
+      },
+      {
+        "insufficient": "R4-161514",
+        "none": "R4-1609222"
+      },
+      {
+        "insufficient": "R4-161785",
+        "none": "R4-166067"
+      },
+      {
+        "insufficient": "R4-161842",
+        "none": "R4-167592"
+      },
+      {
+        "insufficient": "R4-162520",
+        "none": "R4-167882"
+      },
+      {
+        "insufficient": "R4-162584",
+        "none": "R4-168271"
+      },
+      {
+        "insufficient": "R4-163199",
+        "none": "R4-167775"
+      },
+      {
+        "insufficient": "R4-163719",
+        "none": "R4-1609906"
+      },
+      {
+        "insufficient": "R4-163805",
+        "none": "R4-165424"
+      },
+      {
+        "insufficient": "R4-163826",
+        "none": "R4-167826"
+      },
+      {
+        "insufficient": "R4-167761",
+        "none": "R4-1610255"
+      },
+      {
+        "insufficient": "R4-167792",
+        "none": "R4-167980"
+      },
+      {
+        "insufficient": "R4-167803",
+        "none": "R4-1610380"
+      },
+      {
+        "insufficient": "R4-168645",
+        "none": "R4-167300"
+      },
+      {
+        "insufficient": "R4-168691",
+        "none": "R4-167416"
+      },
+      {
+        "insufficient": "R4-169004",
+        "none": "R4-1610271"
+      }
+    ],
+    "heldOut": [
+      {
+        "document": "R3-163132",
+        "neighbor": "R3-163133",
+        "distance": 1,
+        "correct": true
+      },
+      {
+        "document": "R3-162915",
+        "neighbor": "R3-162900",
+        "distance": 15,
+        "correct": true
+      },
+      {
+        "document": "R3-163133",
+        "neighbor": "R3-163132",
+        "distance": 1,
+        "correct": true
+      },
+      {
+        "document": "R3-162900",
+        "neighbor": "R3-162915",
+        "distance": 15,
+        "correct": true
+      },
+      {
+        "document": "R3-163188",
+        "neighbor": "R3-163133",
+        "distance": 55,
+        "correct": true
+      },
+      {
+        "document": "R3-162393",
+        "neighbor": "R3-162900",
+        "distance": 507,
+        "correct": true
+      },
+      {
+        "document": "R3-171176",
+        "neighbor": "R3-171198",
+        "distance": 22,
+        "correct": false
+      },
+      {
+        "document": "R3-173685",
+        "neighbor": "R3-173627",
+        "distance": 58,
+        "correct": true
+      },
+      {
+        "document": "R3-171270",
+        "neighbor": "R3-171283",
+        "distance": 13,
+        "correct": true
+      },
+      {
+        "document": "R3-173893",
+        "neighbor": "R3-173987",
+        "distance": 94,
+        "correct": true
+      },
+      {
+        "document": "R3-171283",
+        "neighbor": "R3-171294",
+        "distance": 11,
+        "correct": true
+      },
+      {
+        "document": "R3-174054",
+        "neighbor": "R3-174056",
+        "distance": 2,
+        "correct": true
+      },
+      {
+        "document": "R3-171294",
+        "neighbor": "R3-171283",
+        "distance": 11,
+        "correct": true
+      },
+      {
+        "document": "R3-171199",
+        "neighbor": "R3-171198",
+        "distance": 1,
+        "correct": true
+      },
+      {
+        "document": "R3-171374",
+        "neighbor": "R3-171377",
+        "distance": 3,
+        "correct": true
+      },
+      {
+        "document": "R3-173514",
+        "neighbor": "R3-173516",
+        "distance": 2,
+        "correct": true
+      },
+      {
+        "document": "R3-171377",
+        "neighbor": "R3-171374",
+        "distance": 3,
+        "correct": true
+      },
+      {
+        "document": "R3-173509",
+        "neighbor": "R3-173514",
+        "distance": 5,
+        "correct": true
+      },
+      {
+        "document": "R3-171389",
+        "neighbor": "R3-171377",
+        "distance": 12,
+        "correct": true
+      },
+      {
+        "document": "R3-173792",
+        "neighbor": "R3-173893",
+        "distance": 101,
+        "correct": true
+      },
+      {
+        "document": "R3-171525",
+        "neighbor": "R3-171526",
+        "distance": 1,
+        "correct": true
+      },
+      {
+        "document": "R3-171198",
+        "neighbor": "R3-171199",
+        "distance": 1,
+        "correct": true
+      },
+      {
+        "document": "R3-171526",
+        "neighbor": "R3-171525",
+        "distance": 1,
+        "correct": true
+      },
+      {
+        "document": "R3-173516",
+        "neighbor": "R3-173514",
+        "distance": 2,
+        "correct": true
+      },
+      {
+        "document": "R3-171563",
+        "neighbor": "R3-171559",
+        "distance": 4,
+        "correct": false
+      },
+      {
+        "document": "R3-173987",
+        "neighbor": "R3-174050",
+        "distance": 63,
+        "correct": true
+      },
+      {
+        "document": "R3-171675",
+        "neighbor": "R3-171678",
+        "distance": 3,
+        "correct": true
+      },
+      {
+        "document": "R3-174056",
+        "neighbor": "R3-174054",
+        "distance": 2,
+        "correct": true
+      },
+      {
+        "document": "R3-171678",
+        "neighbor": "R3-171675",
+        "distance": 3,
+        "correct": true
+      },
+      {
+        "document": "R3-170578",
+        "neighbor": "R3-170462",
+        "distance": 116,
+        "correct": true
+      },
+      {
+        "document": "R3-171911",
+        "neighbor": "R3-171913",
+        "distance": 2,
+        "correct": true
+      },
+      {
+        "document": "R3-174529",
+        "neighbor": "R3-174198",
+        "distance": 331,
+        "correct": false
+      },
+      {
+        "document": "R3-171913",
+        "neighbor": "R3-171911",
+        "distance": 2,
+        "correct": true
+      },
+      {
+        "document": "R3-173627",
+        "neighbor": "R3-173685",
+        "distance": 58,
+        "correct": true
+      },
+      {
+        "document": "R3-171947",
+        "neighbor": "R3-171913",
+        "distance": 34,
+        "correct": true
+      },
+      {
+        "document": "R3-170462",
+        "neighbor": "R3-170578",
+        "distance": 116,
+        "correct": true
+      },
+      {
+        "document": "R3-172024",
+        "neighbor": "R3-171947",
+        "distance": 77,
+        "correct": true
+      },
+      {
+        "document": "R3-174050",
+        "neighbor": "R3-174054",
+        "distance": 4,
+        "correct": true
+      },
+      {
+        "document": "R3-174198",
+        "neighbor": "R3-174056",
+        "distance": 142,
+        "correct": false
+      },
+      {
+        "document": "R3-171559",
+        "neighbor": "R3-171563",
+        "distance": 4,
+        "correct": false
+      },
+      {
+        "document": "R4-160388",
+        "neighbor": "R4-160389",
+        "distance": 1,
+        "correct": true
+      },
+      {
+        "document": "R4-165807",
+        "neighbor": "R4-166067",
+        "distance": 260,
+        "correct": true
+      },
+      {
+        "document": "R4-160389",
+        "neighbor": "R4-160388",
+        "distance": 1,
+        "correct": true
+      },
+      {
+        "document": "R4-1609813",
+        "neighbor": "R4-1609906",
+        "distance": 93,
+        "correct": true
+      },
+      {
+        "document": "R4-160724",
+        "neighbor": "R4-160956",
+        "distance": 232,
+        "correct": true
+      },
+      {
+        "document": "R4-1610256",
+        "neighbor": "R4-1610255",
+        "distance": 1,
+        "correct": true
+      },
+      {
+        "document": "R4-160956",
+        "neighbor": "R4-161102",
+        "distance": 146,
+        "correct": true
+      },
+      {
+        "document": "R4-162051",
+        "neighbor": "R4-161842",
+        "distance": 209,
+        "correct": false
+      },
+      {
+        "document": "R4-161102",
+        "neighbor": "R4-160956",
+        "distance": 146,
+        "correct": true
+      },
+      {
+        "document": "R4-168223",
+        "neighbor": "R4-168271",
+        "distance": 48,
+        "correct": true
+      },
+      {
+        "document": "R4-161514",
+        "neighbor": "R4-161785",
+        "distance": 271,
+        "correct": true
+      },
+      {
+        "document": "R4-1609222",
+        "neighbor": "R4-169004",
+        "distance": 218,
+        "correct": false
+      },
+      {
+        "document": "R4-161785",
+        "neighbor": "R4-161842",
+        "distance": 57,
+        "correct": true
+      },
+      {
+        "document": "R4-166067",
+        "neighbor": "R4-165807",
+        "distance": 260,
+        "correct": true
+      },
+      {
+        "document": "R4-161842",
+        "neighbor": "R4-161785",
+        "distance": 57,
+        "correct": true
+      },
+      {
+        "document": "R4-167592",
+        "neighbor": "R4-167761",
+        "distance": 169,
+        "correct": false
+      },
+      {
+        "document": "R4-162520",
+        "neighbor": "R4-162584",
+        "distance": 64,
+        "correct": true
+      },
+      {
+        "document": "R4-167882",
+        "neighbor": "R4-167826",
+        "distance": 56,
+        "correct": true
+      },
+      {
+        "document": "R4-162584",
+        "neighbor": "R4-162520",
+        "distance": 64,
+        "correct": true
+      },
+      {
+        "document": "R4-168271",
+        "neighbor": "R4-168223",
+        "distance": 48,
+        "correct": true
+      },
+      {
+        "document": "R4-163199",
+        "neighbor": "R4-163719",
+        "distance": 520,
+        "correct": true
+      },
+      {
+        "document": "R4-167775",
+        "neighbor": "R4-167761",
+        "distance": 14,
+        "correct": false
+      },
+      {
+        "document": "R4-163719",
+        "neighbor": "R4-163805",
+        "distance": 86,
+        "correct": true
+      },
+      {
+        "document": "R4-1609906",
+        "neighbor": "R4-1609813",
+        "distance": 93,
+        "correct": true
+      },
+      {
+        "document": "R4-163805",
+        "neighbor": "R4-163826",
+        "distance": 21,
+        "correct": true
+      },
+      {
+        "document": "R4-165424",
+        "neighbor": "R4-165807",
+        "distance": 383,
+        "correct": true
+      },
+      {
+        "document": "R4-163826",
+        "neighbor": "R4-163805",
+        "distance": 21,
+        "correct": true
+      },
+      {
+        "document": "R4-167826",
+        "neighbor": "R4-167803",
+        "distance": 23,
+        "correct": false
+      },
+      {
+        "document": "R4-167761",
+        "neighbor": "R4-167775",
+        "distance": 14,
+        "correct": false
+      },
+      {
+        "document": "R4-1610255",
+        "neighbor": "R4-1610256",
+        "distance": 1,
+        "correct": true
+      },
+      {
+        "document": "R4-167792",
+        "neighbor": "R4-167803",
+        "distance": 11,
+        "correct": true
+      },
+      {
+        "document": "R4-167980",
+        "neighbor": "R4-167882",
+        "distance": 98,
+        "correct": true
+      },
+      {
+        "document": "R4-167803",
+        "neighbor": "R4-167792",
+        "distance": 11,
+        "correct": true
+      },
+      {
+        "document": "R4-1610380",
+        "neighbor": "R4-1610271",
+        "distance": 109,
+        "correct": true
+      },
+      {
+        "document": "R4-168645",
+        "neighbor": "R4-168691",
+        "distance": 46,
+        "correct": true
+      },
+      {
+        "document": "R4-167300",
+        "neighbor": "R4-167416",
+        "distance": 116,
+        "correct": true
+      },
+      {
+        "document": "R4-168691",
+        "neighbor": "R4-168645",
+        "distance": 46,
+        "correct": true
+      },
+      {
+        "document": "R4-167416",
+        "neighbor": "R4-167300",
+        "distance": 116,
+        "correct": true
+      },
+      {
+        "document": "R4-169004",
+        "neighbor": "R4-1609222",
+        "distance": 218,
+        "correct": false
+      },
+      {
+        "document": "R4-1610271",
+        "neighbor": "R4-1610256",
+        "distance": 15,
+        "correct": true
+      }
+    ]
+  },
+  "sameAnchorsOriginalControls": {
+    "correct": 44,
+    "n": 54,
+    "correctByPrefix": {
+      "R3-16": 6,
+      "R3-17": 5,
+      "R4-16": 33
+    },
+    "medianPairGap": 2623,
+    "pairs": [
+      {
+        "insufficient": "R3-163132",
+        "none": "R3-162915"
+      },
+      {
+        "insufficient": "R3-163133",
+        "none": "R3-162900"
+      },
+      {
+        "insufficient": "R3-163188",
+        "none": "R3-162393"
+      },
+      {
+        "insufficient": "R3-171176",
+        "none": "R3-173685"
+      },
+      {
+        "insufficient": "R3-171270",
+        "none": "R3-173893"
+      },
+      {
+        "insufficient": "R3-171563",
+        "none": "R3-173987"
+      },
+      {
+        "insufficient": "R3-174198",
+        "none": "R3-171559"
+      },
+      {
+        "insufficient": "R4-160388",
+        "none": "R4-165807"
+      },
+      {
+        "insufficient": "R4-160389",
+        "none": "R4-1609813"
+      },
+      {
+        "insufficient": "R4-160724",
+        "none": "R4-1610256"
+      },
+      {
+        "insufficient": "R4-160956",
+        "none": "R4-162051"
+      },
+      {
+        "insufficient": "R4-161102",
+        "none": "R4-168223"
+      },
+      {
+        "insufficient": "R4-161514",
+        "none": "R4-1609222"
+      },
+      {
+        "insufficient": "R4-161785",
+        "none": "R4-166067"
+      },
+      {
+        "insufficient": "R4-161842",
+        "none": "R4-167592"
+      },
+      {
+        "insufficient": "R4-162520",
+        "none": "R4-167882"
+      },
+      {
+        "insufficient": "R4-162584",
+        "none": "R4-168271"
+      },
+      {
+        "insufficient": "R4-163199",
+        "none": "R4-167775"
+      },
+      {
+        "insufficient": "R4-163719",
+        "none": "R4-1609906"
+      },
+      {
+        "insufficient": "R4-163805",
+        "none": "R4-165424"
+      },
+      {
+        "insufficient": "R4-163826",
+        "none": "R4-167826"
+      },
+      {
+        "insufficient": "R4-167761",
+        "none": "R4-1610255"
+      },
+      {
+        "insufficient": "R4-167792",
+        "none": "R4-167980"
+      },
+      {
+        "insufficient": "R4-167803",
+        "none": "R4-1610380"
+      },
+      {
+        "insufficient": "R4-168645",
+        "none": "R4-167300"
+      },
+      {
+        "insufficient": "R4-168691",
+        "none": "R4-167416"
+      },
+      {
+        "insufficient": "R4-169004",
+        "none": "R4-1610271"
+      }
+    ],
+    "heldOut": [
+      {
+        "document": "R3-163132",
+        "neighbor": "R3-163133",
+        "distance": 1,
+        "correct": true
+      },
+      {
+        "document": "R3-162915",
+        "neighbor": "R3-162900",
+        "distance": 15,
+        "correct": true
+      },
+      {
+        "document": "R3-163133",
+        "neighbor": "R3-163132",
+        "distance": 1,
+        "correct": true
+      },
+      {
+        "document": "R3-162900",
+        "neighbor": "R3-162915",
+        "distance": 15,
+        "correct": true
+      },
+      {
+        "document": "R3-163188",
+        "neighbor": "R3-163133",
+        "distance": 55,
+        "correct": true
+      },
+      {
+        "document": "R3-162393",
+        "neighbor": "R3-162900",
+        "distance": 507,
+        "correct": true
+      },
+      {
+        "document": "R3-171176",
+        "neighbor": "R3-171270",
+        "distance": 94,
+        "correct": true
+      },
+      {
+        "document": "R3-173685",
+        "neighbor": "R3-173893",
+        "distance": 208,
+        "correct": true
+      },
+      {
+        "document": "R3-171270",
+        "neighbor": "R3-171176",
+        "distance": 94,
+        "correct": true
+      },
+      {
+        "document": "R3-173893",
+        "neighbor": "R3-173987",
+        "distance": 94,
+        "correct": true
+      },
+      {
+        "document": "R3-171563",
+        "neighbor": "R3-171559",
+        "distance": 4,
+        "correct": false
+      },
+      {
+        "document": "R3-173987",
+        "neighbor": "R3-173893",
+        "distance": 94,
+        "correct": true
+      },
+      {
+        "document": "R3-174198",
+        "neighbor": "R3-173987",
+        "distance": 211,
+        "correct": false
+      },
+      {
+        "document": "R3-171559",
+        "neighbor": "R3-171563",
+        "distance": 4,
+        "correct": false
+      },
+      {
+        "document": "R4-160388",
+        "neighbor": "R4-160389",
+        "distance": 1,
+        "correct": true
+      },
+      {
+        "document": "R4-165807",
+        "neighbor": "R4-166067",
+        "distance": 260,
+        "correct": true
+      },
+      {
+        "document": "R4-160389",
+        "neighbor": "R4-160388",
+        "distance": 1,
+        "correct": true
+      },
+      {
+        "document": "R4-1609813",
+        "neighbor": "R4-1609906",
+        "distance": 93,
+        "correct": true
+      },
+      {
+        "document": "R4-160724",
+        "neighbor": "R4-160956",
+        "distance": 232,
+        "correct": true
+      },
+      {
+        "document": "R4-1610256",
+        "neighbor": "R4-1610255",
+        "distance": 1,
+        "correct": true
+      },
+      {
+        "document": "R4-160956",
+        "neighbor": "R4-161102",
+        "distance": 146,
+        "correct": true
+      },
+      {
+        "document": "R4-162051",
+        "neighbor": "R4-161842",
+        "distance": 209,
+        "correct": false
+      },
+      {
+        "document": "R4-161102",
+        "neighbor": "R4-160956",
+        "distance": 146,
+        "correct": true
+      },
+      {
+        "document": "R4-168223",
+        "neighbor": "R4-168271",
+        "distance": 48,
+        "correct": true
+      },
+      {
+        "document": "R4-161514",
+        "neighbor": "R4-161785",
+        "distance": 271,
+        "correct": true
+      },
+      {
+        "document": "R4-1609222",
+        "neighbor": "R4-169004",
+        "distance": 218,
+        "correct": false
+      },
+      {
+        "document": "R4-161785",
+        "neighbor": "R4-161842",
+        "distance": 57,
+        "correct": true
+      },
+      {
+        "document": "R4-166067",
+        "neighbor": "R4-165807",
+        "distance": 260,
+        "correct": true
+      },
+      {
+        "document": "R4-161842",
+        "neighbor": "R4-161785",
+        "distance": 57,
+        "correct": true
+      },
+      {
+        "document": "R4-167592",
+        "neighbor": "R4-167761",
+        "distance": 169,
+        "correct": false
+      },
+      {
+        "document": "R4-162520",
+        "neighbor": "R4-162584",
+        "distance": 64,
+        "correct": true
+      },
+      {
+        "document": "R4-167882",
+        "neighbor": "R4-167826",
+        "distance": 56,
+        "correct": true
+      },
+      {
+        "document": "R4-162584",
+        "neighbor": "R4-162520",
+        "distance": 64,
+        "correct": true
+      },
+      {
+        "document": "R4-168271",
+        "neighbor": "R4-168223",
+        "distance": 48,
+        "correct": true
+      },
+      {
+        "document": "R4-163199",
+        "neighbor": "R4-163719",
+        "distance": 520,
+        "correct": true
+      },
+      {
+        "document": "R4-167775",
+        "neighbor": "R4-167761",
+        "distance": 14,
+        "correct": false
+      },
+      {
+        "document": "R4-163719",
+        "neighbor": "R4-163805",
+        "distance": 86,
+        "correct": true
+      },
+      {
+        "document": "R4-1609906",
+        "neighbor": "R4-1609813",
+        "distance": 93,
+        "correct": true
+      },
+      {
+        "document": "R4-163805",
+        "neighbor": "R4-163826",
+        "distance": 21,
+        "correct": true
+      },
+      {
+        "document": "R4-165424",
+        "neighbor": "R4-165807",
+        "distance": 383,
+        "correct": true
+      },
+      {
+        "document": "R4-163826",
+        "neighbor": "R4-163805",
+        "distance": 21,
+        "correct": true
+      },
+      {
+        "document": "R4-167826",
+        "neighbor": "R4-167803",
+        "distance": 23,
+        "correct": false
+      },
+      {
+        "document": "R4-167761",
+        "neighbor": "R4-167775",
+        "distance": 14,
+        "correct": false
+      },
+      {
+        "document": "R4-1610255",
+        "neighbor": "R4-1610256",
+        "distance": 1,
+        "correct": true
+      },
+      {
+        "document": "R4-167792",
+        "neighbor": "R4-167803",
+        "distance": 11,
+        "correct": true
+      },
+      {
+        "document": "R4-167980",
+        "neighbor": "R4-167882",
+        "distance": 98,
+        "correct": true
+      },
+      {
+        "document": "R4-167803",
+        "neighbor": "R4-167792",
+        "distance": 11,
+        "correct": true
+      },
+      {
+        "document": "R4-1610380",
+        "neighbor": "R4-1610271",
+        "distance": 109,
+        "correct": true
+      },
+      {
+        "document": "R4-168645",
+        "neighbor": "R4-168691",
+        "distance": 46,
+        "correct": true
+      },
+      {
+        "document": "R4-167300",
+        "neighbor": "R4-167416",
+        "distance": 116,
+        "correct": true
+      },
+      {
+        "document": "R4-168691",
+        "neighbor": "R4-168645",
+        "distance": 46,
+        "correct": true
+      },
+      {
+        "document": "R4-167416",
+        "neighbor": "R4-167300",
+        "distance": 116,
+        "correct": true
+      },
+      {
+        "document": "R4-169004",
+        "neighbor": "R4-1609222",
+        "distance": 218,
+        "correct": false
+      },
+      {
+        "document": "R4-1610271",
+        "neighbor": "R4-1610256",
+        "distance": 15,
+        "correct": true
+      }
+    ]
+  },
+  "sameMeetingNearestControls": {
+    "correct": 34,
+    "n": 54,
+    "correctByPrefix": {
+      "R3-16": 6,
+      "R3-17": 4,
+      "R4-16": 24
+    },
+    "medianPairGap": 71,
+    "pairs": [
+      {
+        "insufficient": "R3-163132",
+        "none": "R3-163000"
+      },
+      {
+        "insufficient": "R3-163133",
+        "none": "R3-163035"
+      },
+      {
+        "insufficient": "R3-163188",
+        "none": "R3-163036"
+      },
+      {
+        "insufficient": "R3-171176",
+        "none": "R3-171198"
+      },
+      {
+        "insufficient": "R3-171270",
+        "none": "R3-171199"
+      },
+      {
+        "insufficient": "R3-171563",
+        "none": "R3-171559"
+      },
+      {
+        "insufficient": "R3-174198",
+        "none": "R3-174057"
+      },
+      {
+        "insufficient": "R4-160388",
+        "none": "R4-160427"
+      },
+      {
+        "insufficient": "R4-160389",
+        "none": "R4-160497"
+      },
+      {
+        "insufficient": "R4-160724",
+        "none": "R4-160709"
+      },
+      {
+        "insufficient": "R4-160956",
+        "none": "R4-160868"
+      },
+      {
+        "insufficient": "R4-161102",
+        "none": "R4-161142"
+      },
+      {
+        "insufficient": "R4-161514",
+        "none": "R4-161770"
+      },
+      {
+        "insufficient": "R4-161785",
+        "none": "R4-161852"
+      },
+      {
+        "insufficient": "R4-161842",
+        "none": "R4-161915"
+      },
+      {
+        "insufficient": "R4-162520",
+        "none": "R4-162546"
+      },
+      {
+        "insufficient": "R4-162584",
+        "none": "R4-162548"
+      },
+      {
+        "insufficient": "R4-163199",
+        "none": "R4-163278"
+      },
+      {
+        "insufficient": "R4-163719",
+        "none": "R4-163722"
+      },
+      {
+        "insufficient": "R4-163805",
+        "none": "R4-163917"
+      },
+      {
+        "insufficient": "R4-163826",
+        "none": "R4-163978"
+      },
+      {
+        "insufficient": "R4-167761",
+        "none": "R4-167759"
+      },
+      {
+        "insufficient": "R4-167792",
+        "none": "R4-167788"
+      },
+      {
+        "insufficient": "R4-167803",
+        "none": "R4-167814"
+      },
+      {
+        "insufficient": "R4-168645",
+        "none": "R4-168603"
+      },
+      {
+        "insufficient": "R4-168691",
+        "none": "R4-168609"
+      },
+      {
+        "insufficient": "R4-169004",
+        "none": "R4-168611"
+      }
+    ],
+    "heldOut": [
+      {
+        "document": "R3-163132",
+        "neighbor": "R3-163133",
+        "distance": 1,
+        "correct": true
+      },
+      {
+        "document": "R3-163000",
+        "neighbor": "R3-163035",
+        "distance": 35,
+        "correct": true
+      },
+      {
+        "document": "R3-163133",
+        "neighbor": "R3-163132",
+        "distance": 1,
+        "correct": true
+      },
+      {
+        "document": "R3-163035",
+        "neighbor": "R3-163036",
+        "distance": 1,
+        "correct": true
+      },
+      {
+        "document": "R3-163188",
+        "neighbor": "R3-163133",
+        "distance": 55,
+        "correct": true
+      },
+      {
+        "document": "R3-163036",
+        "neighbor": "R3-163035",
+        "distance": 1,
+        "correct": true
+      },
+      {
+        "document": "R3-171176",
+        "neighbor": "R3-171199",
+        "distance": 23,
+        "correct": false
+      },
+      {
+        "document": "R3-171198",
+        "neighbor": "R3-171199",
+        "distance": 1,
+        "correct": true
+      },
+      {
+        "document": "R3-171270",
+        "neighbor": "R3-171198",
+        "distance": 72,
+        "correct": false
+      },
+      {
+        "document": "R3-171199",
+        "neighbor": "R3-171198",
+        "distance": 1,
+        "correct": true
+      },
+      {
+        "document": "R3-171563",
+        "neighbor": "R3-171270",
+        "distance": 293,
+        "correct": true
+      },
+      {
+        "document": "R3-171559",
+        "neighbor": "R3-171270",
+        "distance": 289,
+        "correct": false
+      },
+      {
+        "document": "R3-174198",
+        "neighbor": "R3-171563",
+        "distance": 2635,
+        "correct": true
+      },
+      {
+        "document": "R3-174057",
+        "neighbor": "R3-171563",
+        "distance": 2494,
+        "correct": false
+      },
+      {
+        "document": "R4-160388",
+        "neighbor": "R4-160389",
+        "distance": 1,
+        "correct": true
+      },
+      {
+        "document": "R4-160427",
+        "neighbor": "R4-160389",
+        "distance": 38,
+        "correct": false
+      },
+      {
+        "document": "R4-160389",
+        "neighbor": "R4-160388",
+        "distance": 1,
+        "correct": true
+      },
+      {
+        "document": "R4-160497",
+        "neighbor": "R4-160427",
+        "distance": 70,
+        "correct": true
+      },
+      {
+        "document": "R4-160724",
+        "neighbor": "R4-160868",
+        "distance": 144,
+        "correct": false
+      },
+      {
+        "document": "R4-160709",
+        "neighbor": "R4-160868",
+        "distance": 159,
+        "correct": true
+      },
+      {
+        "document": "R4-160956",
+        "neighbor": "R4-161102",
+        "distance": 146,
+        "correct": true
+      },
+      {
+        "document": "R4-160868",
+        "neighbor": "R4-160724",
+        "distance": 144,
+        "correct": false
+      },
+      {
+        "document": "R4-161102",
+        "neighbor": "R4-160956",
+        "distance": 146,
+        "correct": true
+      },
+      {
+        "document": "R4-161142",
+        "neighbor": "R4-160956",
+        "distance": 186,
+        "correct": false
+      },
+      {
+        "document": "R4-161514",
+        "neighbor": "R4-161785",
+        "distance": 271,
+        "correct": true
+      },
+      {
+        "document": "R4-161770",
+        "neighbor": "R4-161785",
+        "distance": 15,
+        "correct": false
+      },
+      {
+        "document": "R4-161785",
+        "neighbor": "R4-161770",
+        "distance": 15,
+        "correct": false
+      },
+      {
+        "document": "R4-161852",
+        "neighbor": "R4-161842",
+        "distance": 10,
+        "correct": false
+      },
+      {
+        "document": "R4-161842",
+        "neighbor": "R4-161852",
+        "distance": 10,
+        "correct": false
+      },
+      {
+        "document": "R4-161915",
+        "neighbor": "R4-161852",
+        "distance": 63,
+        "correct": true
+      },
+      {
+        "document": "R4-162520",
+        "neighbor": "R4-162548",
+        "distance": 28,
+        "correct": false
+      },
+      {
+        "document": "R4-162546",
+        "neighbor": "R4-162548",
+        "distance": 2,
+        "correct": true
+      },
+      {
+        "document": "R4-162584",
+        "neighbor": "R4-162546",
+        "distance": 38,
+        "correct": false
+      },
+      {
+        "document": "R4-162548",
+        "neighbor": "R4-162546",
+        "distance": 2,
+        "correct": true
+      },
+      {
+        "document": "R4-163199",
+        "neighbor": "R4-163719",
+        "distance": 520,
+        "correct": true
+      },
+      {
+        "document": "R4-163278",
+        "neighbor": "R4-163719",
+        "distance": 441,
+        "correct": false
+      },
+      {
+        "document": "R4-163719",
+        "neighbor": "R4-163805",
+        "distance": 86,
+        "correct": true
+      },
+      {
+        "document": "R4-163722",
+        "neighbor": "R4-163805",
+        "distance": 83,
+        "correct": false
+      },
+      {
+        "document": "R4-163805",
+        "neighbor": "R4-163826",
+        "distance": 21,
+        "correct": true
+      },
+      {
+        "document": "R4-163917",
+        "neighbor": "R4-163978",
+        "distance": 61,
+        "correct": true
+      },
+      {
+        "document": "R4-163826",
+        "neighbor": "R4-163805",
+        "distance": 21,
+        "correct": true
+      },
+      {
+        "document": "R4-163978",
+        "neighbor": "R4-163917",
+        "distance": 61,
+        "correct": true
+      },
+      {
+        "document": "R4-167761",
+        "neighbor": "R4-167788",
+        "distance": 27,
+        "correct": false
+      },
+      {
+        "document": "R4-167759",
+        "neighbor": "R4-167788",
+        "distance": 29,
+        "correct": true
+      },
+      {
+        "document": "R4-167792",
+        "neighbor": "R4-167803",
+        "distance": 11,
+        "correct": true
+      },
+      {
+        "document": "R4-167788",
+        "neighbor": "R4-167803",
+        "distance": 15,
+        "correct": false
+      },
+      {
+        "document": "R4-167803",
+        "neighbor": "R4-167792",
+        "distance": 11,
+        "correct": true
+      },
+      {
+        "document": "R4-167814",
+        "neighbor": "R4-167792",
+        "distance": 22,
+        "correct": false
+      },
+      {
+        "document": "R4-168645",
+        "neighbor": "R4-168611",
+        "distance": 34,
+        "correct": false
+      },
+      {
+        "document": "R4-168603",
+        "neighbor": "R4-168609",
+        "distance": 6,
+        "correct": true
+      },
+      {
+        "document": "R4-168691",
+        "neighbor": "R4-168645",
+        "distance": 46,
+        "correct": true
+      },
+      {
+        "document": "R4-168609",
+        "neighbor": "R4-168611",
+        "distance": 2,
+        "correct": true
+      },
+      {
+        "document": "R4-169004",
+        "neighbor": "R4-168691",
+        "distance": 313,
+        "correct": true
+      },
+      {
+        "document": "R4-168611",
+        "neighbor": "R4-168609",
+        "distance": 2,
+        "correct": true
+      }
+    ]
+  },
+  "sharedControls": 1,
+  "selectedMeetings": {
+    "R3-163132": "tdoc:meeting/RAN3_94",
+    "R3-163000": "tdoc:meeting/RAN3_94",
+    "R3-163133": "tdoc:meeting/RAN3_94",
+    "R3-163035": "tdoc:meeting/RAN3_94",
+    "R3-163188": "tdoc:meeting/RAN3_94",
+    "R3-163036": "tdoc:meeting/RAN3_94",
+    "R3-171176": "tdoc:meeting/RAN3_95bis",
+    "R3-171198": "tdoc:meeting/RAN3_95bis",
+    "R3-171270": "tdoc:meeting/RAN3_95bis",
+    "R3-171199": "tdoc:meeting/RAN3_95bis",
+    "R3-171563": "tdoc:meeting/RAN3_96",
+    "R3-171559": "tdoc:meeting/RAN3_96",
+    "R3-174198": "tdoc:meeting/RAN3_97bis",
+    "R3-174057": "tdoc:meeting/RAN3_97bis",
+    "R4-160388": "tdoc:meeting/RAN4_78",
+    "R4-160427": "tdoc:meeting/RAN4_78",
+    "R4-160389": "tdoc:meeting/RAN4_78",
+    "R4-160497": "tdoc:meeting/RAN4_78",
+    "R4-160724": "tdoc:meeting/RAN4_78",
+    "R4-160709": "tdoc:meeting/RAN4_78",
+    "R4-160956": "tdoc:meeting/RAN4_78",
+    "R4-160868": "tdoc:meeting/RAN4_78",
+    "R4-161102": "tdoc:meeting/RAN4_78",
+    "R4-161142": "tdoc:meeting/RAN4_78",
+    "R4-161514": "tdoc:meeting/RAN4_78bis",
+    "R4-161770": "tdoc:meeting/RAN4_78bis",
+    "R4-161785": "tdoc:meeting/RAN4_78bis",
+    "R4-161852": "tdoc:meeting/RAN4_78bis",
+    "R4-161842": "tdoc:meeting/RAN4_78bis",
+    "R4-161915": "tdoc:meeting/RAN4_78bis",
+    "R4-162520": "tdoc:meeting/RAN4_78bis",
+    "R4-162546": "tdoc:meeting/RAN4_78bis",
+    "R4-162584": "tdoc:meeting/RAN4_78bis",
+    "R4-162548": "tdoc:meeting/RAN4_78bis",
+    "R4-163199": "tdoc:meeting/RAN4_79",
+    "R4-163278": "tdoc:meeting/RAN4_79",
+    "R4-163719": "tdoc:meeting/RAN4_79",
+    "R4-163722": "tdoc:meeting/RAN4_79",
+    "R4-163805": "tdoc:meeting/RAN4_79",
+    "R4-163917": "tdoc:meeting/RAN4_79",
+    "R4-163826": "tdoc:meeting/RAN4_79",
+    "R4-163978": "tdoc:meeting/RAN4_79",
+    "R4-167761": "tdoc:meeting/RAN4_80bis",
+    "R4-167759": "tdoc:meeting/RAN4_80bis",
+    "R4-167792": "tdoc:meeting/RAN4_80bis",
+    "R4-167788": "tdoc:meeting/RAN4_80bis",
+    "R4-167803": "tdoc:meeting/RAN4_80bis",
+    "R4-167814": "tdoc:meeting/RAN4_80bis",
+    "R4-168645": "tdoc:meeting/RAN4_80bis",
+    "R4-168603": "tdoc:meeting/RAN4_80bis",
+    "R4-168691": "tdoc:meeting/RAN4_80bis",
+    "R4-168609": "tdoc:meeting/RAN4_80bis",
+    "R4-169004": "tdoc:meeting/RAN4_80bis",
+    "R4-168611": "tdoc:meeting/RAN4_80bis"
+  }
+}
