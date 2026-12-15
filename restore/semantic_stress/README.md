@@ -1,4 +1,34 @@
-# Stored-SQL relational contract stress
+# When does a missing decision filter change an answer?
+
+Section 5.4 varies the query on the released snapshot, then varies the records for a sample of stored queries. These two checks use different units.
+
+| Check | What changes | Result |
+|---|---|---|
+| Reference queries, 481 questions | Omit the whole-document condition, source verification or both | Removing either condition alone preserves all answers. Removing both changes 29. |
+| Stored SQL, 25 questions × 13 conditions | Add a synthetic decision about part of a document | On SQLite 3.37.2, 283 of 325 executions returned the expected rows before insertion. The added decision changes 10 of those 283 results, all in Opus run D. |
+
+## Reference queries on the released snapshot
+
+From the [release root](../../), run the [checker](check_predicates.py) with Python 3.10 or later and the standard library.
+
+```sh
+python3 -B restore/semantic_stress/check_predicates.py
+```
+
+The checker verifies the input hashes and executes four versions of each [reference SQL query](original/measure_relational_equivalence.py) in the `cr_side` direction. SQLite opens each partition read-only. Compressed partitions expand one at a time in a temporary directory. The 1,924 executions compare distinct projected rows with the original reference sets. The checker also summarizes the stored SQL measurements in [reference_full.json](reference_full.json). Use `--records-only` to check the archived observations and item identities without executing SQL.
+
+| Reference query | Changed answers out of 481 |
+|---|---:|
+| Require both `source_verified` and `whole_target` | 0 |
+| Keep only `source_verified` | 0 |
+| Keep only `whole_target` | 0 |
+| Remove both | 29 |
+
+The 29 changes span clause history (13), pack origin (11), disposition and pack (3), and full chain (2). All 82 revision answers remain unchanged. The [record counts](reference_full.json) explain the asymmetry. All 331,932 whole-document dispositions are verified, so removing verification alone cannot admit another record. The 1,607 verified subdocument dispositions contribute no new distinct rows on these questions. Adding a subdocument decision for a selected target lets us test the scope condition directly.
+
+[scope_481.json](scope_481.json) preserves the predicate definitions, totals and item-level diagnostics from the [original analysis](../../code/scripts/publication/paper/ongoing/vldb-2027-experiment-analysis-benchmark/analyze_scope_condition.py). For each question and variant it records equality to the reference set and counts of returned, extra and missing rows. The SQL replay checks all four fields. The graph comparison uses archived Cypher diagnostics for the same IDs. It checks agreement of those fields, without rerunning Neo4j or inferring equality of the extra rows themselves. The [manifest](manifest.json) identifies the original report by hash, lists the retained fields and binds the release inputs.
+
+## Stored SQL on synthetic counterexamples
 
 This offline check makes the benchmark's disposition contract observable under synthetic counterexamples. It adds separately marked disposition rows to disposable in-memory database copies and re-executes stored SQL. Both independently written reference SQL directions retain the original gold, while reference queries with the relevant guard removed return additional rows. This distinguishes snapshot result correctness from robustness to these particular counterexamples.
 

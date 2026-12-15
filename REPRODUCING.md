@@ -6,8 +6,9 @@ To verify the package and nested checksum manifests, including the uncompressed 
 
 | Evidence | Inputs and command | Expected output and interpretation |
 |---|---|---|
-| Table 10, stored categorical values | `python3 -B studies/query_writer_effort/claude_effort/table10.py --check`. The [run list and scoring guide](studies/query_writer_effort/README.md#which-runs-enter-table-10) separates the stored-score check from rescoring the earlier 40 settings. | Reconstructs the [48 pairs of totals](studies/query_writer_effort/claude_effort/matched_table.json). Each input has 500 assignments (50 questions × ten repetitions), for 48,000 assignments across both inputs and all settings. |
+| Table 10, stored categorical values | `python3 -B studies/query_writer_effort/claude_effort/table10.py --check`. The [run list and scoring guide](studies/query_writer_effort/README.md#which-runs-enter-table-10) identifies the original A–J runs for every setting and reports the later replication separately. | Reconstructs the [48 pairs of totals](studies/query_writer_effort/claude_effort/matched_table.json). Each input has 500 assignments (50 questions × ten repetitions), for 48,000 assignments across both inputs and all settings. |
 | Archived Cypher queries (§7.3) | `python3 -B ontology/check_cypher_filters.py`. [Predicates and underlying records](ontology/scope_mapping.md#cypher-filters-on-report-entries) | Both languages returned empty sets for 481 schema-only questions. With value lists or exploration, the Cypher filters omitted the same 11 endorsements across two questions in each condition. |
+| Decision filters (§5.4) | Run `python3 -B restore/semantic_stress/check_predicates.py` to compare four [reference queries](restore/semantic_stress/README.md) per question. | All 481 answers survive either omission alone. Omitting both conditions changes 29. |
 | Three-way abstention | From the release root, run the [scorer](code/scripts/publication/paper/ongoing/vldb-2027-experiment-analysis-benchmark/score_chain_eval.py) as shown below. | Score an empty answer and an explicit insufficient-evidence answer separately on 160 items. |
 | Reference query plans (§7.4) | [SQLite 3.37.2](code/vldb_analysis/analysis/sql_plan_variants_sqlite337.json), [SQLite 3.50.4](code/vldb_analysis/analysis/sql_plan_variants_sqlite350.json) and [PostgreSQL 17.11](code/vldb_analysis/analysis/sql_plan_variants_postgres17.json) | Timing summaries cover 82 revision questions. Each SQLite file records one representative plan per working group. PostgreSQL records scan counts across all 82 queries. |
 | Accuracy and input volume (Figure 3a,b) | [Rebuild the two panels](studies/first_response_cost/README.md#figure-3ab) | Pair five archived Opus methods with their mean input tokens per item through first submission. Table 9 reports the accuracy intervals. |
@@ -51,7 +52,9 @@ To verify the package and nested checksum manifests, including the uncompressed 
 | Further measurements and recorded diagnoses | `code/scripts/publication/paper/ongoing/vldb-2027-experiment-analysis-benchmark/`, `code/vldb_analysis/analysis/`, `responses/`, `diagnosis/` | Script dependencies and result provenance are listed in `code_report.md` and `code_manifest.json`. Each measurement retains its own engine, input and timing scope. |
 
 
-For the three-way abstention example, run this Bash command from the release root.
+The [three-way diagnostic](abstention/diagnostics/README.md) reconstructs the document-prefix rule, the 320 repaired queries and the 40 matched pairs. Run `python3 -B abstention/diagnostics/check.py` from the release root. The prefix rule separates 159 of 160 cases on the binary question of insufficient evidence. Each new pair has the same prefix and opposite labels on that question.
+
+To reproduce the original three-way scores, run this Bash command from the release root.
 The first Opus Cypher submission scores 0/160. After execution feedback, the repaired queries score 160/160.
 
 ```bash

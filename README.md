@@ -15,7 +15,7 @@ cd vldb-2027
 
 To reproduce the exact snapshot cited in the paper, run `git checkout --detach <commit-id>` using the commit ID from its artifact link.
 
-**Table 10.** On the same 50 questions, supplying the stored categorical values increased the ten-run total of exact answers in all 48 combinations of eight writers, three effort settings and two query languages. The [table data](studies/query_writer_effort/claude_effort/matched_table.json) give both totals out of 500 per combination. The following command sums the archived scores for all 48,000 assignments and checks the [ten pairs of sessions used for each comparison](studies/query_writer_effort/README.md#which-runs-enter-table-10).
+**Table 10.** On the same 50 questions, supplying the stored categorical values increased the ten-run total of exact answers in all 48 combinations of eight writers, three effort settings and two query languages. Each comparison uses the first ten runs (A–J) for both inputs. The [table data](studies/query_writer_effort/claude_effort/matched_table.json) give both totals out of 500 per combination. The following command sums the archived scores for all 48,000 assignments and checks the [ten pairs of sessions used for each comparison](studies/query_writer_effort/README.md#which-runs-enter-table-10).
 
 ```sh
 python3 -B studies/query_writer_effort/claude_effort/table10.py --check
@@ -66,10 +66,10 @@ For the [full-candidate policy census](studies/witness_selection_value/full_cand
 | `records/` | 48 JSON-LD files, partitioned by phase and WG; eight large files use gzip. RAN5 pack/clause records are in `records/RAN5_graph_export/RAN5/`. |
 | `sqlite/` | Five query databases, each with 11 tables; four use gzip. `SHA256SUMS.txt` covers the database bytes before and after compression. |
 | `ontology/` | The construction vocabulary and SHACL snapshots (7.3.0), with the [disposition-scope mapping](ontology/scope_mapping.md) used by the graph, SQL and gold records. [Two Cypher examples](ontology/scope_mapping.md#cypher-filters-on-report-entries) show how report entry type affects the rows returned. |
-| `docs/` | The package vocabulary 1.2.0, 44 companion SHACL shapes, documentation and build provenance. Current term sets match the internal snapshot. |
+| `docs/` | The public vocabulary 1.2.0 and its 44 SHACL node shapes. The [build record](docs/ontology_build.json) connects the public files to the construction snapshots. The two shape graphs have the same 909 triples outside the ontology header, up to blank-node names. |
 | `metadata/` | [DCAT and VoID descriptions](metadata/dcat_void.ttl) and [archived body-graph descriptions](metadata/archived_body_graphs.ttl) of the package and its 57 RDF/SQLite distributions, with paths, formats, sizes and rights scopes; annotation normalization code. |
 | `benchmark/` | 670 drawn main items, their 667 admitted items and gate reports; fixed anchors; 300 drawn order-extension items and 297 admitted items; [family answer contract](benchmark/ANSWER_CONTRACT.md), [archived prompts and new-run wrapper](benchmark/task_exposure/README.md). |
-| `abstention/` | 160 abstention items, checks, packets, stored responses and scores, in 133 files. |
+| `abstention/` | 160 three-way questions, packets and recorded results, plus [40 matched pairs](abstention/diagnostics/README.md) that hold working group and document year fixed. |
 | `responses/` | 3,052 stored response, query, score and analysis files. |
 | `diagnosis/` | Per-item diagnoses for the main and five-hop conditions, with source-locator follow-up evidence. |
 | `code/` | Measurement scripts and their repository dependencies, plus analysis scripts and results. `code_manifest.json` lists each shipped source and hash. |
@@ -158,6 +158,8 @@ Repeat either checker with `--offline` to verify cached bytes. The linked guide 
 [Retrieval restoration](restore/retrieval/README.md) supplies the five WG and plenary frontiers, official source recipes, native parsing commands and FTS construction. [Lexical containment](restore/lexical_containment/README.md) reproduces twelve deterministic routes for all 667 admitted questions. [Dense-reader input replay](restore/dense_retrieval/README.md) reconstructs the 1,334 recorded local-reader requests and documents its separate fresh-query pilot. [The census adapter](restore/census/README.md) provides the original pack and clause auditors with pinned metadata and complete source inventories. Each workflow records its actual source, parsing and execution coverage.
 
 ## Test stored SQL with synthetic counterexamples
+
+Removing the scope condition alone preserves the answers to all 481 questions that require a decision. Removing both scope and source verification changes 29. The [reference-query check](restore/semantic_stress/README.md#reference-queries-on-the-released-snapshot) compares four versions of each query.
 
 The [relational contract check](restore/semantic_stress/README.md) runs a fast
 offline pilot and supplies the full fixed-design measurement. It adds marked

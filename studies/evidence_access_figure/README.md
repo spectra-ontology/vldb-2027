@@ -1,6 +1,6 @@
 # Reproduce Figure 2
 
-Following document and pack identifiers by key covers 554 of 581 questions at a median of 34 chunks per question. Including mentions covers up to 575, with a larger retrieved context. The two rightmost columns of Figure 2 show how often the context contains every reference value and how many chunks the retrieval method returns.
+Following document and pack identifiers by key covers 554 of 581 questions at a median of 34 chunks per question. Including mentions covers up to 575, with a larger retrieved context. Figure 2 places coverage and retrieval volume side by side. Including full-text mentions covers 21 more questions than following keys alone and increases the median from 34 to 961 chunks.
 
 | One identifier hop | Body visible per chunk | Questions covered | Median chunks |
 | --- | --- | ---: | ---: |
@@ -28,6 +28,6 @@ The script joins the [route observations](../../responses/final/text_route_ceili
 
 A question counts as covered when the retrieved context contains every field value in every reference row after case and `bis` normalization. Values may occur in different chunks. The median includes all 581 questions, including those with incomplete coverage. These measurements describe retrieval before prompt packing. The [input-budget comparison](../../responses/final/identifier_route/budget_containment.json) tracks the values retained in the reader's prompt.
 
-A dot marks one coverage count. A horizontal segment spans the smallest and largest counts across settings. The two BM25 and rank-fusion settings use eight chunks with 1,500 body characters each or twelve with 4,000. ID lookup starts from the identifiers in the question. Its range covers key and mention matching at both body lengths shown in the table above.
+A blue dot marks coverage on a linear scale. An orange square marks the median number of chunks on a logarithmic scale. Segments span the settings for each measure. The numbers alongside both plots give the exact values. The two BM25 and rank-fusion settings use eight chunks with 1,500 body characters each or twelve with 4,000. ID lookup starts from the identifiers in the question. Its range covers key and mention matching at both body lengths shown in the table above.
 
 One hop follows document and pack identifiers visible in the initial results. Key matching uses record fields. Mention matching also finds identifiers in text or metadata. The body length determines what the traversal can follow and which reference values are visible. The [retrieval implementation](../../code/scripts/publication/paper/ongoing/vldb-2027-experiment-analysis-benchmark/measure_text_route_ceiling.py) defines these rules.

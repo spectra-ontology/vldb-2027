@@ -1,7 +1,8 @@
 """Reconstruct Table 10 from archived question-level exact-match flags.
 
-This command reads the delivered files, run index and stored exact-match flags.
-It does not execute any submitted query or invoke a scorer.
+Use the first ten repetitions for every setting. Check the later, paired
+Luna replication separately against its archived run IDs and results.
+This verifier reads archived scores without executing or rescoring queries.
 """
 import argparse
 from collections import Counter, defaultdict
@@ -64,12 +65,68 @@ def summarize(key, run_ids, scores, families, family_sums=None):
     return {**dict(zip(SETTING, key)), "conditions": conditions, "change": delta}
 
 
-def earlier_settings(prior, families):
-    # Read the A–J grid and the separate paired replication. Only run IDs
-    # designated in the paired table contribute to the paper's family totals.
+def store_matched(row, scores, missing):
+    """Use the archived status to separate absent queries from execution errors."""
+    rid, ident = row["run"], row["id"]
+    status = row["status"]
+    check(status in {"scored", "execution_error", "missing"}, (rid, ident, status))
+    check((status == "missing") == (row["query"] is None), (rid, ident, status))
+    check(ident not in scores[rid] and row["identityExact"] in (0, 1), (rid, ident))
+    check(status == "scored" or row["identityExact"] == 0, (rid, ident, status))
+    scores[rid][ident] = row["identityExact"]
+    if status == "missing":
+        missing.add((rid, ident))
+
+
+def family_totals(families):
+    labels = sorted(set(families.values())) + ["both_pack_lookup_families", "other_eight_families"]
+    return {k: {"assignedPerInput": 0, "schema_only": 0, "schema_domains": 0} for k in labels}
+
+
+def group_counts(run_ids, scores, missing, families, submitted_only=False):
+    """Pair by repetition and question. Execution errors retain their original zero."""
+    counts = {k: Counter() for k in ("all", "decisionRequired", "packLookups")}
+    for first, second in zip(run_ids["schema_only"], run_ids["schema_domains"]):
+        for ident, family in families.items():
+            absent_a = (first, ident) in missing
+            absent_b = (second, ident) in missing
+            if submitted_only and (absent_a or absent_b):
+                continue
+            group = "packLookups" if family in PACK else "decisionRequired"
+            for row in (counts["all"], counts[group]):
+                row["pairs"] += 1
+                row["schema_only"] += scores[first][ident]
+                row["schema_domains"] += scores[second][ident]
+                row["missingSchema"] += absent_a
+                row["missingValues"] += absent_b
+    return counts
+
+
+def distribution(settings):
+    result = {}
+    for group in ("all", "decisionRequired", "packLookups"):
+        rows = [r[group] for r in settings]
+        check(all(r["pairs"] for r in rows), ("Empty comparison", group))
+        gains = [r["schema_domains"] - r["schema_only"] for r in rows]
+        result[group] = {
+            **{k: sum(r[k] for r in rows) for k in rows[0]},
+            "gain": sum(gains),
+            "minGain": min(gains),
+            "maxGain": max(gains),
+            "increased": sum(g > 0 for g in gains),
+            "unchanged": gains.count(0),
+            "decreased": sum(g < 0 for g in gains),
+            "zeroWithSchema": sum(r["schema_only"] == 0 for r in rows),
+            "perfectWithSchema": sum(r["schema_only"] == r["pairs"] for r in rows),
+            "perfectWithValues": sum(r["schema_domains"] == r["pairs"] for r in rows),
+            "perfectWithBoth": sum(r["schema_domains"] == r["schema_only"] == r["pairs"] for r in rows),
+        }
+    return result
+
+
+def earlier_settings(families, scores, missing, packets):
     grid = defaultdict(lambda: defaultdict(dict))
     runs = {}
-    packets = {}
     for index in ("codex-runs.json", "claude-runs.json", "paired_table/runs.json"):
         replication = index.startswith("paired_table/")
         for run in read(HERE.parent / index):
@@ -87,7 +144,6 @@ def earlier_settings(prior, families):
             runs[rid] = run
     check(len(runs) == 820 and len(grid) == 40, "Original and replication session inventory")
 
-    scores = defaultdict(dict)
     paths = sorted(HERE.parent.glob("*.jsonl.gz"))
     for path in [*paths, HERE.parent / "paired_table/observations.jsonl.gz"]:
         for row in rows(path):
@@ -98,47 +154,53 @@ def earlier_settings(prior, families):
             run = runs[rid]
             expected = run.get("resultFile", f"claude-{run['effort']}.jsonl.gz")
             check(path.name == expected and families[ident] == row["family"], (rid, ident))
-            check(ident not in scores[rid] and row["identityExact"] in (0, 1), (rid, ident))
-            scores[rid][ident] = row["identityExact"]
-    check(scores.keys() == runs.keys(), "Original and replication observation coverage")
+            store_matched(row, scores, missing)
+    check(all(scores[rid].keys() == families.keys() for rid in runs), "Matched observation coverage")
 
-    # Check the original ten pairs for every setting, including Luna A–J.
+    # Check A–J directly against the original 40-setting archive.
     cells = [r for r in read(HERE.parent / "results.json")["cells"] if r["study"] == "matched50"]
     original = {(setting(r), r["condition"]): r for r in cells}
     check(len(cells) == len(original) == 80, "Original input totals")
-    labels = sorted(set(families.values())) + ["both_pack_lookup_families", "other_eight_families"]
-    family_sums = {k: {"assignedPerInput": 0, "schema_only": 0, "schema_domains": 0} for k in labels}
-    table = []
-    for contrast in prior["contrasts"]:
-        key = setting(contrast)
-        group = grid[key]
+    primary = {}
+    for key, group in sorted(grid.items()):
         check(set(group) == set(CONDITIONS), key)
         for condition in CONDITIONS:
             expected = REPETITIONS | REPLICATION if key == LUNA else REPETITIONS
             check(set(group[condition]) == expected, (key, condition))
-        original_ids = {c: [group[c][rep] for rep in sorted(REPETITIONS)] for c in CONDITIONS}
-        baseline = summarize(key, original_ids, scores, families)
+        ids = {c: [group[c][rep] for rep in sorted(REPETITIONS)] for c in CONDITIONS}
+        baseline = summarize(key, ids, scores, families)
         for condition, totals in baseline["conditions"].items():
             cell = original[key, condition]
             check(totals == {"assigned": cell["assigned"], "exact": cell["identityExact"],
                              "exactAllTen": cell["exactAllTen"]}, ("A–J totals", key, condition))
+            check(sum((rid, i) in missing for rid in ids[condition] for i in families) == cell["missing"],
+                  ("A–J missing", key, condition))
+        primary[key] = ids
 
+    # The archived 40-setting analysis selected R01–R10 for one setting.
+    # Its run selection and family totals are checked independently of Table 10.
+    prior = read(HERE.parent / "paired_table" / "results.json")
+    prior_sums = family_totals(families)
+    replication = {c: [grid[LUNA][c][rep] for rep in sorted(REPLICATION)] for c in CONDITIONS}
+    check(len(prior["contrasts"]) == 40 and {setting(r) for r in prior["contrasts"]} == grid.keys(),
+          "Archived paired settings")
+    for contrast in prior["contrasts"]:
+        key = setting(contrast)
         reps = sorted(REPLICATION if key == LUNA else REPETITIONS)
-        expected_ids = {c: [group[c][rep] for rep in reps] for c in CONDITIONS}
-        check(contrast["repetitions"] == reps and contrast["runIds"] == expected_ids, ("Run IDs", key))
+        ids = replication if key == LUNA else primary[key]
+        check(contrast["repetitions"] == reps and contrast["runIds"] == ids, ("Run IDs", key))
         check(contrast["cohort"] == ("replacement" if key == LUNA else "original"), ("Cohort", key))
-        record = summarize(key, contrast["runIds"], scores, families, family_sums)
+        record = summarize(key, ids, scores, families, prior_sums)
         check(all(record[k] == contrast[k] for k in record), ("Paired totals", key))
-        table.append(record)
-    check(len(table) == 40 and {setting(r) for r in table} == grid.keys(), "Earlier 40 settings")
-    check(family_sums == prior["byFamily"], "Earlier family totals")
-    return table, family_sums
+    check(prior_sums == prior["byFamily"], "Archived paired family totals")
+    return primary, replication
 
 
 def build():
-    prior = read(HERE.parent / "paired_table" / "results.json")
     comparison = read(HERE / "effort_comparison.json")["efforts"]["high"]
-    runs = {r["run"]: r for r in read(HERE / "high_runs.json")}
+    index = read(HERE / "high_runs.json")
+    runs = {r["run"]: r for r in index}
+    check(len(index) == len(runs), "Duplicate high-effort run")
     submissions = set()
     for saved in rows("high_submissions.jsonl.gz"):
         rid = saved["run"]
@@ -149,14 +211,21 @@ def build():
 
     scores = defaultdict(dict)
     families = {}
+    missing = set()
+    packets = {}
     for row in rows("claude-high.jsonl.gz"):
         rid, ident = row["run"], row["id"]
-        check(ident not in scores[rid] and row["identityExact"] in (0, 1), (rid, ident))
-        scores[rid][ident] = row["identityExact"]
         if runs[rid]["study"] == "matched50":
             check(families.setdefault(ident, row["family"]) == row["family"], ident)
+            store_matched(row, scores, missing)
+        else:
+            check(ident not in scores[rid] and row["identityExact"] in (0, 1), (rid, ident))
+            scores[rid][ident] = row["identityExact"]
     check(len(families) == 50 and set(scores) == submissions, "High observation coverage")
 
+    counts = Counter(families.values())
+    check(PACK <= counts.keys() and len(counts) == 10 and set(counts.values()) == {5},
+          "Expected five questions in each of ten families")
     matched = defaultdict(dict)
     full = Counter()
     for rid, run in runs.items():
@@ -166,6 +235,8 @@ def build():
             full[key] += sum(scores[rid].values())
         else:
             check(run["study"] == "matched50" and set(scores[rid]) == set(families), rid)
+            packet = (run["language"], run["condition"])
+            check(packets.setdefault(packet, run["packetSha256"]) == run["packetSha256"], rid)
             cell = matched[run["model"], run["language"], run["condition"]]
             check(run["repetition"] not in cell, rid)
             cell[run["repetition"]] = rid
@@ -174,7 +245,7 @@ def build():
                      for r in repeats for rep in r["repetitions"]}
     check(len(expected_full) == 80 and dict(full) == expected_full, "Full-workload repetition totals")
 
-    table, family_sums = earlier_settings(prior, families)
+    primary, replication = earlier_settings(families, scores, missing, packets)
     for model, language in sorted({(m, lang) for m, lang, _ in matched}):
         run_ids = {}
         for condition in CONDITIONS:
@@ -183,12 +254,36 @@ def build():
             expected = comparison["matched50"]["|".join((model, language, condition))]["perRepetition"]
             for rep, rid in group.items():
                 check(sum(scores[rid].values()) == expected[rep], rid)
-            run_ids[condition] = list(group.values())
-        table.append(summarize(("Claude", model, "high", language), run_ids, scores, families, family_sums))
-    keys = {(r["platform"], r["model"], r["effort"], r["language"]) for r in table}
-    check(len(table) == len(keys) == 48, "Expected 48 distinct settings")
-    return {"settings": len(table), "assignments": sum(c["assigned"] for r in table for c in r["conditions"].values()),
-            "contrasts": table, "byFamily": family_sums}
+            run_ids[condition] = [group[rep] for rep in sorted(REPETITIONS)]
+        primary[("Claude", model, "high", language)] = run_ids
+    writers = {(platform, model) for platform, model, _, _ in primary}
+    expected_keys = {(platform, model, effort, language) for platform, model in writers
+                     for effort in ("low", "medium", "high") for language in ("sql", "cypher")}
+    check(Counter(p for p, m in writers) == {"Codex": 4, "Claude": 4} and set(primary) == expected_keys,
+          "Expected eight writers at three efforts in both languages")
+    check(len(packets) == 4, "Expected one matched packet per language and input")
+    check(len({rid for group in primary.values() for ids in group.values() for rid in ids}) == 960,
+          "Expected 960 original matched sessions")
+    table = []
+    family_sums = family_totals(families)
+    submitted = []
+    for key, ids in primary.items():
+        record = summarize(key, ids, scores, families, family_sums)
+        record["byGroup"] = group_counts(ids, scores, missing, families)
+        table.append(record)
+        submitted.append(group_counts(ids, scores, missing, families, submitted_only=True))
+    follow_up = summarize(LUNA, replication, scores, families)
+    follow_up["repetitions"] = sorted(REPLICATION)
+    follow_up["byGroup"] = group_counts(replication, scores, missing, families)
+    return {
+        "settings": len(table),
+        "assignments": sum(c["assigned"] for r in table for c in r["conditions"].values()),
+        "repetitions": sorted(REPETITIONS),
+        "contrasts": table,
+        "byFamily": family_sums,
+        "byGroup": distribution([r["byGroup"] for r in table]),
+        "sensitivity": {"bothSubmitted": distribution(submitted), "lunaReplication": follow_up},
+    }
 
 
 if __name__ == "__main__":

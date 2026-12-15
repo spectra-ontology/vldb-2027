@@ -1,6 +1,7 @@
 """Rebuild the manuscript's literal-field coverage figure from the released item records."""
 import argparse
 import json
+import math
 from pathlib import Path
 import re
 import statistics
@@ -94,43 +95,50 @@ def render(n, values):
         r"\centering",
         r"\begin{tikzpicture}[font=\fontsize{8}{10}\selectfont,inner sep=0pt]",
         r"\node[anchor=west] at (0,0.51) {\textbf{Access path}};",
-        r"\node at (4.35,0.51) {\textbf{Questions covered}};",
-        r"\node[anchor=east] at (7.03,0.51) {\textbf{Count}};",
-        r"\node[anchor=east] at (8.37,0.51) {\textbf{Chunks}};",
+        r"\node[anchor=west] at (2.87,0.51) {\textbf{Covered (of 581)}};",
+        r"\node[anchor=west] at (6.05,0.51) {\textbf{Chunks (log)}};",
     ]
-    left, width = 2.95, 2.8
     bottom = -0.40 * (len(rows) - 1) - 0.30
-    for tick in (0, 200, 400, n):
-        x = left + width * tick / n
-        lines.append(rf"\draw[black!20,line width=0.35pt] ({x:.3f},0.19) -- ({x:.3f},{bottom:.2f}) "
-                     rf"node[below=2pt,text=black!80] {{{tick}}};")
-    lines.append(r"\draw[black!25,line width=0.35pt] (0,-1.80) -- (8.37,-1.80);")
+
+    def coverage_x(count):
+        return 2.90 + 1.77 * count / n
+
+    def chunk_x(count):
+        return 6.21 + 0.64 * math.log10(count / 10)
+
+    for position, ticks in [(coverage_x, (0, 300, n)), (chunk_x, (10, 100, 1000))]:
+        for tick in ticks:
+            x = position(tick)
+            lines.append(rf"\draw[black!20,line width=0.35pt] ({x:.3f},0.19) -- ({x:.3f},{bottom:.2f}) "
+                         rf"node[below=2pt,text=black!80] {{{tick}}};")
+    lines.append(r"\draw[black!30,line width=0.35pt] (0,-1.80) -- (8.43,-1.80);")
     description = []
     for i, (name, routes) in enumerate(rows.items()):
         y = -0.40 * i - (0.10 if i >= 5 else 0)
         counts, medians = zip(*(values[key] for key in routes))
-        lo = left + width * min(counts) / n
-        hi = left + width * max(counts) / n
         lines.append(rf"\node[anchor=west] at (0,{y:.2f}) {{{name}}};")
-        if lo == hi:
-            lines.append(rf"\fill[SpineStroke] ({lo:.3f},{y:.2f}) circle[radius=1.75pt];")
-        else:
-            lines.append(rf"\draw[SpineStroke,line width=3.5pt,line cap=round] ({lo:.3f},{y:.2f}) -- ({hi:.3f},{y:.2f});")
-        lines.extend([
-            rf"\node[anchor=east] at (7.03,{y:.2f}) {{{span(counts)}}};",
-            rf"\node[anchor=east] at (8.37,{y:.2f}) {{{span(medians)}}};",
-        ])
+        for series, position, color, right in [(counts, coverage_x, "SpineStroke", 5.80),
+                                               (medians, chunk_x, "orange!62!black", 8.43)]:
+            lo, hi = position(min(series)), position(max(series))
+            if lo == hi:
+                if series is counts:
+                    lines.append(rf"\fill[{color}] ({lo:.3f},{y:.2f}) circle[radius=1.75pt];")
+                else:
+                    lines.append(rf"\fill[{color}] ({lo:.3f},{y:.2f}) ++(-1.55pt,-1.55pt) rectangle ++(3.1pt,3.1pt);")
+            else:
+                lines.append(rf"\draw[{color},line width=3.1pt,line cap=round] ({lo:.3f},{y:.2f}) -- ({hi:.3f},{y:.2f});")
+            lines.append(rf"\node[anchor=east] at ({right:.2f},{y:.2f}) {{{span(series)}}};")
         unit = "question" if max(counts) == 1 else "questions"
         path = name.replace("+ mentions", "One hop including mentions")
         description.append(f"{path} covers {span(counts, ' to ')} {unit} at {span(medians, ' to ')} chunks.")
     lines.extend([
         r"\end{tikzpicture}",
-        rf"\caption{{Coverage on {n} questions with nonempty answers.",
-        r"All reference values must occur in the retrieved chunks after",
-        r"case and \texttt{bis} normalization. The last column gives median",
-        r"chunks per question. Ranges span settings. One hop follows",
-        r"IDs found in the initial lookup. The last two rows also match",
-        r"mentions and use the first 1,500 characters or full chunk text.}",
+        rf"\caption{{Retrieval on {n} questions with nonempty answers.",
+        r"Coverage requires every reference value after case and \texttt{bis}",
+        r"normalization. Chunks are medians per question on a log scale.",
+        r"Ranges span settings. The last three paths follow identifiers one",
+        r"hop. The last two include mention matches and use the first",
+        r"1,500 characters or the full text of each chunk.}",
         rf"\Description{{Coverage out of {n} and median chunks per question. " + " ".join(description) + "}",
     ])
     return "\n".join(lines + [r"\label{fig:access}", r"\end{figure}", ""]).encode("utf-8")

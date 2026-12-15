@@ -15,11 +15,17 @@ Each entry is the gain in exact answers with the value list. Each input had 500 
 | Sol 6.2 | +397 / +305 | +400 / +380 | +400 / +379 |
 | Astra 6.2 | +396 / +400 | +400 / +395 | +400 / +400 |
 | Terra 6.1 | +400 / +381 | +400 / +380 | +400 / +380 |
-| Luna 6 | +179 / +142 | +98 / +6 | +256 / +262 |
+| Luna 6 | +179 / +69 | +98 / +6 | +256 / +262 |
 
 A smaller gain can reflect a higher score with the schema alone. Fable SQL reached 500 exact answers with the list at all three efforts. Its schema-only score was 100 at low and medium effort and 380 at high, so the gain fell from 400 to 120.
 
-Most of the gain came from the 40 questions that require a qualifying disposition. Across all 48 settings, exact answers on these questions rose from 1,552 to 16,769 per 19,200 assignments. On the ten pack lookups they rose from 4,381 to 4,518 per 4,800. A second measure counts questions answered exactly in every one of the ten repetitions. That count increased in 20 of 24 Codex settings and 20 of 24 Claude settings. [Counts by family and setting](claude_effort/matched_table.json)
+The increase was concentrated in questions requiring a qualifying decision. With the schema alone, 29 settings scored zero on those 40 questions, while 35 settings already answered all ten pack lookups correctly in every run. [Counts by family and setting](claude_effort/matched_table.json)
+
+| Original A–J | Assignments per input | Exact with schema | Exact with values | Settings up / tied / down |
+|---|---:|---:|---:|---:|
+| Qualifying decision (40 questions) | 19,200 | 1,552 | 16,737 | 48 / 0 / 0 |
+| Pack lookup (10 questions) | 4,800 | 4,397 | 4,493 | 8 / 36 / 4 |
+| All 50 questions | 24,000 | 5,949 | 21,230 | 48 / 0 / 0 |
 
 For contribution R1-1913654, Sol's medium-effort SQL query tried four spellings of the decision scope and returned zero rows. Given the list, Sol used `whole_target` and returned all 17 reference rows. The `scopeExample` entry identifies the two runs and their submitted query hashes. [Original observations and results](results.json)
 
@@ -36,33 +42,28 @@ The [Claude effort comparison](claude_effort/README.md) reports full-workload ac
 
 ## Which runs enter Table 10
 
-Each setting contributes ten sessions per input. Table 10 uses A–J in 47 settings. For low-effort Luna Cypher, we selected a paired replication after inspecting the original output. The [protocol](paired_table/protocol.md) fixed both inputs and the [schedule](paired_table/schedule.jsonl) before collection. All 500 assignments per input count, including missing queries.
+Table 10 uses the first ten repetitions (A–J) for every setting. Each input contributes 500 assignments. Missing queries and execution errors score zero. In a separate sensitivity check, we kept only pairs with a submitted query for both inputs at the same setting, repetition and question. Exact answers rose from 5,834 to 21,050 across 22,900 pairs, with gains in all 48 settings.
+
+After inspecting low-effort Luna Cypher, we repeated both inputs under a [fixed protocol](paired_table/protocol.md). The [archived 40-setting analysis](paired_table/results.json) used the replication for that setting. The current table uses A–J throughout and reports the replication separately.
 
 | Low-effort Luna Cypher | Exact with schema | Exact with values | Gain | Missing queries, schema / values |
 |---|---:|---:|---:|---:|
-| [Original A–J](results.json) | 50 | 119 | +69 | 200 / 200 |
-| [R01–R10 used in Table 10](paired_table/results.json) | 34 | 176 | +142 | 250 / 100 |
-
-Both series show a gain. The difference in submission coverage also changes how many queries can return an exact answer. [Original observations](codex-gpt-6-luna-low.jsonl.gz) · [Replication observations](paired_table/observations.jsonl.gz)
+| [A–J, Table 10](codex-gpt-6-luna-low.jsonl.gz) | 50 | 119 | +69 | 200 / 200 |
+| [R01–R10, replication](paired_table/observations.jsonl.gz) | 34 | 176 | +142 | 250 / 100 |
 
 ## Reproduce the scores
 
-Run this command from the release root to reconstruct all 48 entries of Table 10 from the archived scores. The complete table covers 48,000 assignments across the two inputs. [Verifier and deposited responses](claude_effort/README.md#table-10-and-deposited-responses)
+From the release root, verify the 48,000 assignments in Table 10 and the 1,000 replication assignments against the stored scores. [Verifier and deposited responses](claude_effort/README.md#table-10-and-deposited-responses)
 
 ```sh
 python3 -B studies/query_writer_effort/claude_effort/table10.py --check
 ```
 
-For a separate check, the next command recomputes scores from archived responses for the 40 settings collected before the eight high-effort Claude settings. It checks all 40,000 assignments and binds the replication sessions to their packets, first submissions and graph inputs. The cohort file identifies the twenty run IDs for each setting. [Cohort and run IDs](paired_table/results.json) · [First submissions](paired_table/first_responses.jsonl.gz) · [Native outcomes](paired_table/observations.jsonl.gz)
-
-```sh
-python3 -B studies/query_writer_effort/paired_table/verify.py --check
-```
-
-The original A–J archive (formerly `spec-trace` commit `d7462409699c`) contains 306,800 assignments across both workloads. Its verifier checks packet and question identities, recomputes scores under recorded notation and meeting identity, and matches 61,360 Claude medium observations to the earlier study's query hashes and returned sets. [Original family counts](family_counts.py) · [Three-condition input and effort comparison](input_and_effort/README.md) · [Original archived results](results.json)
+For rescoring, the [original archive](results.json) covers 306,800 assignments across both workloads before the eight high-effort Claude settings were added. The [paired archive](paired_table/results.json) covers 40,000 matched assignments with the replication substituted for low-effort Luna Cypher. Each archive has its own verifier.
 
 ```sh
 python3 -B studies/query_writer_effort/verify.py
+python3 -B studies/query_writer_effort/paired_table/verify.py --check
 ```
 
-Use `run` to join each observation to the run index and `id` to locate the question. Each observation contains the submitted query, returned rows, execution status and both exact scores. An executed query that returns no rows has `rows: []` and earns exact credit when the reference set is empty. A missing submission or execution error has `rows: null` and scores zero. Codex scores the first captured file and Claude the delivered response. The run indexes record packet exposure and how the writer assembled the response. [Native replay instructions](../codex_model_comparison/README.md)
+Use `run` to join observations to the run index and `id` to locate a question. An executed query returning zero rows has `rows: []` and can match an empty reference set. Missing submissions and execution errors have `rows: null`. Codex scores the first captured file and Claude the delivered response. [Native replay instructions](../codex_model_comparison/README.md) · [Three-condition comparison](input_and_effort/README.md)

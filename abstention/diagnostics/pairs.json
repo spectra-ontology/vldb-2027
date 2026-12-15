@@ -1,0 +1,1002 @@
+[
+  {
+    "prefix": "R3-16",
+    "insufficient": {
+      "document": "R3-163132",
+      "spec": "25.461",
+      "cr": "0100",
+      "decisionIds": [
+        "RAN3:DOC-94-R3-163132-b2247:R3-163132"
+      ],
+      "codes": [
+        "agreed"
+      ]
+    },
+    "none": {
+      "document": "R3-162915",
+      "spec": "25.423",
+      "cr": "1890",
+      "decisionIds": [
+        "RAN3:DOC-94-R3-162915-b2054:R3-162915"
+      ],
+      "codes": [
+        "not_treated"
+      ]
+    }
+  },
+  {
+    "prefix": "R3-16",
+    "insufficient": {
+      "document": "R3-163133",
+      "spec": "25.466",
+      "cr": "0066",
+      "decisionIds": [
+        "RAN3:DOC-94-R3-163133-b2254:R3-163133"
+      ],
+      "codes": [
+        "agreed"
+      ]
+    },
+    "none": {
+      "document": "R3-162900",
+      "spec": "36.413",
+      "cr": "1485",
+      "decisionIds": [
+        "RAN3:DOC-94-R3-162900-b3673:R3-162900"
+      ],
+      "codes": [
+        "rejected"
+      ]
+    }
+  },
+  {
+    "prefix": "R3-16",
+    "insufficient": {
+      "document": "R3-163188",
+      "spec": "25.423",
+      "cr": "1894",
+      "decisionIds": [
+        "RAN3:DOC-94-R3-163188-b1975:R3-163188"
+      ],
+      "codes": [
+        "agreed"
+      ]
+    },
+    "none": {
+      "document": "R3-162393",
+      "spec": "25.423",
+      "cr": "1889",
+      "decisionIds": [
+        "RAN3:DOC-93bis-R3-162393-b2288:R3-162393"
+      ],
+      "codes": [
+        "not_treated"
+      ]
+    }
+  },
+  {
+    "prefix": "R3-17",
+    "insufficient": {
+      "document": "R3-171176",
+      "spec": "25.413",
+      "cr": "1318",
+      "decisionIds": [
+        "RAN3:DOC-95bis-R3-171176-b2435:R3-171176"
+      ],
+      "codes": [
+        "agreed"
+      ]
+    },
+    "none": {
+      "document": "R3-173685",
+      "spec": "36.413",
+      "cr": "1539",
+      "decisionIds": [
+        "RAN3:DOC-97bis-R3-173685-b5507:R3-173685"
+      ],
+      "codes": [
+        "rejected"
+      ]
+    }
+  },
+  {
+    "prefix": "R3-17",
+    "insufficient": {
+      "document": "R3-171270",
+      "spec": "36.455",
+      "cr": "0074",
+      "decisionIds": [
+        "RAN3:DOC-95bis-R3-171270-b271:R3-171270"
+      ],
+      "codes": [
+        "agreed"
+      ]
+    },
+    "none": {
+      "document": "R3-173893",
+      "spec": "36.423",
+      "cr": "1043",
+      "decisionIds": [
+        "RAN3:DOC-97bis-R3-173893-b719:R3-173893"
+      ],
+      "codes": [
+        "not_pursued"
+      ]
+    }
+  },
+  {
+    "prefix": "R3-17",
+    "insufficient": {
+      "document": "R3-171283",
+      "spec": "36.413",
+      "cr": "1515",
+      "decisionIds": [
+        "RAN3:DOC-95bis-R3-171283-b533:R3-171283"
+      ],
+      "codes": [
+        "agreed"
+      ]
+    },
+    "none": {
+      "document": "R3-174054",
+      "spec": "36.413",
+      "cr": "1545",
+      "decisionIds": [
+        "RAN3:DOC-97bis-R3-174054-b5282:R3-174054"
+      ],
+      "codes": [
+        "withdrawn"
+      ]
+    }
+  },
+  {
+    "prefix": "R3-17",
+    "insufficient": {
+      "document": "R3-171294",
+      "spec": "36.444",
+      "cr": "0077",
+      "decisionIds": [
+        "RAN3:DOC-95bis-R3-171294-b2532:R3-171294"
+      ],
+      "codes": [
+        "agreed"
+      ]
+    },
+    "none": {
+      "document": "R3-171199",
+      "spec": "36.413",
+      "cr": "1511",
+      "decisionIds": [
+        "RAN3:DOC-95bis-R3-171199-b2560:R3-171199"
+      ],
+      "codes": [
+        "not_treated"
+      ]
+    }
+  },
+  {
+    "prefix": "R3-17",
+    "insufficient": {
+      "document": "R3-171374",
+      "spec": "36.464",
+      "cr": "0011",
+      "decisionIds": [
+        "RAN3:DOC-95bis-R3-171374-b2603:R3-171374"
+      ],
+      "codes": [
+        "agreed"
+      ]
+    },
+    "none": {
+      "document": "R3-173514",
+      "spec": "36.455",
+      "cr": "0078",
+      "decisionIds": [
+        "RAN3:DOC-97bis-R3-173514-b5125:R3-173514"
+      ],
+      "codes": [
+        "withdrawn"
+      ]
+    }
+  },
+  {
+    "prefix": "R3-17",
+    "insufficient": {
+      "document": "R3-171377",
+      "spec": "25.413",
+      "cr": "1320",
+      "decisionIds": [
+        "RAN3:DOC-95bis-R3-171377-b2465:R3-171377"
+      ],
+      "codes": [
+        "agreed"
+      ]
+    },
+    "none": {
+      "document": "R3-173509",
+      "spec": "36.413",
+      "cr": "1535",
+      "decisionIds": [
+        "RAN3:DOC-97bis-R3-173509-b618:R3-173509"
+      ],
+      "codes": [
+        "rejected"
+      ]
+    }
+  },
+  {
+    "prefix": "R3-17",
+    "insufficient": {
+      "document": "R3-171389",
+      "spec": "36.424",
+      "cr": "0024",
+      "decisionIds": [
+        "RAN3:DOC-95bis-R3-171389-b413:R3-171389"
+      ],
+      "codes": [
+        "agreed"
+      ]
+    },
+    "none": {
+      "document": "R3-173792",
+      "spec": "36.413",
+      "cr": "1542",
+      "decisionIds": [
+        "RAN3:DOC-97bis-R3-173792-b686:R3-173792"
+      ],
+      "codes": [
+        "not_pursued"
+      ]
+    }
+  },
+  {
+    "prefix": "R3-17",
+    "insufficient": {
+      "document": "R3-171525",
+      "spec": "36.413",
+      "cr": "1508",
+      "decisionIds": [
+        "RAN3:DOC-96-R3-171525-b355:R3-171525"
+      ],
+      "codes": [
+        "agreed"
+      ]
+    },
+    "none": {
+      "document": "R3-171198",
+      "spec": "36.423",
+      "cr": "1030",
+      "decisionIds": [
+        "RAN3:DOC-95bis-R3-171198-b2556:R3-171198"
+      ],
+      "codes": [
+        "not_treated"
+      ]
+    }
+  },
+  {
+    "prefix": "R3-17",
+    "insufficient": {
+      "document": "R3-171526",
+      "spec": "36.413",
+      "cr": "1509",
+      "decisionIds": [
+        "RAN3:DOC-96-R3-171526-b360:R3-171526"
+      ],
+      "codes": [
+        "agreed"
+      ]
+    },
+    "none": {
+      "document": "R3-173516",
+      "spec": "36.455",
+      "cr": "0079",
+      "decisionIds": [
+        "RAN3:DOC-97bis-R3-173516-b5177:R3-173516"
+      ],
+      "codes": [
+        "withdrawn"
+      ]
+    }
+  },
+  {
+    "prefix": "R3-17",
+    "insufficient": {
+      "document": "R3-171563",
+      "spec": "36.414",
+      "cr": "0018",
+      "decisionIds": [
+        "RAN3:DOC-96-R3-171563-b3189:R3-171563"
+      ],
+      "codes": [
+        "agreed"
+      ]
+    },
+    "none": {
+      "document": "R3-173987",
+      "spec": "36.413",
+      "cr": "1544",
+      "decisionIds": [
+        "RAN3:DOC-97bis-R3-173987-b5278:R3-173987"
+      ],
+      "codes": [
+        "withdrawn"
+      ]
+    }
+  },
+  {
+    "prefix": "R3-17",
+    "insufficient": {
+      "document": "R3-171675",
+      "spec": "36.424",
+      "cr": "0026",
+      "decisionIds": [
+        "RAN3:DOC-96-R3-171675-b3191:R3-171675"
+      ],
+      "codes": [
+        "agreed"
+      ]
+    },
+    "none": {
+      "document": "R3-174056",
+      "spec": "25.423",
+      "cr": "1902",
+      "decisionIds": [
+        "RAN3:DOC-97bis-R3-174056-b5328:R3-174056"
+      ],
+      "codes": [
+        "withdrawn"
+      ]
+    }
+  },
+  {
+    "prefix": "R3-17",
+    "insufficient": {
+      "document": "R3-171678",
+      "spec": "36.413",
+      "cr": "1520",
+      "decisionIds": [
+        "RAN3:DOC-96-R3-171678-b392:R3-171678"
+      ],
+      "codes": [
+        "agreed"
+      ]
+    },
+    "none": {
+      "document": "R3-170578",
+      "spec": "36.413",
+      "cr": "1491",
+      "decisionIds": [
+        "RAN3:DOC-95-R3-170578-b2219:R3-170578"
+      ],
+      "codes": [
+        "not_treated"
+      ]
+    }
+  },
+  {
+    "prefix": "R3-17",
+    "insufficient": {
+      "document": "R3-171911",
+      "spec": "25.423",
+      "cr": "1897",
+      "decisionIds": [
+        "RAN3:DOC-96-R3-171911-b3104:R3-171911"
+      ],
+      "codes": [
+        "agreed"
+      ]
+    },
+    "none": {
+      "document": "R3-174529",
+      "spec": "36.413",
+      "cr": "1549",
+      "decisionIds": [
+        "RAN3:DOC-98-R3-174529-b601:R3-174529"
+      ],
+      "codes": [
+        "not_treated"
+      ]
+    }
+  },
+  {
+    "prefix": "R3-17",
+    "insufficient": {
+      "document": "R3-171913",
+      "spec": "36.463",
+      "cr": "0039",
+      "decisionIds": [
+        "RAN3:DOC-96-R3-171913-b3196:R3-171913"
+      ],
+      "codes": [
+        "agreed"
+      ]
+    },
+    "none": {
+      "document": "R3-173627",
+      "spec": "36.413",
+      "cr": "1538",
+      "decisionIds": [
+        "RAN3:DOC-97bis-R3-173627-b549:R3-173627"
+      ],
+      "codes": [
+        "withdrawn"
+      ]
+    }
+  },
+  {
+    "prefix": "R3-17",
+    "insufficient": {
+      "document": "R3-171947",
+      "spec": "36.423",
+      "cr": "1033",
+      "decisionIds": [
+        "RAN3:DOC-96-R3-171947-b380:R3-171947"
+      ],
+      "codes": [
+        "agreed"
+      ]
+    },
+    "none": {
+      "document": "R3-170462",
+      "spec": "36.423",
+      "cr": "1019",
+      "decisionIds": [
+        "RAN3:DOC-95-R3-170462-b1793:R3-170462"
+      ],
+      "codes": [
+        "not_treated"
+      ]
+    }
+  },
+  {
+    "prefix": "R3-17",
+    "insufficient": {
+      "document": "R3-172024",
+      "spec": "36.413",
+      "cr": "1517",
+      "decisionIds": [
+        "RAN3:DOC-96-R3-172024-b3149:R3-172024"
+      ],
+      "codes": [
+        "agreed"
+      ]
+    },
+    "none": {
+      "document": "R3-174050",
+      "spec": "36.455",
+      "cr": "0081",
+      "decisionIds": [
+        "RAN3:DOC-97bis-R3-174050-b5191:R3-174050"
+      ],
+      "codes": [
+        "withdrawn"
+      ]
+    }
+  },
+  {
+    "prefix": "R3-17",
+    "insufficient": {
+      "document": "R3-174198",
+      "spec": "36.423",
+      "cr": "1044",
+      "decisionIds": [
+        "RAN3:DOC-97bis-R3-174198-b737:R3-174198"
+      ],
+      "codes": [
+        "agreed"
+      ]
+    },
+    "none": {
+      "document": "R3-171559",
+      "spec": "36.444",
+      "cr": "0078",
+      "decisionIds": [
+        "RAN3:DOC-96-R3-171559-b3161:R3-171559"
+      ],
+      "codes": [
+        "not_treated"
+      ]
+    }
+  },
+  {
+    "prefix": "R4-16",
+    "insufficient": {
+      "document": "R4-160388",
+      "spec": "36.307",
+      "cr": "0649",
+      "decisionIds": [
+        "RAN4:DOC-78-R4-160388-b10050:R4-160388"
+      ],
+      "codes": [
+        "agreed"
+      ]
+    },
+    "none": {
+      "document": "R4-165807",
+      "spec": "36.104",
+      "cr": "0830",
+      "decisionIds": [
+        "RAN4:DOC-80-R4-165807-b3871:R4-165807"
+      ],
+      "codes": [
+        "withdrawn"
+      ]
+    }
+  },
+  {
+    "prefix": "R4-16",
+    "insufficient": {
+      "document": "R4-160389",
+      "spec": "36.307",
+      "cr": "0650",
+      "decisionIds": [
+        "RAN4:DOC-78-R4-160389-b10057:R4-160389"
+      ],
+      "codes": [
+        "agreed"
+      ]
+    },
+    "none": {
+      "document": "R4-1609813",
+      "spec": "36.101",
+      "cr": "4056",
+      "decisionIds": [
+        "RAN4:DOC-81-R4-1609813-b6462:R4-1609813"
+      ],
+      "codes": [
+        "withdrawn"
+      ]
+    }
+  },
+  {
+    "prefix": "R4-16",
+    "insufficient": {
+      "document": "R4-160724",
+      "spec": "36.141",
+      "cr": "0823",
+      "decisionIds": [
+        "RAN4:DOC-78-R4-160724-b1371:R4-160724"
+      ],
+      "codes": [
+        "agreed"
+      ]
+    },
+    "none": {
+      "document": "R4-1610256",
+      "spec": "36.133",
+      "cr": "4323",
+      "decisionIds": [
+        "RAN4:DOC-81-R4-1610256-b2975:R4-1610256"
+      ],
+      "codes": [
+        "withdrawn"
+      ]
+    }
+  },
+  {
+    "prefix": "R4-16",
+    "insufficient": {
+      "document": "R4-160956",
+      "spec": "36.133",
+      "cr": "3348",
+      "decisionIds": [
+        "RAN4:DOC-78-R4-160956-b1676:R4-160956"
+      ],
+      "codes": [
+        "agreed"
+      ]
+    },
+    "none": {
+      "document": "R4-162051",
+      "spec": "36.141",
+      "cr": "0835",
+      "decisionIds": [
+        "RAN4:DOC-78bis-R4-162051-b689:R4-162051"
+      ],
+      "codes": [
+        "withdrawn"
+      ]
+    }
+  },
+  {
+    "prefix": "R4-16",
+    "insufficient": {
+      "document": "R4-161102",
+      "spec": "36.141",
+      "cr": "0829",
+      "decisionIds": [
+        "RAN4:DOC-78-R4-161102-b9649:R4-161102"
+      ],
+      "codes": [
+        "agreed"
+      ]
+    },
+    "none": {
+      "document": "R4-168223",
+      "spec": "36.101",
+      "cr": "3935",
+      "decisionIds": [
+        "RAN4:DOC-80bis-R4-168223-b5225:R4-168223"
+      ],
+      "codes": [
+        "withdrawn"
+      ]
+    }
+  },
+  {
+    "prefix": "R4-16",
+    "insufficient": {
+      "document": "R4-161514",
+      "spec": "36.101",
+      "cr": "3488",
+      "decisionIds": [
+        "RAN4:DOC-78bis-R4-161514-b593:R4-161514"
+      ],
+      "codes": [
+        "agreed"
+      ]
+    },
+    "none": {
+      "document": "R4-1609222",
+      "spec": "36.101",
+      "cr": "3993",
+      "decisionIds": [
+        "RAN4:DOC-81-R4-1609222-b1571:R4-1609222"
+      ],
+      "codes": [
+        "withdrawn"
+      ]
+    }
+  },
+  {
+    "prefix": "R4-16",
+    "insufficient": {
+      "document": "R4-161785",
+      "spec": "36.133",
+      "cr": "3395",
+      "decisionIds": [
+        "RAN4:DOC-78bis-R4-161785-b3513:R4-161785"
+      ],
+      "codes": [
+        "agreed"
+      ]
+    },
+    "none": {
+      "document": "R4-166067",
+      "spec": "36.133",
+      "cr": "3902",
+      "decisionIds": [
+        "RAN4:DOC-80-R4-166067-b9597:R4-166067"
+      ],
+      "codes": [
+        "withdrawn"
+      ]
+    }
+  },
+  {
+    "prefix": "R4-16",
+    "insufficient": {
+      "document": "R4-161842",
+      "spec": "36.133",
+      "cr": "3404",
+      "decisionIds": [
+        "RAN4:DOC-78bis-R4-161842-b777:R4-161842"
+      ],
+      "codes": [
+        "agreed"
+      ]
+    },
+    "none": {
+      "document": "R4-167592",
+      "spec": "36.101",
+      "cr": "3883",
+      "decisionIds": [
+        "RAN4:DOC-80bis-R4-167592-b4926:R4-167592"
+      ],
+      "codes": [
+        "withdrawn"
+      ]
+    }
+  },
+  {
+    "prefix": "R4-16",
+    "insufficient": {
+      "document": "R4-162520",
+      "spec": "36.101",
+      "cr": "3548",
+      "decisionIds": [
+        "RAN4:DOC-78bis-R4-162520-b3654:R4-162520"
+      ],
+      "codes": [
+        "agreed"
+      ]
+    },
+    "none": {
+      "document": "R4-167882",
+      "spec": "36.133",
+      "cr": "4061",
+      "decisionIds": [
+        "RAN4:DOC-80bis-R4-167882-b6038:R4-167882"
+      ],
+      "codes": [
+        "withdrawn"
+      ]
+    }
+  },
+  {
+    "prefix": "R4-16",
+    "insufficient": {
+      "document": "R4-162584",
+      "spec": "36.133",
+      "cr": "3486",
+      "decisionIds": [
+        "RAN4:DOC-78bis-R4-162584-b901:R4-162584"
+      ],
+      "codes": [
+        "agreed"
+      ]
+    },
+    "none": {
+      "document": "R4-168271",
+      "spec": "36.133",
+      "cr": "4120",
+      "decisionIds": [
+        "RAN4:DOC-80bis-R4-168271-b4728:R4-168271"
+      ],
+      "codes": [
+        "withdrawn"
+      ]
+    }
+  },
+  {
+    "prefix": "R4-16",
+    "insufficient": {
+      "document": "R4-163199",
+      "spec": "25.104",
+      "cr": "0742",
+      "decisionIds": [
+        "RAN4:DOC-79-R4-163199-b12862:R4-163199"
+      ],
+      "codes": [
+        "agreed"
+      ]
+    },
+    "none": {
+      "document": "R4-167775",
+      "spec": "36.133",
+      "cr": "4013",
+      "decisionIds": [
+        "RAN4:DOC-80bis-R4-167775-b14958:R4-167775"
+      ],
+      "codes": [
+        "withdrawn"
+      ]
+    }
+  },
+  {
+    "prefix": "R4-16",
+    "insufficient": {
+      "document": "R4-163719",
+      "spec": "36.104",
+      "cr": "0790",
+      "decisionIds": [
+        "RAN4:DOC-79-R4-163719-b12176:R4-163719"
+      ],
+      "codes": [
+        "agreed"
+      ]
+    },
+    "none": {
+      "document": "R4-1609906",
+      "spec": "36.101",
+      "cr": "4077",
+      "decisionIds": [
+        "RAN4:DOC-81-R4-1609906-b3879:R4-1609906"
+      ],
+      "codes": [
+        "withdrawn"
+      ]
+    }
+  },
+  {
+    "prefix": "R4-16",
+    "insufficient": {
+      "document": "R4-163805",
+      "spec": "36.101",
+      "cr": "3587",
+      "decisionIds": [
+        "RAN4:DOC-79-R4-163805-b3298:R4-163805"
+      ],
+      "codes": [
+        "agreed"
+      ]
+    },
+    "none": {
+      "document": "R4-165424",
+      "spec": "36.133",
+      "cr": "3716",
+      "decisionIds": [
+        "RAN4:DOC-80-R4-165424-b5580:R4-165424"
+      ],
+      "codes": [
+        "withdrawn"
+      ]
+    }
+  },
+  {
+    "prefix": "R4-16",
+    "insufficient": {
+      "document": "R4-163826",
+      "spec": "36.101",
+      "cr": "3589",
+      "decisionIds": [
+        "RAN4:DOC-79-R4-163826-b8893:R4-163826"
+      ],
+      "codes": [
+        "agreed"
+      ]
+    },
+    "none": {
+      "document": "R4-167826",
+      "spec": "36.133",
+      "cr": "4037",
+      "decisionIds": [
+        "RAN4:DOC-80bis-R4-167826-b2506:R4-167826"
+      ],
+      "codes": [
+        "withdrawn"
+      ]
+    }
+  },
+  {
+    "prefix": "R4-16",
+    "insufficient": {
+      "document": "R4-167761",
+      "spec": "36.133",
+      "cr": "4006",
+      "decisionIds": [
+        "RAN4:DOC-80bis-R4-167761-b2257:R4-167761"
+      ],
+      "codes": [
+        "agreed"
+      ]
+    },
+    "none": {
+      "document": "R4-1610255",
+      "spec": "36.133",
+      "cr": "4322",
+      "decisionIds": [
+        "RAN4:DOC-81-R4-1610255-b2969:R4-1610255"
+      ],
+      "codes": [
+        "withdrawn"
+      ]
+    }
+  },
+  {
+    "prefix": "R4-16",
+    "insufficient": {
+      "document": "R4-167792",
+      "spec": "36.133",
+      "cr": "4024",
+      "decisionIds": [
+        "RAN4:DOC-80bis-R4-167792-b3951:R4-167792"
+      ],
+      "codes": [
+        "agreed"
+      ]
+    },
+    "none": {
+      "document": "R4-167980",
+      "spec": "36.101",
+      "cr": "3919",
+      "decisionIds": [
+        "RAN4:DOC-80bis-R4-167980-b800:R4-167980"
+      ],
+      "codes": [
+        "withdrawn"
+      ]
+    }
+  },
+  {
+    "prefix": "R4-16",
+    "insufficient": {
+      "document": "R4-167803",
+      "spec": "36.133",
+      "cr": "4028",
+      "decisionIds": [
+        "RAN4:DOC-80bis-R4-167803-b3067:R4-167803"
+      ],
+      "codes": [
+        "agreed"
+      ]
+    },
+    "none": {
+      "document": "R4-1610380",
+      "spec": "36.101",
+      "cr": "4120",
+      "decisionIds": [
+        "RAN4:DOC-81-R4-1610380-b1468:R4-1610380"
+      ],
+      "codes": [
+        "withdrawn"
+      ]
+    }
+  },
+  {
+    "prefix": "R4-16",
+    "insufficient": {
+      "document": "R4-168645",
+      "spec": "36.104",
+      "cr": "0863",
+      "decisionIds": [
+        "RAN4:DOC-80bis-R4-168645-b14157:R4-168645"
+      ],
+      "codes": [
+        "agreed"
+      ]
+    },
+    "none": {
+      "document": "R4-167300",
+      "spec": "36.101",
+      "cr": "3851",
+      "decisionIds": [
+        "RAN4:DOC-80bis-R4-167300-b6406:R4-167300"
+      ],
+      "codes": [
+        "withdrawn"
+      ]
+    }
+  },
+  {
+    "prefix": "R4-16",
+    "insufficient": {
+      "document": "R4-168691",
+      "spec": "36.133",
+      "cr": "4160",
+      "decisionIds": [
+        "RAN4:DOC-80bis-R4-168691-b4757:R4-168691"
+      ],
+      "codes": [
+        "agreed"
+      ]
+    },
+    "none": {
+      "document": "R4-167416",
+      "spec": "36.101",
+      "cr": "3867",
+      "decisionIds": [
+        "RAN4:DOC-80bis-R4-167416-b2295:R4-167416"
+      ],
+      "codes": [
+        "withdrawn"
+      ]
+    }
+  },
+  {
+    "prefix": "R4-16",
+    "insufficient": {
+      "document": "R4-169004",
+      "spec": "36.133",
+      "cr": "4112",
+      "decisionIds": [
+        "RAN4:DOC-80bis-R4-169004-b3817:R4-169004"
+      ],
+      "codes": [
+        "agreed"
+      ]
+    },
+    "none": {
+      "document": "R4-1610271",
+      "spec": "36.133",
+      "cr": "4337",
+      "decisionIds": [
+        "RAN4:DOC-81-R4-1610271-b4085:R4-1610271"
+      ],
+      "codes": [
+        "withdrawn"
+      ]
+    }
+  }
+]

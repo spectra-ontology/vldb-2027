@@ -21,6 +21,10 @@ Seven main family labels include an empty-gold variant of pack lookup. The three
 
 The [family answer contract](benchmark/ANSWER_CONTRACT.md) defines each family's record universe, identity, eligibility, clause and ordering rules. Its executable checker compares all 964 main/extension gold sets in both record directions and exercises meaning-changing boundary cases. The [historical task-exposure audit](benchmark/task_exposure/README.md) records the actual instructions supplied to the original solvers.
 
+## Reading an empty answer
+
+For a pack lookup, return an empty set when the snapshot contains at least one verified whole-document decision, all such decisions are non-approving, and neither the pack records nor the secretariat list names a pack for this document or another document with the same specification and CR number. The 86 empty answers use this rule. The separate three-way task also allows an explicit insufficient-evidence answer. Its [matched pairs](abstention/diagnostics/README.md) show how two documents from the same working group and year can require different answers. Historical packets retain their original wording.
+
 ## Main-workload structure and answer contract
 
 The 667 main items use 667 distinct working-group/anchor pairs. Of the 581 answerable items, 411 return one row. Row count measures output size; the inventory separately records the actual directed revision path when `--check-snapshot-contract` is selected.

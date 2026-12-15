@@ -1,6 +1,18 @@
 {
   "settings": 48,
   "assignments": 48000,
+  "repetitions": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J"
+  ],
   "contrasts": [
     {
       "platform": "Claude",
@@ -22,6 +34,29 @@
       "change": {
         "exact": 235,
         "exactAllTen": 35
+      },
+      "byGroup": {
+        "all": {
+          "pairs": 500,
+          "schema_only": 255,
+          "schema_domains": 490,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "decisionRequired": {
+          "pairs": 400,
+          "schema_only": 155,
+          "schema_domains": 390,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "packLookups": {
+          "pairs": 100,
+          "schema_only": 100,
+          "schema_domains": 100,
+          "missingSchema": 0,
+          "missingValues": 0
+        }
       }
     },
     {
@@ -44,6 +79,29 @@
       "change": {
         "exact": 400,
         "exactAllTen": 40
+      },
+      "byGroup": {
+        "all": {
+          "pairs": 500,
+          "schema_only": 100,
+          "schema_domains": 500,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "decisionRequired": {
+          "pairs": 400,
+          "schema_only": 0,
+          "schema_domains": 400,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "packLookups": {
+          "pairs": 100,
+          "schema_only": 100,
+          "schema_domains": 100,
+          "missingSchema": 0,
+          "missingValues": 0
+        }
       }
     },
     {
@@ -66,6 +124,29 @@
       "change": {
         "exact": 240,
         "exactAllTen": 35
+      },
+      "byGroup": {
+        "all": {
+          "pairs": 500,
+          "schema_only": 245,
+          "schema_domains": 485,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "decisionRequired": {
+          "pairs": 400,
+          "schema_only": 145,
+          "schema_domains": 385,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "packLookups": {
+          "pairs": 100,
+          "schema_only": 100,
+          "schema_domains": 100,
+          "missingSchema": 0,
+          "missingValues": 0
+        }
       }
     },
     {
@@ -88,6 +169,29 @@
       "change": {
         "exact": 400,
         "exactAllTen": 40
+      },
+      "byGroup": {
+        "all": {
+          "pairs": 500,
+          "schema_only": 100,
+          "schema_domains": 500,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "decisionRequired": {
+          "pairs": 400,
+          "schema_only": 0,
+          "schema_domains": 400,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "packLookups": {
+          "pairs": 100,
+          "schema_only": 100,
+          "schema_domains": 100,
+          "missingSchema": 0,
+          "missingValues": 0
+        }
       }
     },
     {
@@ -110,6 +214,29 @@
       "change": {
         "exact": 305,
         "exactAllTen": -10
+      },
+      "byGroup": {
+        "all": {
+          "pairs": 500,
+          "schema_only": 135,
+          "schema_domains": 440,
+          "missingSchema": 0,
+          "missingValues": 50
+        },
+        "decisionRequired": {
+          "pairs": 400,
+          "schema_only": 35,
+          "schema_domains": 350,
+          "missingSchema": 0,
+          "missingValues": 40
+        },
+        "packLookups": {
+          "pairs": 100,
+          "schema_only": 100,
+          "schema_domains": 90,
+          "missingSchema": 0,
+          "missingValues": 10
+        }
       }
     },
     {
@@ -132,6 +259,29 @@
       "change": {
         "exact": 147,
         "exactAllTen": 0
+      },
+      "byGroup": {
+        "all": {
+          "pairs": 500,
+          "schema_only": 80,
+          "schema_domains": 227,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "decisionRequired": {
+          "pairs": 400,
+          "schema_only": 0,
+          "schema_domains": 162,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "packLookups": {
+          "pairs": 100,
+          "schema_only": 80,
+          "schema_domains": 65,
+          "missingSchema": 0,
+          "missingValues": 0
+        }
       }
     },
     {
@@ -154,6 +304,29 @@
       "change": {
         "exact": 326,
         "exactAllTen": 0
+      },
+      "byGroup": {
+        "all": {
+          "pairs": 500,
+          "schema_only": 123,
+          "schema_domains": 449,
+          "missingSchema": 50,
+          "missingValues": 50
+        },
+        "decisionRequired": {
+          "pairs": 400,
+          "schema_only": 33,
+          "schema_domains": 359,
+          "missingSchema": 40,
+          "missingValues": 40
+        },
+        "packLookups": {
+          "pairs": 100,
+          "schema_only": 90,
+          "schema_domains": 90,
+          "missingSchema": 10,
+          "missingValues": 10
+        }
       }
     },
     {
@@ -176,6 +349,29 @@
       "change": {
         "exact": 326,
         "exactAllTen": 7
+      },
+      "byGroup": {
+        "all": {
+          "pairs": 500,
+          "schema_only": 100,
+          "schema_domains": 426,
+          "missingSchema": 50,
+          "missingValues": 0
+        },
+        "decisionRequired": {
+          "pairs": 400,
+          "schema_only": 40,
+          "schema_domains": 336,
+          "missingSchema": 40,
+          "missingValues": 0
+        },
+        "packLookups": {
+          "pairs": 100,
+          "schema_only": 60,
+          "schema_domains": 90,
+          "missingSchema": 10,
+          "missingValues": 0
+        }
       }
     },
     {
@@ -198,6 +394,29 @@
       "change": {
         "exact": 350,
         "exactAllTen": 33
+      },
+      "byGroup": {
+        "all": {
+          "pairs": 500,
+          "schema_only": 138,
+          "schema_domains": 488,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "decisionRequired": {
+          "pairs": 400,
+          "schema_only": 38,
+          "schema_domains": 388,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "packLookups": {
+          "pairs": 100,
+          "schema_only": 100,
+          "schema_domains": 100,
+          "missingSchema": 0,
+          "missingValues": 0
+        }
       }
     },
     {
@@ -220,6 +439,29 @@
       "change": {
         "exact": 244,
         "exactAllTen": 17
+      },
+      "byGroup": {
+        "all": {
+          "pairs": 500,
+          "schema_only": 195,
+          "schema_domains": 439,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "decisionRequired": {
+          "pairs": 400,
+          "schema_only": 103,
+          "schema_domains": 339,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "packLookups": {
+          "pairs": 100,
+          "schema_only": 92,
+          "schema_domains": 100,
+          "missingSchema": 0,
+          "missingValues": 0
+        }
       }
     },
     {
@@ -242,6 +484,29 @@
       "change": {
         "exact": 294,
         "exactAllTen": 33
+      },
+      "byGroup": {
+        "all": {
+          "pairs": 500,
+          "schema_only": 177,
+          "schema_domains": 471,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "decisionRequired": {
+          "pairs": 400,
+          "schema_only": 77,
+          "schema_domains": 371,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "packLookups": {
+          "pairs": 100,
+          "schema_only": 100,
+          "schema_domains": 100,
+          "missingSchema": 0,
+          "missingValues": 0
+        }
       }
     },
     {
@@ -264,6 +529,29 @@
       "change": {
         "exact": 287,
         "exactAllTen": 9
+      },
+      "byGroup": {
+        "all": {
+          "pairs": 500,
+          "schema_only": 135,
+          "schema_domains": 422,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "decisionRequired": {
+          "pairs": 400,
+          "schema_only": 47,
+          "schema_domains": 326,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "packLookups": {
+          "pairs": 100,
+          "schema_only": 88,
+          "schema_domains": 96,
+          "missingSchema": 0,
+          "missingValues": 0
+        }
       }
     },
     {
@@ -286,6 +574,29 @@
       "change": {
         "exact": 363,
         "exactAllTen": 40
+      },
+      "byGroup": {
+        "all": {
+          "pairs": 500,
+          "schema_only": 137,
+          "schema_domains": 500,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "decisionRequired": {
+          "pairs": 400,
+          "schema_only": 37,
+          "schema_domains": 400,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "packLookups": {
+          "pairs": 100,
+          "schema_only": 100,
+          "schema_domains": 100,
+          "missingSchema": 0,
+          "missingValues": 0
+        }
       }
     },
     {
@@ -308,6 +619,29 @@
       "change": {
         "exact": 360,
         "exactAllTen": 40
+      },
+      "byGroup": {
+        "all": {
+          "pairs": 500,
+          "schema_only": 140,
+          "schema_domains": 500,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "decisionRequired": {
+          "pairs": 400,
+          "schema_only": 40,
+          "schema_domains": 400,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "packLookups": {
+          "pairs": 100,
+          "schema_only": 100,
+          "schema_domains": 100,
+          "missingSchema": 0,
+          "missingValues": 0
+        }
       }
     },
     {
@@ -330,6 +664,29 @@
       "change": {
         "exact": 360,
         "exactAllTen": 40
+      },
+      "byGroup": {
+        "all": {
+          "pairs": 500,
+          "schema_only": 140,
+          "schema_domains": 500,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "decisionRequired": {
+          "pairs": 400,
+          "schema_only": 40,
+          "schema_domains": 400,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "packLookups": {
+          "pairs": 100,
+          "schema_only": 100,
+          "schema_domains": 100,
+          "missingSchema": 0,
+          "missingValues": 0
+        }
       }
     },
     {
@@ -352,6 +709,29 @@
       "change": {
         "exact": 400,
         "exactAllTen": 40
+      },
+      "byGroup": {
+        "all": {
+          "pairs": 500,
+          "schema_only": 100,
+          "schema_domains": 500,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "decisionRequired": {
+          "pairs": 400,
+          "schema_only": 0,
+          "schema_domains": 400,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "packLookups": {
+          "pairs": 100,
+          "schema_only": 100,
+          "schema_domains": 100,
+          "missingSchema": 0,
+          "missingValues": 0
+        }
       }
     },
     {
@@ -374,6 +754,29 @@
       "change": {
         "exact": 262,
         "exactAllTen": 3
+      },
+      "byGroup": {
+        "all": {
+          "pairs": 500,
+          "schema_only": 95,
+          "schema_domains": 357,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "decisionRequired": {
+          "pairs": 400,
+          "schema_only": 0,
+          "schema_domains": 262,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "packLookups": {
+          "pairs": 100,
+          "schema_only": 95,
+          "schema_domains": 95,
+          "missingSchema": 0,
+          "missingValues": 0
+        }
       }
     },
     {
@@ -396,6 +799,29 @@
       "change": {
         "exact": 256,
         "exactAllTen": 5
+      },
+      "byGroup": {
+        "all": {
+          "pairs": 500,
+          "schema_only": 55,
+          "schema_domains": 311,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "decisionRequired": {
+          "pairs": 400,
+          "schema_only": 0,
+          "schema_domains": 216,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "packLookups": {
+          "pairs": 100,
+          "schema_only": 55,
+          "schema_domains": 95,
+          "missingSchema": 0,
+          "missingValues": 0
+        }
       }
     },
     {
@@ -406,18 +832,41 @@
       "conditions": {
         "schema_only": {
           "assigned": 500,
-          "exact": 34,
+          "exact": 50,
           "exactAllTen": 0
         },
         "schema_domains": {
           "assigned": 500,
-          "exact": 176,
+          "exact": 119,
           "exactAllTen": 0
         }
       },
       "change": {
-        "exact": 142,
+        "exact": 69,
         "exactAllTen": 0
+      },
+      "byGroup": {
+        "all": {
+          "pairs": 500,
+          "schema_only": 50,
+          "schema_domains": 119,
+          "missingSchema": 200,
+          "missingValues": 200
+        },
+        "decisionRequired": {
+          "pairs": 400,
+          "schema_only": 0,
+          "schema_domains": 79,
+          "missingSchema": 160,
+          "missingValues": 160
+        },
+        "packLookups": {
+          "pairs": 100,
+          "schema_only": 50,
+          "schema_domains": 40,
+          "missingSchema": 40,
+          "missingValues": 40
+        }
       }
     },
     {
@@ -440,6 +889,29 @@
       "change": {
         "exact": 179,
         "exactAllTen": 0
+      },
+      "byGroup": {
+        "all": {
+          "pairs": 500,
+          "schema_only": 45,
+          "schema_domains": 224,
+          "missingSchema": 50,
+          "missingValues": 100
+        },
+        "decisionRequired": {
+          "pairs": 400,
+          "schema_only": 0,
+          "schema_domains": 159,
+          "missingSchema": 40,
+          "missingValues": 80
+        },
+        "packLookups": {
+          "pairs": 100,
+          "schema_only": 45,
+          "schema_domains": 65,
+          "missingSchema": 10,
+          "missingValues": 20
+        }
       }
     },
     {
@@ -462,6 +934,29 @@
       "change": {
         "exact": 6,
         "exactAllTen": 0
+      },
+      "byGroup": {
+        "all": {
+          "pairs": 500,
+          "schema_only": 60,
+          "schema_domains": 66,
+          "missingSchema": 100,
+          "missingValues": 200
+        },
+        "decisionRequired": {
+          "pairs": 400,
+          "schema_only": 15,
+          "schema_domains": 36,
+          "missingSchema": 80,
+          "missingValues": 160
+        },
+        "packLookups": {
+          "pairs": 100,
+          "schema_only": 45,
+          "schema_domains": 30,
+          "missingSchema": 20,
+          "missingValues": 40
+        }
       }
     },
     {
@@ -484,6 +979,29 @@
       "change": {
         "exact": 98,
         "exactAllTen": 0
+      },
+      "byGroup": {
+        "all": {
+          "pairs": 500,
+          "schema_only": 25,
+          "schema_domains": 123,
+          "missingSchema": 50,
+          "missingValues": 200
+        },
+        "decisionRequired": {
+          "pairs": 400,
+          "schema_only": 0,
+          "schema_domains": 81,
+          "missingSchema": 40,
+          "missingValues": 160
+        },
+        "packLookups": {
+          "pairs": 100,
+          "schema_only": 25,
+          "schema_domains": 42,
+          "missingSchema": 10,
+          "missingValues": 40
+        }
       }
     },
     {
@@ -506,6 +1024,29 @@
       "change": {
         "exact": 380,
         "exactAllTen": 30
+      },
+      "byGroup": {
+        "all": {
+          "pairs": 500,
+          "schema_only": 100,
+          "schema_domains": 480,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "decisionRequired": {
+          "pairs": 400,
+          "schema_only": 0,
+          "schema_domains": 380,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "packLookups": {
+          "pairs": 100,
+          "schema_only": 100,
+          "schema_domains": 100,
+          "missingSchema": 0,
+          "missingValues": 0
+        }
       }
     },
     {
@@ -528,6 +1069,29 @@
       "change": {
         "exact": 400,
         "exactAllTen": 40
+      },
+      "byGroup": {
+        "all": {
+          "pairs": 500,
+          "schema_only": 100,
+          "schema_domains": 500,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "decisionRequired": {
+          "pairs": 400,
+          "schema_only": 0,
+          "schema_domains": 400,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "packLookups": {
+          "pairs": 100,
+          "schema_only": 100,
+          "schema_domains": 100,
+          "missingSchema": 0,
+          "missingValues": 0
+        }
       }
     },
     {
@@ -550,6 +1114,29 @@
       "change": {
         "exact": 381,
         "exactAllTen": 30
+      },
+      "byGroup": {
+        "all": {
+          "pairs": 500,
+          "schema_only": 100,
+          "schema_domains": 481,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "decisionRequired": {
+          "pairs": 400,
+          "schema_only": 0,
+          "schema_domains": 381,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "packLookups": {
+          "pairs": 100,
+          "schema_only": 100,
+          "schema_domains": 100,
+          "missingSchema": 0,
+          "missingValues": 0
+        }
       }
     },
     {
@@ -572,6 +1159,29 @@
       "change": {
         "exact": 400,
         "exactAllTen": 40
+      },
+      "byGroup": {
+        "all": {
+          "pairs": 500,
+          "schema_only": 100,
+          "schema_domains": 500,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "decisionRequired": {
+          "pairs": 400,
+          "schema_only": 0,
+          "schema_domains": 400,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "packLookups": {
+          "pairs": 100,
+          "schema_only": 100,
+          "schema_domains": 100,
+          "missingSchema": 0,
+          "missingValues": 0
+        }
       }
     },
     {
@@ -594,6 +1204,29 @@
       "change": {
         "exact": 380,
         "exactAllTen": 30
+      },
+      "byGroup": {
+        "all": {
+          "pairs": 500,
+          "schema_only": 100,
+          "schema_domains": 480,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "decisionRequired": {
+          "pairs": 400,
+          "schema_only": 0,
+          "schema_domains": 380,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "packLookups": {
+          "pairs": 100,
+          "schema_only": 100,
+          "schema_domains": 100,
+          "missingSchema": 0,
+          "missingValues": 0
+        }
       }
     },
     {
@@ -616,6 +1249,29 @@
       "change": {
         "exact": 400,
         "exactAllTen": 40
+      },
+      "byGroup": {
+        "all": {
+          "pairs": 500,
+          "schema_only": 100,
+          "schema_domains": 500,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "decisionRequired": {
+          "pairs": 400,
+          "schema_only": 0,
+          "schema_domains": 400,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "packLookups": {
+          "pairs": 100,
+          "schema_only": 100,
+          "schema_domains": 100,
+          "missingSchema": 0,
+          "missingValues": 0
+        }
       }
     },
     {
@@ -638,6 +1294,29 @@
       "change": {
         "exact": 400,
         "exactAllTen": 40
+      },
+      "byGroup": {
+        "all": {
+          "pairs": 500,
+          "schema_only": 100,
+          "schema_domains": 500,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "decisionRequired": {
+          "pairs": 400,
+          "schema_only": 0,
+          "schema_domains": 400,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "packLookups": {
+          "pairs": 100,
+          "schema_only": 100,
+          "schema_domains": 100,
+          "missingSchema": 0,
+          "missingValues": 0
+        }
       }
     },
     {
@@ -660,6 +1339,29 @@
       "change": {
         "exact": 400,
         "exactAllTen": 40
+      },
+      "byGroup": {
+        "all": {
+          "pairs": 500,
+          "schema_only": 100,
+          "schema_domains": 500,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "decisionRequired": {
+          "pairs": 400,
+          "schema_only": 0,
+          "schema_domains": 400,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "packLookups": {
+          "pairs": 100,
+          "schema_only": 100,
+          "schema_domains": 100,
+          "missingSchema": 0,
+          "missingValues": 0
+        }
       }
     },
     {
@@ -682,6 +1384,29 @@
       "change": {
         "exact": 400,
         "exactAllTen": 40
+      },
+      "byGroup": {
+        "all": {
+          "pairs": 500,
+          "schema_only": 100,
+          "schema_domains": 500,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "decisionRequired": {
+          "pairs": 400,
+          "schema_only": 0,
+          "schema_domains": 400,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "packLookups": {
+          "pairs": 100,
+          "schema_only": 100,
+          "schema_domains": 100,
+          "missingSchema": 0,
+          "missingValues": 0
+        }
       }
     },
     {
@@ -704,6 +1429,29 @@
       "change": {
         "exact": 396,
         "exactAllTen": 39
+      },
+      "byGroup": {
+        "all": {
+          "pairs": 500,
+          "schema_only": 100,
+          "schema_domains": 496,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "decisionRequired": {
+          "pairs": 400,
+          "schema_only": 0,
+          "schema_domains": 396,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "packLookups": {
+          "pairs": 100,
+          "schema_only": 100,
+          "schema_domains": 100,
+          "missingSchema": 0,
+          "missingValues": 0
+        }
       }
     },
     {
@@ -726,6 +1474,29 @@
       "change": {
         "exact": 395,
         "exactAllTen": 35
+      },
+      "byGroup": {
+        "all": {
+          "pairs": 500,
+          "schema_only": 100,
+          "schema_domains": 495,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "decisionRequired": {
+          "pairs": 400,
+          "schema_only": 0,
+          "schema_domains": 395,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "packLookups": {
+          "pairs": 100,
+          "schema_only": 100,
+          "schema_domains": 100,
+          "missingSchema": 0,
+          "missingValues": 0
+        }
       }
     },
     {
@@ -748,6 +1519,29 @@
       "change": {
         "exact": 400,
         "exactAllTen": 40
+      },
+      "byGroup": {
+        "all": {
+          "pairs": 500,
+          "schema_only": 100,
+          "schema_domains": 500,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "decisionRequired": {
+          "pairs": 400,
+          "schema_only": 0,
+          "schema_domains": 400,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "packLookups": {
+          "pairs": 100,
+          "schema_only": 100,
+          "schema_domains": 100,
+          "missingSchema": 0,
+          "missingValues": 0
+        }
       }
     },
     {
@@ -770,6 +1564,29 @@
       "change": {
         "exact": 379,
         "exactAllTen": 29
+      },
+      "byGroup": {
+        "all": {
+          "pairs": 500,
+          "schema_only": 100,
+          "schema_domains": 479,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "decisionRequired": {
+          "pairs": 400,
+          "schema_only": 0,
+          "schema_domains": 379,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "packLookups": {
+          "pairs": 100,
+          "schema_only": 100,
+          "schema_domains": 100,
+          "missingSchema": 0,
+          "missingValues": 0
+        }
       }
     },
     {
@@ -792,6 +1609,29 @@
       "change": {
         "exact": 400,
         "exactAllTen": 40
+      },
+      "byGroup": {
+        "all": {
+          "pairs": 500,
+          "schema_only": 100,
+          "schema_domains": 500,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "decisionRequired": {
+          "pairs": 400,
+          "schema_only": 0,
+          "schema_domains": 400,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "packLookups": {
+          "pairs": 100,
+          "schema_only": 100,
+          "schema_domains": 100,
+          "missingSchema": 0,
+          "missingValues": 0
+        }
       }
     },
     {
@@ -814,6 +1654,29 @@
       "change": {
         "exact": 305,
         "exactAllTen": 7
+      },
+      "byGroup": {
+        "all": {
+          "pairs": 500,
+          "schema_only": 100,
+          "schema_domains": 405,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "decisionRequired": {
+          "pairs": 400,
+          "schema_only": 0,
+          "schema_domains": 305,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "packLookups": {
+          "pairs": 100,
+          "schema_only": 100,
+          "schema_domains": 100,
+          "missingSchema": 0,
+          "missingValues": 0
+        }
       }
     },
     {
@@ -836,6 +1699,29 @@
       "change": {
         "exact": 397,
         "exactAllTen": 37
+      },
+      "byGroup": {
+        "all": {
+          "pairs": 500,
+          "schema_only": 100,
+          "schema_domains": 497,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "decisionRequired": {
+          "pairs": 400,
+          "schema_only": 0,
+          "schema_domains": 397,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "packLookups": {
+          "pairs": 100,
+          "schema_only": 100,
+          "schema_domains": 100,
+          "missingSchema": 0,
+          "missingValues": 0
+        }
       }
     },
     {
@@ -858,6 +1744,29 @@
       "change": {
         "exact": 380,
         "exactAllTen": 25
+      },
+      "byGroup": {
+        "all": {
+          "pairs": 500,
+          "schema_only": 100,
+          "schema_domains": 480,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "decisionRequired": {
+          "pairs": 400,
+          "schema_only": 0,
+          "schema_domains": 380,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "packLookups": {
+          "pairs": 100,
+          "schema_only": 100,
+          "schema_domains": 100,
+          "missingSchema": 0,
+          "missingValues": 0
+        }
       }
     },
     {
@@ -880,6 +1789,29 @@
       "change": {
         "exact": 400,
         "exactAllTen": 40
+      },
+      "byGroup": {
+        "all": {
+          "pairs": 500,
+          "schema_only": 100,
+          "schema_domains": 500,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "decisionRequired": {
+          "pairs": 400,
+          "schema_only": 0,
+          "schema_domains": 400,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "packLookups": {
+          "pairs": 100,
+          "schema_only": 100,
+          "schema_domains": 100,
+          "missingSchema": 0,
+          "missingValues": 0
+        }
       }
     },
     {
@@ -902,6 +1834,29 @@
       "change": {
         "exact": 155,
         "exactAllTen": 35
+      },
+      "byGroup": {
+        "all": {
+          "pairs": 500,
+          "schema_only": 340,
+          "schema_domains": 495,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "decisionRequired": {
+          "pairs": 400,
+          "schema_only": 240,
+          "schema_domains": 395,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "packLookups": {
+          "pairs": 100,
+          "schema_only": 100,
+          "schema_domains": 100,
+          "missingSchema": 0,
+          "missingValues": 0
+        }
       }
     },
     {
@@ -924,6 +1879,29 @@
       "change": {
         "exact": 120,
         "exactAllTen": 40
+      },
+      "byGroup": {
+        "all": {
+          "pairs": 500,
+          "schema_only": 380,
+          "schema_domains": 500,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "decisionRequired": {
+          "pairs": 400,
+          "schema_only": 280,
+          "schema_domains": 400,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "packLookups": {
+          "pairs": 100,
+          "schema_only": 100,
+          "schema_domains": 100,
+          "missingSchema": 0,
+          "missingValues": 0
+        }
       }
     },
     {
@@ -946,6 +1924,29 @@
       "change": {
         "exact": 400,
         "exactAllTen": 40
+      },
+      "byGroup": {
+        "all": {
+          "pairs": 500,
+          "schema_only": 100,
+          "schema_domains": 500,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "decisionRequired": {
+          "pairs": 400,
+          "schema_only": 0,
+          "schema_domains": 400,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "packLookups": {
+          "pairs": 100,
+          "schema_only": 100,
+          "schema_domains": 100,
+          "missingSchema": 0,
+          "missingValues": 0
+        }
       }
     },
     {
@@ -968,6 +1969,29 @@
       "change": {
         "exact": 357,
         "exactAllTen": 0
+      },
+      "byGroup": {
+        "all": {
+          "pairs": 500,
+          "schema_only": 98,
+          "schema_domains": 455,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "decisionRequired": {
+          "pairs": 400,
+          "schema_only": 18,
+          "schema_domains": 360,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "packLookups": {
+          "pairs": 100,
+          "schema_only": 80,
+          "schema_domains": 95,
+          "missingSchema": 0,
+          "missingValues": 0
+        }
       }
     },
     {
@@ -990,6 +2014,29 @@
       "change": {
         "exact": 245,
         "exactAllTen": 35
+      },
+      "byGroup": {
+        "all": {
+          "pairs": 500,
+          "schema_only": 210,
+          "schema_domains": 455,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "decisionRequired": {
+          "pairs": 400,
+          "schema_only": 110,
+          "schema_domains": 355,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "packLookups": {
+          "pairs": 100,
+          "schema_only": 100,
+          "schema_domains": 100,
+          "missingSchema": 0,
+          "missingValues": 0
+        }
       }
     },
     {
@@ -1012,6 +2059,29 @@
       "change": {
         "exact": 384,
         "exactAllTen": 39
+      },
+      "byGroup": {
+        "all": {
+          "pairs": 500,
+          "schema_only": 111,
+          "schema_domains": 495,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "decisionRequired": {
+          "pairs": 400,
+          "schema_only": 19,
+          "schema_domains": 395,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "packLookups": {
+          "pairs": 100,
+          "schema_only": 92,
+          "schema_domains": 100,
+          "missingSchema": 0,
+          "missingValues": 0
+        }
       }
     },
     {
@@ -1034,6 +2104,29 @@
       "change": {
         "exact": 320,
         "exactAllTen": 40
+      },
+      "byGroup": {
+        "all": {
+          "pairs": 500,
+          "schema_only": 180,
+          "schema_domains": 500,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "decisionRequired": {
+          "pairs": 400,
+          "schema_only": 80,
+          "schema_domains": 400,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "packLookups": {
+          "pairs": 100,
+          "schema_only": 100,
+          "schema_domains": 100,
+          "missingSchema": 0,
+          "missingValues": 0
+        }
       }
     },
     {
@@ -1056,6 +2149,29 @@
       "change": {
         "exact": 400,
         "exactAllTen": 40
+      },
+      "byGroup": {
+        "all": {
+          "pairs": 500,
+          "schema_only": 100,
+          "schema_domains": 500,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "decisionRequired": {
+          "pairs": 400,
+          "schema_only": 0,
+          "schema_domains": 400,
+          "missingSchema": 0,
+          "missingValues": 0
+        },
+        "packLookups": {
+          "pairs": 100,
+          "schema_only": 100,
+          "schema_domains": 100,
+          "missingSchema": 0,
+          "missingValues": 0
+        }
       }
     }
   ],
@@ -1068,37 +2184,37 @@
     "clause_neighbours": {
       "assignedPerInput": 2400,
       "schema_only": 195,
-      "schema_domains": 2095
+      "schema_domains": 2098
     },
     "disposition_pack": {
       "assignedPerInput": 2400,
       "schema_only": 203,
-      "schema_domains": 2127
+      "schema_domains": 2122
     },
     "first_change": {
       "assignedPerInput": 2400,
       "schema_only": 192,
-      "schema_domains": 2095
+      "schema_domains": 2088
     },
     "full_chain": {
       "assignedPerInput": 2400,
       "schema_only": 200,
-      "schema_domains": 2104
+      "schema_domains": 2094
     },
     "pack_lookup": {
       "assignedPerInput": 2400,
-      "schema_only": 2085,
-      "schema_domains": 2218
+      "schema_only": 2096,
+      "schema_domains": 2208
     },
     "pack_lookup_empty": {
       "assignedPerInput": 2400,
-      "schema_only": 2296,
-      "schema_domains": 2300
+      "schema_only": 2301,
+      "schema_domains": 2285
     },
     "pack_origin": {
       "assignedPerInput": 2400,
       "schema_only": 209,
-      "schema_domains": 2219
+      "schema_domains": 2211
     },
     "previous_pack": {
       "assignedPerInput": 2400,
@@ -1108,17 +2224,182 @@
     "revision_chain": {
       "assignedPerInput": 2400,
       "schema_only": 171,
-      "schema_domains": 2089
+      "schema_domains": 2084
     },
     "both_pack_lookup_families": {
       "assignedPerInput": 4800,
-      "schema_only": 4381,
-      "schema_domains": 4518
+      "schema_only": 4397,
+      "schema_domains": 4493
     },
     "other_eight_families": {
       "assignedPerInput": 19200,
       "schema_only": 1552,
-      "schema_domains": 16769
+      "schema_domains": 16737
+    }
+  },
+  "byGroup": {
+    "all": {
+      "pairs": 24000,
+      "schema_only": 5949,
+      "schema_domains": 21230,
+      "missingSchema": 500,
+      "missingValues": 800,
+      "gain": 15281,
+      "minGain": 6,
+      "maxGain": 400,
+      "increased": 48,
+      "unchanged": 0,
+      "decreased": 0,
+      "zeroWithSchema": 0,
+      "perfectWithSchema": 0,
+      "perfectWithValues": 19,
+      "perfectWithBoth": 0
+    },
+    "decisionRequired": {
+      "pairs": 19200,
+      "schema_only": 1552,
+      "schema_domains": 16737,
+      "missingSchema": 400,
+      "missingValues": 640,
+      "gain": 15185,
+      "minGain": 21,
+      "maxGain": 400,
+      "increased": 48,
+      "unchanged": 0,
+      "decreased": 0,
+      "zeroWithSchema": 29,
+      "perfectWithSchema": 0,
+      "perfectWithValues": 19,
+      "perfectWithBoth": 0
+    },
+    "packLookups": {
+      "pairs": 4800,
+      "schema_only": 4397,
+      "schema_domains": 4493,
+      "missingSchema": 100,
+      "missingValues": 160,
+      "gain": 96,
+      "minGain": -15,
+      "maxGain": 40,
+      "increased": 8,
+      "unchanged": 36,
+      "decreased": 4,
+      "zeroWithSchema": 0,
+      "perfectWithSchema": 35,
+      "perfectWithValues": 36,
+      "perfectWithBoth": 34
+    }
+  },
+  "sensitivity": {
+    "bothSubmitted": {
+      "all": {
+        "pairs": 22900,
+        "schema_only": 5834,
+        "schema_domains": 21050,
+        "missingSchema": 0,
+        "missingValues": 0,
+        "gain": 15216,
+        "minGain": 31,
+        "maxGain": 400,
+        "increased": 48,
+        "unchanged": 0,
+        "decreased": 0,
+        "zeroWithSchema": 0,
+        "perfectWithSchema": 0,
+        "perfectWithValues": 19,
+        "perfectWithBoth": 0
+      },
+      "decisionRequired": {
+        "pairs": 18320,
+        "schema_only": 1502,
+        "schema_domains": 16607,
+        "missingSchema": 0,
+        "missingValues": 0,
+        "gain": 15105,
+        "minGain": 36,
+        "maxGain": 400,
+        "increased": 48,
+        "unchanged": 0,
+        "decreased": 0,
+        "zeroWithSchema": 31,
+        "perfectWithSchema": 0,
+        "perfectWithValues": 19,
+        "perfectWithBoth": 0
+      },
+      "packLookups": {
+        "pairs": 4580,
+        "schema_only": 4332,
+        "schema_domains": 4443,
+        "missingSchema": 0,
+        "missingValues": 0,
+        "gain": 111,
+        "minGain": -15,
+        "maxGain": 40,
+        "increased": 8,
+        "unchanged": 37,
+        "decreased": 3,
+        "zeroWithSchema": 0,
+        "perfectWithSchema": 36,
+        "perfectWithValues": 38,
+        "perfectWithBoth": 36
+      }
+    },
+    "lunaReplication": {
+      "platform": "Codex",
+      "model": "gpt-6-luna",
+      "effort": "low",
+      "language": "cypher",
+      "conditions": {
+        "schema_only": {
+          "assigned": 500,
+          "exact": 34,
+          "exactAllTen": 0
+        },
+        "schema_domains": {
+          "assigned": 500,
+          "exact": 176,
+          "exactAllTen": 0
+        }
+      },
+      "change": {
+        "exact": 142,
+        "exactAllTen": 0
+      },
+      "repetitions": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R10"
+      ],
+      "byGroup": {
+        "all": {
+          "pairs": 500,
+          "schema_only": 34,
+          "schema_domains": 176,
+          "missingSchema": 250,
+          "missingValues": 100
+        },
+        "decisionRequired": {
+          "pairs": 400,
+          "schema_only": 0,
+          "schema_domains": 111,
+          "missingSchema": 200,
+          "missingValues": 80
+        },
+        "packLookups": {
+          "pairs": 100,
+          "schema_only": 34,
+          "schema_domains": 65,
+          "missingSchema": 50,
+          "missingValues": 20
+        }
+      }
     }
   }
 }

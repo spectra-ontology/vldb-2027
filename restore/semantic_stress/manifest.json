@@ -12,5 +12,26 @@
     "storedConditions": 13,
     "capSeconds": 60,
     "seed": "semantic-scope-contract-stress"
+  },
+  "predicateChecks": {
+    "source": "m12_scope_condition.json",
+    "sourceSha256": "59e3cd6733e71ded28a133e5f07123f08a3be454bf1fe44f15ad03e0f166bd78",
+    "retainedFields": [
+      "families",
+      "items",
+      "comparison",
+      "sqlConditions",
+      "graphRemovedPieces",
+      "itemSensitivity",
+      "sqlGraphAgreementDropBoth",
+      "perItem"
+    ],
+    "scope481Sha256": "663b4d82cf723e30d70970c0a220041a415f3ab4e568fcd7283afc7546cf4ccf",
+    "releaseSha256": {
+      "benchmark/items_final/gate/core/chain_items_admitted.jsonl": "9f1b58a248ae56485d0349e4254d66e786f091fd7d838f0a8b1cedab5e6a0be2",
+      "benchmark/items_final/gate/ran5/chain_items_admitted.jsonl": "2ef1d3bab23f9d3e7fb8827fb976ad7179454bac093198d2be3a28ab39c16d64",
+      "sqlite/SHA256SUMS.txt": "eee6ba21b508306c6292358e2670cdb2b492c1a18c3bc58a04aa957ba2c9f53b",
+      "code/scripts/publication/paper/ongoing/vldb-2027-experiment-analysis-benchmark/analyze_scope_condition.py": "902641709e593507e13850fea97a7a255084c273fcec18aa088bfcca35ed753b"
+    }
   }
 }

@@ -90,7 +90,7 @@ Source-verified dispositions cite 276 meeting reports: 61 in RAN1, 61 in RAN2, 5
 3. Requested fields come from `cr_pack`, `tsg_meeting`, `disposition`, `wg_meeting`, `clause`, `final_document` and `document`.
 4. The five-hop sets in `benchmark/headroom/` hold 297 admitted items of 300 drawn, in the families `clause_neighbours`, `first_change` and `previous_pack`.
 
-**Abstention items.** 160 items: 60 in RAN3, 60 in RAN4 and 40 in RAN5. By class, 60 are `answer`, 60 `none` and 40 `insufficient`; the `insufficient` items are in RAN3 and RAN4.
+**Abstention items.** 160 items: 60 in RAN3, 60 in RAN4 and 40 in RAN5. By class, 60 are `answer`, 60 `none` and 40 `insufficient`; the `insufficient` items are in RAN3 and RAN4. The [diagnostic](abstention/diagnostics/README.md) pairs each of the 40 with an empty answer from the same working group and year. These pairs are for inspecting the sampling design and are separate from the 160 scored items.
 
 **Stored responses.** The original evaluations below are under `responses/`. The [repeat study](studies/repeated_query_writers/README.md) and [effort comparison](studies/query_writer_effort/README.md) provide their own submissions and scoring records.
 

@@ -103,7 +103,7 @@
     dcterms:rights resource:projectAuthoredRights ;
     dcterms:title "docs/spectra-shapes.ttl"@en ;
     dcat:accessURL <https://github.com/spectra-ontology/vldb-2027/blob/main/docs/spectra-shapes.ttl> ;
-    dcat:byteSize "30269"^^xsd:nonNegativeInteger ;
+    dcat:byteSize "29267"^^xsd:nonNegativeInteger ;
     dcat:downloadURL <https://raw.githubusercontent.com/spectra-ontology/vldb-2027/main/docs/spectra-shapes.ttl> ;
     dcat:mediaType <https://www.iana.org/assignments/media-types/text/turtle> .
 
