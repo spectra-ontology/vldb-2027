@@ -68,6 +68,7 @@ To reproduce the original three-way scores, run this Bash command from the relea
 The first Opus Cypher submission scores 0/160. After execution feedback, the repaired queries score 160/160.
 
 ```bash
+mkdir -p work/checks
 python3 -B code/scripts/publication/paper/ongoing/vldb-2027-experiment-analysis-benchmark/score_chain_eval.py \
   --items abstention/RAN[345]/abstention_items_admitted.jsonl \
   --responses abstention/responses/RAN[345]_text2cypher_claude_subagent_runA{,_repair}.jsonl \

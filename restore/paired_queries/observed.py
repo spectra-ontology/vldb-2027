@@ -1,6 +1,6 @@
 """Count observed marker/decision combinations before interpreting synthetic pairs.
 
-Run from the release root with Python 3.11. Add --source-root work/sources
+Run from the release root with Python 3.10 or later. Add --source-root work/sources
 to verify the two local report files as well as their manifest entries.
 The examples have partially_agreed decisions. The synthetic tests hold the
 added code at endorsed so that scope can vary independently of the code.

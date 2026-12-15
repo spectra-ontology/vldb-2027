@@ -20,6 +20,7 @@ The paper compares search, SQL and Cypher on TraceChain. This guide records what
 | Engine and plan comparisons | The released relation projection or loaded graph, stored query text, recorded engine release, cap and plan | These measurements preserve their engine environment. Table replay recomputes scores and uncertainty from stored responses. |
 | Source and link audits | Report passages, CR forms, pack covers, source inventories and structural resolver inputs | Report rehydration and the 604-pair CR check have executable instructions and stated validation scopes. Full-corpus audits additionally consume their original corpus inventories. |
 | Synthetic contract stress | Disposable copies of released SQL data, fixed anchors and stored SQL | The separate SQLite 3.37.2 workflow tests marked synthetic perturbations and preserves original gold and responses. |
+| [Matched SQL and Cypher checks](restore/paired_queries/README.md) | Original first submissions exact on the 481 decision questions. Each synthetic instance preserves the anchor. | After the base case, pairs of records isolate scope, verification and target release. A separate revision case tests branching. The denominator counts queries that passed the base case for each family. |
 | Disposition-stage rebuild | Prepared text and existing links | The measured stage reconstructs dispositions. Source acquisition and the rest of the process graph have their own construction steps. |
 
 ## Fitting the evidence into a prompt
