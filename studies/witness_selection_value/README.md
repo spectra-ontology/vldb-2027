@@ -1,16 +1,37 @@
 # Semantic-witness selection comparison
 
-Witness selection exposes **162 of 200 named SQL mistakes**, compared with **93 of the same 200 controls** for anchors chosen by the same fixed hash rule before the final witness filters. Both arms contain the same 66 WG/stratum tasks, task families and operator-control names. The complete reference answers agree with separately derived Python sets in all 132 executions. All 400 control executions succeed.
+Witness selection distinguishes **162 of 200 SQL controls** from the reference, up from **93** with the same hash rule applied before the final filters. Both selections cover the same 66 working-group and stratum pairs (cells). Each control slot identifies one cell and one SQL modification. All 132 reference answers match independently derived Python sets, and all 400 control executions completed successfully.
 
-| Fixed control group | Controls per arm | Witness anchors | Hash baseline |
+| Control slots | Count | Full pool (U), fixed hash | Eligible pool (E), fixed hash |
 |---|---:|---:|---:|
-| All existing controls | 200 | 162 (81.0%) | 93 (46.5%) |
-| Controls required by each witness predicate | 113 | 113 | 56 |
-| Other existing controls | 87 | 49 | 37 |
+| All | 200 | 93 | 162 |
+| Explicitly targeted by the protocol | 113 | 56 | 113 |
+| Other controls in the protocol | 87 | 37 | 49 |
+| ↳ Detection follows from the selection rules | 38 | 28 | 38 |
+| ↳ Remaining controls | 49 | 9 | 11 |
 
-The paired outcomes are 92 controls distinguished by both selections, 70 by the witness selection alone, one by the baseline alone, and 37 by neither. The baseline-only case is the release-blind membership control for the RAN4 general conjunction cell; its complete inputs and outputs remain in the results. The sum of distinct wrong-output classes across labelled tasks is 161 versus 79. Witness tasks use 65 distinct `(WG, family, anchor)` combinations and 198 distinct anchor/control combinations; baseline tasks use 66 and 200. Repetitions remain in the fixed paired denominator. Eighteen pairs share the same anchor.
+The two selections distinguish 92 controls in common. The eligible selection alone distinguishes 70 and the full pool alone distinguishes one, the release-blind membership control for RAN4 general conjunction. Both miss 37. Across tasks, the number of distinct wrong-output classes rises from 79 to 161. The full and eligible selections use 66 and 65 distinct `(WG, family, anchor)` combinations and 200 and 198 distinct anchor/control combinations, respectively. The paired count includes repeated uses. Eighteen pairs share an anchor.
 
-The comparison retains the original enumerator's actual cohorts, pack membership and typed identities. Document-pair candidates share a typed section; section-pair candidates co-occur on a member. The baseline removes the final witness predicates within those candidate universes. All 95 original cells remain recorded, including 29 unavailable cells and all 15 unavailable maximum-release cells. The 66 paired cells are the original available cells. Required-control results validate their declared witness properties; the other 87 controls provide a separate comparison of additional mistake coverage. These measurements describe semantic sensitivity to the named controls on this fixed cohort and hash rule.
+Both selections preserve the original cohorts, pack membership and typed identities. Candidate document pairs share a typed section, and section pairs co-occur on a member. Of the 95 original cells, 66 have eligible candidates. The records include the 29 unavailable cells, including all 15 maximum-release cells.
+
+## Which controls do the selection rules expose?
+
+The [protocol](protocol.json) names 113 targets in `design.original_strata[].mutations`. A **post hoc** review of the [candidate and eligibility rules](../semantic_witnesses/build_semantic_witnesses.py#L166-L261) splits the other 87 slots into the last two rows above. The rules force detection for 38 of these slots. The full candidate pool already accounts for 20 of them.
+
+* **Full pool, 20 slots.** For two documents with section sets A and B, their intersection C is nonempty. For an intersection query, the reverse difference B ∖ A excludes C (6 slots). For a difference query A ∖ B, returning either input includes C (12 slots). The release-sensitive difference variant also tests intersection and union, both of which include C (2 slots).
+* **Final filters, 18 more slots.** Eligible pairs also have nonempty A ∖ B and B ∖ A. In the release-sensitive strata this exposes either input or the union in place of the intersection (3 slots), and the reverse difference in place of A ∖ B (1 slot). The same intersection argument holds for the sets of member documents linked to two sections (9 slots). In `maximum_ties`, two distinct positive footprint sizes ensure that selecting all positive counts includes smaller counts as well as maxima (5 slots).
+
+**The remaining 49 slots** span 44 cells. For 44 slots at least one eligible anchor gives the same answer for the modified and reference queries. For the five `meeting_duplicates` slots testing `omit_group_by`, every eligible meeting in the snapshot exposes the mistake. This depends on the observed meetings. A meeting with two records of the same code for one document satisfies the duplicate rule, yet both queries return that code with a distinct-document count of one.
+
+With the fixed hash, these 49 slots account for three gains and one loss. With uniform selection within each cell, their expected detection rate is **22.50% for U and 21.49% for E**. Each rate averages the [fraction of anchors that distinguish each control](full_candidate_sensitivity/run/per_control_probabilities.csv) with equal weight per slot. The main gain comes from selecting anchors for specific faults.
+
+From the release root, [check the split](check_selection_effects.py) using Python 3.10 or later. The default check compares the frozen protocol, complete SQL outputs and exact probability counts. Add `--slots` to see every classification and both fractions, or `--census` to match every archived candidate with its eligibility and detection vector and recompute the counts.
+
+```sh
+python3 -I -B studies/witness_selection_value/check_selection_effects.py
+```
+
+## Frozen measurements and replay
 
 The [protocol](protocol.json), [registration receipt](protocol_freeze.json), [complete selections](measurement/selection.json), [SQL and full output sets](measurement/execution.json), [summary](measurement/summary.json) and [analysis](analysis.json) preserve the design and results. Five `measurement/candidate_universe_*.jsonl.gz` files contain every original pre-predicate candidate call: 2,269,290 candidate/cell memberships across all 95 cells. The [selection receipt](measurement/selection_freeze.json) freezes all five universes and both complete anchor selections before reference or control execution. [Final hashes](measurement/freeze.json) bind the measured outputs. Original predicate fields retain the original enumerator's short-circuit semantics; actual control behaviour is recorded in `execution.json`.
 
@@ -51,6 +72,6 @@ The independent checker writes the specified new receipt and checks the existing
 
 The [full-candidate census](full_candidate_sensitivity/README.md) evaluates all 2,269,290 frozen candidate/cell memberships and preserves both original anchor arms. For the same 200 known controls across 66 available cells, uniform witness-eligible anchors have 80.77% expected discrimination, compared with 48.76% for uniform anchors from each pre-predicate universe. Equal-cell weighting gives 80.82% and 49.19%. The original deterministic 162/200 versus 93/200 comparison remains separately recorded.
 
-The 113 direct controls confirm the eligibility properties by construction. Among the 87 other known controls, the control-slot expectation increases from 43.50% to 55.78%; equal-cell means over the 49 nonempty cells increase from 40.13% to 47.33%. Their exact cell contrasts include 16 positive, 17 zero and 16 negative means. The complete finite-policy distributions preserve overlapping supports, so the result concerns average discrimination under the stated policies rather than every-anchor dominance. All 29 unavailable cells remain `NA` for eligible selection.
+The [87 controls outside the explicit targets](#which-controls-do-the-selection-rules-expose) include the 38 implied slots. Together their expected rate increases from 43.50% to 55.78%. Equal-cell means over the 49 cells containing these controls increase from 40.13% to 47.33%. Their exact cell contrasts include 16 positive, 17 zero and 16 negative means. The complete finite-policy distributions preserve overlapping supports, so the result concerns average discrimination under the stated policies rather than every-anchor dominance. All 29 unavailable cells remain `NA` for eligible selection.
 
 Follow the [external temporary-copy command](full_candidate_sensitivity/README.md#cold-replay-from-an-external-temporary-copy) with SQLite 3.37.2. The runner reads the 15 pinned release inputs and the included enumerator and writes only a fresh child of the external copied bundle. The shipped `run/` preserves all candidate annotations, exact fractions/PMFs and complete SQL audit.

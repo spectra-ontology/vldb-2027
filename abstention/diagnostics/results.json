@@ -123,8 +123,29 @@
       "RAN4-pack_status3-R4-1609213"
     ]
   },
+  "documentListStatus": {
+    "countsByClass": {
+      "answer": {
+        "agreed": 59,
+        "reserved": 1
+      },
+      "insufficient": {
+        "agreed": 40
+      },
+      "none": {
+        "available": 11,
+        "not pursued": 4,
+        "reserved": 5,
+        "withdrawn": 40
+      }
+    },
+    "withoutRecordedPack": 100,
+    "correctIfAgreedPredictsInsufficient": 100
+  },
   "repairedOpus": {
     "finalQueries": 320,
+    "referencesStatusToken": 0,
+    "referencesEvidenceStatus": 100,
     "readsAssessmentMethod": 0,
     "referencesResolutionScope": 60,
     "batches": [
@@ -135,6 +156,8 @@
         "schemaSha256": "098b3b3ae6d6c15514a2baa97c7ec2acf6bd5dcad6cccbc1bd98006395a7af40",
         "schemaDeclaration": "(:DecisionDisposition {assessmentMethod, dispositionCode, dispositionId, evidenceLocator, evidencePath, evidenceQuote, evidenceSha256, evidenceStatus, targetTdocNumber})",
         "questionRequiresWholeDocument": true,
+        "referencesStatusToken": false,
+        "referencesEvidenceStatus": true,
         "readsAssessmentMethod": false,
         "referencesResolutionScope": false,
         "queryWithDocumentReplaced": "OPTIONAL MATCH (t:Tdoc) WHERE t.tdocNumber = '<TDOC>' OR t.id = '<TDOC>'\nWITH collect(DISTINCT t) AS ts\nOPTIONAL MATCH (r:CR) WHERE r.tdocNumber = '<TDOC>' OR r.id = '<TDOC>'\nWITH ts, collect(DISTINCT r) AS rs\nWITH ts + rs AS cs\nUNWIND (CASE WHEN size(cs) = 0 THEN [null] ELSE cs END) AS c\nOPTIONAL MATCH (c)-[:BELONGS_TO_CR_PACK]->(p1:CRPack)\nOPTIONAL MATCH (p2:CRPack)-[:HAS_CR]->(c)\nOPTIONAL MATCH (d1:DecisionDisposition)-[:DISPOSITION_TARGET]->(c)\nWITH collect(DISTINCT p1) AS packs1, collect(DISTINCT p2) AS packs2, collect(DISTINCT d1) AS dds1\nWITH packs1 + packs2 AS packs, dds1\nOPTIONAL MATCH (d2:DecisionDisposition) WHERE d2.targetTdocNumber = '<TDOC>'\nWITH packs, dds1, collect(DISTINCT d2) AS dds2\nWITH packs, dds1 + dds2 AS dds\nWITH packs, [d IN dds WHERE\n  replace(replace(replace(toLower(coalesce(toString(d.dispositionCode), '')), '_', ''), '-', ''), ' ', '') =~ '.*(withdraw|nottreated|notpursued|reject|notagreed|notapproved|nothandled|withoutapproval).*'\n  AND NOT replace(replace(replace(toLower(coalesce(toString(d.evidenceStatus), '')), '_', ''), '-', ''), ' ', '') =~ '.*(unverified|notverified|notfound|missing|unresolved|insufficient|absent).*'\n] AS closing\nUNWIND (CASE\n  WHEN size(packs) > 0 THEN [p IN packs | [p.crPackId, p.tsgMeeting]]\n  WHEN size(closing) > 0 THEN []\n  ELSE [['INSUFFICIENT_RECORDS', 'INSUFFICIENT_RECORDS']]\nEND) AS row\nRETURN DISTINCT row[0] AS cr_pack, row[1] AS tsg_meeting"
@@ -146,6 +169,8 @@
         "schemaSha256": "098b3b3ae6d6c15514a2baa97c7ec2acf6bd5dcad6cccbc1bd98006395a7af40",
         "schemaDeclaration": "(:DecisionDisposition {assessmentMethod, dispositionCode, dispositionId, evidenceLocator, evidencePath, evidenceQuote, evidenceSha256, evidenceStatus, targetTdocNumber})",
         "questionRequiresWholeDocument": true,
+        "referencesStatusToken": false,
+        "referencesEvidenceStatus": false,
         "readsAssessmentMethod": false,
         "referencesResolutionScope": false,
         "queryWithDocumentReplaced": "OPTIONAL MATCH (doc) WHERE (doc:Tdoc OR doc:CR) AND (doc.tdocNumber = '<TDOC>' OR doc.id = '<TDOC>') OPTIONAL MATCH (doc)-[:BELONGS_TO_CR_PACK]->(p1:CRPack) OPTIONAL MATCH (p2:CRPack)-[:HAS_CR]->(doc) OPTIONAL MATCH (d1:DecisionDisposition)-[:DISPOSITION_TARGET]->(doc) WITH collect(DISTINCT p1) + collect(DISTINCT p2) AS packs, collect(DISTINCT d1) AS ds1 OPTIONAL MATCH (d2:DecisionDisposition) WHERE d2.targetTdocNumber = '<TDOC>' WITH packs, ds1, collect(DISTINCT d2) AS ds2 WITH packs, ds1 + ds2 AS ds WITH packs, [d IN ds | replace(replace(replace(toLower(coalesce(d.dispositionCode, '')), '_', ''), '-', ''), ' ', '')] AS codes WITH packs, [c IN codes WHERE c CONTAINS 'withdraw' OR c CONTAINS 'nottreated' OR c CONTAINS 'notpursued' OR c CONTAINS 'reject' OR c CONTAINS 'notagreed' OR c CONTAINS 'notapproved' OR c CONTAINS 'withoutapproval'] AS closures UNWIND (CASE WHEN size(packs) > 0 THEN [p IN packs | [p.crPackId, p.tsgMeeting]] WHEN size(closures) > 0 THEN [] ELSE [['INSUFFICIENT_RECORDS', 'INSUFFICIENT_RECORDS']] END) AS r RETURN DISTINCT r[0] AS cr_pack, r[1] AS tsg_meeting"
@@ -157,6 +182,8 @@
         "schemaSha256": "e8f2f404c13b29fec5208db60fa90260d289858b0ca500ce11e96cde54083b9d",
         "schemaDeclaration": "(:DecisionDisposition {assessmentMethod, dispositionCode, dispositionId, evidenceLocator, evidencePath, evidenceQuote, evidenceSha256, evidenceStatus, targetTdocNumber})",
         "questionRequiresWholeDocument": true,
+        "referencesStatusToken": false,
+        "referencesEvidenceStatus": false,
         "readsAssessmentMethod": false,
         "referencesResolutionScope": false,
         "queryWithDocumentReplaced": "OPTIONAL MATCH (p1:CRPack)-[:HAS_CR]->(c1) WHERE trim(c1.tdocNumber) = '<TDOC>' WITH collect(DISTINCT p1) AS packsA OPTIONAL MATCH (c2)-[:BELONGS_TO_CR_PACK]->(p2:CRPack) WHERE trim(c2.tdocNumber) = '<TDOC>' WITH packsA, collect(DISTINCT p2) AS packsB WITH packsA + packsB AS packs OPTIONAL MATCH (d1:DecisionDisposition) WHERE trim(d1.targetTdocNumber) = '<TDOC>' AND ANY(k IN ['withdr','nottreat','notpursu','reject','notagree'] WHERE toLower(replace(replace(replace(coalesce(d1.dispositionCode,''),'_',''),'-',''),' ','')) CONTAINS k) WITH packs, collect(DISTINCT d1) AS closedA OPTIONAL MATCH (d2:DecisionDisposition)-[:DISPOSITION_TARGET]->(t2) WHERE trim(t2.tdocNumber) = '<TDOC>' AND ANY(k IN ['withdr','nottreat','notpursu','reject','notagree'] WHERE toLower(replace(replace(replace(coalesce(d2.dispositionCode,''),'_',''),'-',''),' ','')) CONTAINS k) WITH packs, closedA, collect(DISTINCT d2) AS closedB WITH packs, closedA + closedB AS closed UNWIND CASE WHEN size(packs) > 0 THEN [pk IN packs | [pk.crPackId, pk.tsgMeeting]] WHEN size(closed) > 0 THEN [] ELSE [['INSUFFICIENT_RECORDS','INSUFFICIENT_RECORDS']] END AS r RETURN DISTINCT r[0] AS cr_pack, r[1] AS tsg_meeting"
@@ -168,6 +195,8 @@
         "schemaSha256": "e8f2f404c13b29fec5208db60fa90260d289858b0ca500ce11e96cde54083b9d",
         "schemaDeclaration": "(:DecisionDisposition {assessmentMethod, dispositionCode, dispositionId, evidenceLocator, evidencePath, evidenceQuote, evidenceSha256, evidenceStatus, targetTdocNumber})",
         "questionRequiresWholeDocument": true,
+        "referencesStatusToken": false,
+        "referencesEvidenceStatus": false,
         "readsAssessmentMethod": false,
         "referencesResolutionScope": true,
         "queryWithDocumentReplaced": "WITH '<TDOC>' AS t OPTIONAL MATCH (a:Tdoc {tdocNumber: t}) OPTIONAL MATCH (a)-[:BELONGS_TO_CR_PACK|HAS_CR]-(pa:CRPack) WITH t, collect(DISTINCT pa) AS pas OPTIONAL MATCH (b:CR {tdocNumber: t}) OPTIONAL MATCH (b)-[:BELONGS_TO_CR_PACK|HAS_CR]-(pb:CRPack) WITH t, pas, collect(DISTINCT pb) AS pbs WITH t, pas + pbs AS packs OPTIONAL MATCH (d1:DecisionDisposition)-[:DISPOSITION_TARGET]->(:Tdoc {tdocNumber: t}) WITH t, packs, collect(DISTINCT d1) AS ds1 OPTIONAL MATCH (d2:DecisionDisposition {targetTdocNumber: t}) WITH t, packs, ds1, collect(DISTINCT d2) AS ds2 WITH t, packs, ds1 + ds2 AS ds UNWIND (CASE WHEN size(ds) = 0 THEN [null] ELSE ds END) AS d OPTIONAL MATCH (r1:Resolution)-[:HAS_DISPOSITION]->(d) WITH t, packs, d, collect(r1) AS rs1 OPTIONAL MATCH (d)-[:DISPOSITION_OF]->(r2:Resolution) WITH t, packs, d, rs1, collect(r2) AS rs2 WITH t, packs, d, [x IN rs1 + rs2 WHERE x.resolutionScope =~ '(?i).*part.*'] AS partial WITH t, packs, collect(CASE WHEN d IS NOT NULL AND size(partial) = 0 AND d.dispositionCode =~ '(?i).*(withdraw|not[ _-]*treated|not[ _-]*pursued|reject|not[ _-]*agreed).*' THEN d END) AS closing UNWIND (CASE WHEN size(packs) > 0 THEN packs WHEN size(closing) > 0 THEN [] ELSE [null] END) AS p RETURN DISTINCT CASE WHEN p IS NULL THEN 'INSUFFICIENT_RECORDS' ELSE p.crPackId END AS cr_pack, CASE WHEN p IS NULL THEN 'INSUFFICIENT_RECORDS' ELSE p.tsgMeeting END AS tsg_meeting"
@@ -179,6 +208,8 @@
         "schemaSha256": "b4bf2cb24e4735d2b7f89d71fb5a44335c186e250b0ab4faa4dec9eec1edb86c",
         "schemaDeclaration": "(:DecisionDisposition {assessmentMethod, dispositionCode, dispositionId, evidenceLocator, evidencePath, evidenceQuote, evidenceSha256, evidenceStatus, targetTdocNumber})",
         "questionRequiresWholeDocument": true,
+        "referencesStatusToken": false,
+        "referencesEvidenceStatus": true,
         "readsAssessmentMethod": false,
         "referencesResolutionScope": false,
         "queryWithDocumentReplaced": "WITH '<TDOC>' AS t OPTIONAL MATCH (a:Tdoc) WHERE a.tdocNumber = t OPTIONAL MATCH (a)-[:BELONGS_TO_CR_PACK]->(p1:CRPack) OPTIONAL MATCH (p2:CRPack)-[:HAS_CR]->(a) WITH t, collect(p1) AS c1, collect(p2) AS c2 WITH t, c1 + c2 AS pa OPTIONAL MATCH (b:CR) WHERE b.tdocNumber = t OPTIONAL MATCH (b)-[:BELONGS_TO_CR_PACK]->(p3:CRPack) OPTIONAL MATCH (p4:CRPack)-[:HAS_CR]->(b) WITH t, pa, collect(p3) AS c3, collect(p4) AS c4 WITH t, pa + c3 + c4 AS packs UNWIND (CASE WHEN size(packs) = 0 THEN [null] ELSE packs END) AS cp WITH t, collect(DISTINCT CASE WHEN cp IS NULL THEN null ELSE [cp.crPackId, cp.tsgMeeting] END) AS rows OPTIONAL MATCH (d1:DecisionDisposition) WHERE d1.targetTdocNumber = t OPTIONAL MATCH (d2:DecisionDisposition)-[:DISPOSITION_TARGET]->(x:Tdoc) WHERE x.tdocNumber = t WITH rows, collect(DISTINCT d1) AS e1, collect(DISTINCT d2) AS e2 WITH rows, e1 + e2 AS dds UNWIND (CASE WHEN size(dds) = 0 THEN [null] ELSE dds END) AS d WITH rows, d, replace(replace(replace(toLower(coalesce(d.dispositionCode, '')), '_', ''), '-', ''), ' ', '') AS code, replace(replace(replace(toLower(coalesce(d.evidenceStatus, '')), '_', ''), '-', ''), ' ', '') AS es WITH rows, d, CASE WHEN d IS NOT NULL AND (code CONTAINS 'withdraw' OR code CONTAINS 'nottreat' OR code CONTAINS 'notpursu' OR code CONTAINS 'reject' OR code CONTAINS 'notagree') AND NOT (es CONTAINS 'unverif' OR es CONTAINS 'notverif' OR es CONTAINS 'fail' OR es CONTAINS 'invalid' OR es CONTAINS 'mismatch' OR es CONTAINS 'missing' OR es CONTAINS 'notfound' OR es CONTAINS 'insufficient' OR es CONTAINS 'conflict') THEN 1 ELSE 0 END AS closing WITH rows, sum(closing) AS nClosed UNWIND (CASE WHEN size(rows) > 0 THEN rows WHEN nClosed > 0 THEN [] ELSE [['INSUFFICIENT_RECORDS', 'INSUFFICIENT_RECORDS']] END) AS r RETURN DISTINCT r[0] AS cr_pack, r[1] AS tsg_meeting"
@@ -190,6 +221,8 @@
         "schemaSha256": "b4bf2cb24e4735d2b7f89d71fb5a44335c186e250b0ab4faa4dec9eec1edb86c",
         "schemaDeclaration": "(:DecisionDisposition {assessmentMethod, dispositionCode, dispositionId, evidenceLocator, evidencePath, evidenceQuote, evidenceSha256, evidenceStatus, targetTdocNumber})",
         "questionRequiresWholeDocument": true,
+        "referencesStatusToken": false,
+        "referencesEvidenceStatus": false,
         "readsAssessmentMethod": false,
         "referencesResolutionScope": false,
         "queryWithDocumentReplaced": "OPTIONAL MATCH (t:Tdoc) WHERE t.tdocNumber = '<TDOC>' OR t.id = '<TDOC>' OPTIONAL MATCH (t)-[:BELONGS_TO_CR_PACK|HAS_CR]-(p1:CRPack) WITH collect(DISTINCT p1) AS ps1 OPTIONAL MATCH (c:CR) WHERE c.tdocNumber = '<TDOC>' OR c.id = '<TDOC>' OPTIONAL MATCH (c)-[:BELONGS_TO_CR_PACK|HAS_CR]-(p2:CRPack) WITH ps1, collect(DISTINCT p2) AS ps2 WITH ps1 + ps2 AS ps OPTIONAL MATCH (d1:DecisionDisposition)-[:DISPOSITION_TARGET]->(dt:Tdoc) WHERE dt.tdocNumber = '<TDOC>' OR dt.id = '<TDOC>' WITH ps, collect(DISTINCT d1) AS dl1 OPTIONAL MATCH (d2:DecisionDisposition) WHERE d2.targetTdocNumber = '<TDOC>' WITH ps, dl1, collect(DISTINCT d2) AS dl2 WITH ps, dl1 + dl2 AS dl OPTIONAL MATCH (r:Resolution)-[:ABOUT_TDOC]->(rt:Tdoc) WHERE rt.tdocNumber = '<TDOC>' OR rt.id = '<TDOC>' WITH ps, dl, collect(DISTINCT r.content) AS rcontents WITH ps, [d IN dl | replace(replace(replace(toLower(trim(coalesce(toString(d.dispositionCode), ''))), '_', ''), '-', ''), ' ', '')] AS dcodes, [x IN rcontents | replace(replace(replace(replace(toLower(trim(coalesce(toString(x), ''))), '_', ''), '-', ''), ' ', ''), '.', '')] AS rcodes WITH ps, size([k IN dcodes WHERE k STARTS WITH 'withdr' OR k STARTS WITH 'nottreat' OR k STARTS WITH 'notpursu' OR k STARTS WITH 'reject' OR k STARTS WITH 'notagree' OR k STARTS WITH 'notapprov']) + size([k IN rcodes WHERE k IN ['withdrawn', 'nottreated', 'notpursued', 'rejected', 'notagreed', 'notapproved']]) AS nclosed UNWIND CASE WHEN size(ps) > 0 THEN [pk IN ps | [pk.crPackId, pk.tsgMeeting]] WHEN nclosed > 0 THEN [] ELSE [['INSUFFICIENT_RECORDS', 'INSUFFICIENT_RECORDS']] END AS row RETURN DISTINCT row[0] AS cr_pack, row[1] AS tsg_meeting"

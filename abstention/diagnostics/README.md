@@ -1,10 +1,10 @@
 # What the document number reveals in the three-way task
 
 The released 160 questions distinguish a recorded pack (*Answer*), a supported
-empty set (*None*) and insufficient records (*Insufficient*). Two checks show
-what the scores can establish. A prefix rule identifies almost all cases in a
-binary contrast. The archived Cypher queries also let us inspect how the writers
-looked up the records. These checks concern the separate three-way task.
+empty set (*None*) and insufficient records (*Insufficient*). Document numbers
+and document-list status offer two ways to predict labels in this sample.
+The archived Cypher queries show which fields the writers actually used.
+These checks concern the separate three-way task.
 
 ## Reproduce the checks
 
@@ -33,6 +33,26 @@ was withdrawn. The 159/160 count describes in-sample binary separation.
 Returning pack and meeting numbers and distinguishing *Answer* from *None*
 require more information.
 
+## Document-list status after a pack lookup
+
+Among the **100 documents without a recorded pack**, the document list
+marks all 40 *Insufficient* cases and zero of the 60 *None* cases as
+`agreed`. This distinction depends on the pack lookup. Among the 60
+documents with a recorded pack, 59 also carry `agreed`.
+
+| Reference outcome | agreed | withdrawn | available | reserved | not pursued |
+|---|---:|---:|---:|---:|---:|
+| Answer | 59 | 0 | 0 | 1 | 0 |
+| None | 0 | 40 | 11 | 5 | 4 |
+| Insufficient | 40 | 0 | 0 | 0 | 0 |
+
+The checker rebuilds all 160 items from the released records and compares
+their labels, evidence and `support.documentListStatus` with the admitted
+items. The [admission rules](../../code/scripts/publication/paper/ongoing/vldb-2027-experiment-analysis-benchmark/verify_abstention_items.py#L336)
+check for conflicts between list status and recorded decisions. They permit
+`available` for both closure and agreement outside pack coverage. Perfect
+separation is a property of this sample.
+
 ## What the repaired Opus queries read
 
 The [packets](../text2cypher/packets) ask for a decision covering the whole
@@ -49,6 +69,12 @@ verbatim after that substitution in [results.json](results.json).
 Inspection shows that they look up pack membership and decisions without
 branching on document year. The query text documents the executed logic.
 It leaves the writer's internal reasoning open.
+
+The schemas list `status` on both `Tdoc` and `CR`. Each packet item provides
+an identifier, a question and output field names. All 320 repaired queries
+omit the document-list `status` field. The checker counts the exact token
+separately from `evidenceStatus`, a property of the decision assertion
+that 100 queries reference.
 
 Both [archived runs](../scores_with_repair.json) returned the exact answer on
 all 160 items after repair. None of the 320 final queries read

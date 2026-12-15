@@ -86,7 +86,7 @@ def observations():
             require(rid not in runs and rep in set(REPS) and row["assigned"] == 50, rid)
             require(row["packetSha256"] == hashes[row["language"], condition], rid)
             runs[rid] = setting(row), rep, condition
-    recorded = {}
+    recorded, outcomes = {}, defaultdict(dict)
     writers = {key[0] for key, _, _ in runs.values()}
     expected = {((model, effort, lang), rep, condition)
                 for model in writers for effort in ("low", "medium", "high")
@@ -109,6 +109,11 @@ def observations():
                 require(status == "scored" or flag == 0, item)
                 if family == "pack_lookup_empty" and status == "scored":
                     require((row["rows"] == []) == bool(flag), item)
+                outcome = status
+                if status == "scored":
+                    require(isinstance(row["rows"], list), item)
+                    outcome = "exact" if flag else ("wrong_nonempty" if row["rows"] else "wrong_empty")
+                outcomes[key, rep, row["wg"], item][condition] = outcome
                 batch = cells[key, rep, condition]
                 require(item not in batch, (row["run"], item))
                 recorded[key, rep, condition, item] = row["recordedExact"]
@@ -119,7 +124,65 @@ def observations():
     require(len(items) == 50 and {p for p, f in items.values()} == questions.keys(), "Item IDs")
     require(set(cells) == set(runs.values()) and all(b.keys() == items.keys() for b in cells.values()),
             "Question coverage")
-    return cells, {i: f for i, (_, f) in items.items()}, tests, recorded
+    return cells, {i: f for i, (_, f) in items.items()}, tests, recorded, outcomes
+
+
+def leave_one(blocks, labels, size):
+    """Omit the same repetition or WG from both inputs. Preserve all other assignments."""
+    minima, deltas, exceptions = [], [], []
+    for key, by_label in sorted(blocks.items()):
+        require(by_label.keys() == set(labels), key)
+        require(all(len(v) == size for v in by_label.values()), key)
+        total = sum(sum(v) for v in by_label.values())
+        remaining = {label: total - sum(v) for label, v in sorted(by_label.items())}
+        deltas.extend(remaining.values())
+        minima.append(min(remaining.values()))
+        if minima[-1] <= 0:
+            exceptions.append({"setting": list(key), "originalGain": total, "gainAfterOmission": remaining})
+    require(len(minima) == 48, "Settings covered by omissions")
+    return {"byOmission": directions(deltas), "bySettingMinimum": directions(minima),
+            "minimumGain": min(minima), "exceptions": exceptions}
+
+
+def paired_outcomes(outcomes, scores):
+    """Group transitions from the schema to the listed values using stored identity flags."""
+    categories = ("exact", "wrong_empty", "wrong_nonempty", "execution_error", "missing")
+    table = Counter()
+    groups = defaultdict(Counter)
+    reps = defaultdict(lambda: defaultdict(list))
+    wgs = defaultdict(lambda: defaultdict(list))
+    for (key, rep, wg, item), pair in outcomes.items():
+        require(pair.keys() == set(INPUTS), item)
+        a, b = (pair[c] for c in INPUTS)
+        table[a, b] += 1
+        if "missing" in (a, b):
+            group = "atLeastOneMissing"
+        elif "execution_error" in (a, b):
+            group = "submittedWithError"
+        else:
+            group = "bothCompleted"
+        diff = (b == "exact") - (a == "exact")
+        groups[group].update(pairs=1, gains=diff > 0, losses=diff < 0, net=diff)
+        reps[key][rep].append(diff)
+        wgs[key][wg].append(diff)
+
+    completed = groups["bothCompleted"]
+    missing = groups["atLeastOneMissing"]
+    for subset, names in (("bothCompleted", categories[:3]), ("bothSubmitted", categories[:4]),
+                          ("identity", categories)):
+        ref = scores[subset]
+        require(sum(table[a, b] for a in names for b in names) == ref["pairs"]
+                and sum(table["exact", b] for b in names) == ref["schema_only"]
+                and sum(table[a, "exact"] for a in names) == ref["schema_domains"], subset)
+    require(missing["pairs"] == len(outcomes) - scores["bothSubmitted"]["pairs"], "Missing pairs")
+    changes = {a: {"toExact": table[a, "exact"], "fromExact": table["exact", a],
+                   "net": table[a, "exact"] - table["exact", a]} for a in categories[1:]}
+    require(sum(changes[a]["net"] for a in categories[1:3]) == completed["net"], "Completed pairs")
+    require(sum(v["net"] for v in changes.values()) == sum(v["net"] for v in groups.values()), "Net gain")
+    return {"schemaRowsListColumns": {a: {b: table[a, b] for b in categories} for a in categories},
+            "transitionsWithExact": changes, "byCompletion": dict(groups),
+            "omitOneWG": leave_one(wgs, [f"RAN{i}" for i in range(1, 6)], 100),
+            "omitOneRepetition": leave_one(reps, REPS, 50)}
 
 
 def sensitivity(cells, items, recorded):
@@ -248,11 +311,13 @@ def serialization(tests):
 
 
 def build():
-    cells, items, tests, recorded = observations()
+    cells, items, tests, recorded, outcomes = observations()
     metrics, series = check_scores(cells, items)
     cypher = {"exactDecisionWithLists": sum(tests.values()), "withScopeText": tests["containsScopeText"],
               "withoutScopeText": sum(tests.values()) - tests["containsScopeText"], **serialization(tests)}
-    return {"sensitivity": sensitivity(cells, items, recorded), "groups": metrics, "cypher": cypher, "repetitions": REPS,
+    scores = sensitivity(cells, items, recorded)
+    return {"sensitivity": scores, "pairedOutcomes": paired_outcomes(outcomes, scores),
+            "groups": metrics, "cypher": cypher, "repetitions": REPS,
             "columns": ["model", "effort", "language", *INPUTS], "exactByRun": series}
 
 

@@ -22,6 +22,41 @@ Table 10 uses meeting identity throughout, including all 15 questions from the o
 | Meeting identity, both submitted | 22,900 | 5,834 | 21,050 | 48/48 |
 | Meeting identity, both completed | 21,252 | 5,778 | 20,435 | 48/48 |
 
+## Where the gains come from
+
+Each of the 24,000 pairs compares the same question at the same repetition label within one setting. The following post hoc analysis uses archived meeting-identity scores. A gain means that only the input with lists gave an exact answer. A loss means that only the schema alone did.
+
+| Pair status | Pairs | Gains | Losses | Net exact answers |
+|---|---:|---:|---:|---:|
+| Both queries completed | 21,252 | 14,699 | 42 | +14,657 |
+| Both submitted, at least one execution error | 1,648 | 615 | 56 | +559 |
+| At least one submission missing | 1,100 | 180 | 115 | +65 |
+| Total | 24,000 | 15,494 | 213 | +15,281 |
+
+Among pairs where both queries completed, 14,689 changed from a wrong empty result to an exact answer and 40 changed in reverse. These transitions account for 14,649 of the 14,657 net additional exact answers (99.95%). Wrong nonempty results account for the other eight (10 gains and two losses).
+
+The table below includes every outcome. Rows give the result with the schema alone and columns give the result with lists. The upper left three-by-three block covers completed pairs. Within that block wrong empty results fell by 14,772 (15,462 to 690). This includes 123 that became wrong nonempty results and contributed zero to the gain in exact answers.
+
+| Schema alone / With lists | Exact | Wrong empty | Wrong nonempty | Execution error | Missing | Total |
+|---|---:|---:|---:|---:|---:|---:|
+| Exact | 5,736 | 40 | 2 | 56 | 115 | 5,949 |
+| Wrong empty | 14,689 | 650 | 123 | 587 | 312 | 16,361 |
+| Wrong nonempty | 10 | 0 | 2 | 5 | 19 | 36 |
+| Execution error | 615 | 43 | 28 | 314 | 154 | 1,154 |
+| Missing | 180 | 10 | 5 | 105 | 200 | 500 |
+| Total | 21,230 | 743 | 160 | 1,067 | 800 | 24,000 |
+
+## Omitting one working group or repetition
+
+We omitted the same WG or repetition label from both inputs and recomputed the difference in exact counts for each setting. These post hoc checks retain missing submissions and execution errors in the denominator.
+
+| Omit from both inputs | Assignments left per input and setting | Positive comparisons | Settings positive after every omission |
+|---|---:|---:|---:|
+| One WG, across ten repetitions | 400 | 240/240 | 48/48 |
+| One repetition, across five WGs | 450 | 478/480 | 47/48 |
+
+Luna at medium effort in Cypher had 60 exact answers with the schema alone and 66 with lists. Omitting F (10 versus 18) gave 50 versus 48. Omitting H (0 versus 33) gave 60 versus 33. Table 10 uses all ten repetitions.
+
 ## Paired pack lookups
 
 Each of the five WGs contributes one lookup with an empty answer and one with a recorded pack. Within each original A–J session, take the WGs where the empty lookup was exact and inspect the other lookup. The table counts repeated pairs of submissions on these five question pairs. The two inputs can select different subsets.
@@ -53,4 +88,4 @@ Run from the release root with the Python standard library.
 python3 -B studies/query_writer_effort/input_diagnostics/check.py --check
 ```
 
-The script checks the four packet hashes and sums the archived `identityExact` flags for the [original A–J sessions](../README.md#which-runs-enter-table-10). It compares the results with [Table 10](../claude_effort/matched_table.json). Running without `--check` prints the [summary](summary.json). Each `exactByRun` row contains model, effort, language and two arrays of ten exact counts in A–J order, first with the schema alone and then with lists. The group summaries distinguish submitted pairs (including execution errors) from pairs where both queries completed.
+The script checks the four packet hashes and sums the archived `identityExact` flags for the [original A–J sessions](../README.md#which-runs-enter-table-10). It compares the results with [Table 10](../claude_effort/matched_table.json). Running without `--check` prints the [summary](summary.json). Each `exactByRun` row contains model, effort, language and two arrays of ten exact counts in A–J order, first with the schema alone and then with lists. The `pairedOutcomes` section records the transition table, the three disjoint pair groups and both omission checks. The script distinguishes wrong empty and wrong nonempty results by inspecting the returned rows of completed queries with a stored score of zero.

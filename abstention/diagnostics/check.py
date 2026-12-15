@@ -58,12 +58,32 @@ def prefix_audit(items):
             "binaryCorrect": correct, "total": len(items), "errors": sorted(errors)}
 
 
+def status_audit(items):
+    """Condition the status rule on the absence of a recorded pack."""
+    by_class = {}
+    correct = total = 0
+    for item in items:
+        label = item["answerClass"]
+        status = item["support"]["documentListStatus"]
+        by_class.setdefault(label, Counter())[status] += 1
+        if item["basis"] != gate.BASIS["answer"]:
+            total += 1
+            correct += (status == "agreed") == (label == "insufficient")
+    require(total == 100, "Archived documents without a pack")
+    return {"countsByClass": {k: dict(sorted(v.items())) for k, v in sorted(by_class.items())},
+            "withoutRecordedPack": total, "correctIfAgreedPredictsInsufficient": correct}
+
+
 def query_audit(wg, items, run, score):
     """Join packet IDs to the immutable item IDs by full question text."""
     packet = read(CY / "packets" / f"{wg}_schema.json")
     schema = packet["task"]
     label = next(x for x in schema.splitlines() if x.startswith("(:DecisionDisposition {"))
     require("assessmentMethod" in label and "resolutionScope" in schema, wg)
+    for node in ("Tdoc", "CR"):
+        declaration = next(line for line in schema.splitlines() if line.startswith("(:" + node + " {"))
+        require(re.search(r"\bstatus\b", declaration), wg)
+    require(all(set(i) == {"id", "question", "fields"} for i in packet["items"]), wg)
     # Only node declarations name assessmentMethod. The JSON output instruction
     # concerns the response format. TechnicalReport.scope belongs to another node.
     declarations = [line for line in schema.splitlines() if "assessmentMethod" in line]
@@ -107,6 +127,8 @@ def query_audit(wg, items, run, score):
     return {"batch": name, "count": len(items), "archivedExact": all_items["exact"],
             "schemaSha256": sha256(schema.encode()).hexdigest(),
             "schemaDeclaration": label, "questionRequiresWholeDocument": True,
+            "referencesStatusToken": bool(re.search(r"\bstatus\b", form, re.I)),
+            "referencesEvidenceStatus": bool(re.search(r"\bevidenceStatus\b", form, re.I)),
             "readsAssessmentMethod": "assessmentmethod" in form.lower(),
             "referencesResolutionScope": "resolutionscope" in form.lower(),
             "queryWithDocumentReplaced": form}
@@ -132,7 +154,7 @@ def released_records(wg, summary):
              [("tdocs", "tdocs"), ("meetings", "meetings"), ("dispositions", "decision_dispositions"),
               ("crExtensions", "cr_extensions"), ("crPacks", "crpacks")]}
     files["resolutions"] = [graphs[k] for k in sorted(graphs) if k.startswith("resolutions_")]
-    # Both sides have decisions. The separate no-decision branch needs report text.
+    # The archived sample and matched controls use the pack and recorded-decision branches.
     return gate.load(wg, files, reports=[])
 
 
@@ -163,14 +185,17 @@ def match(wg, items, source_root, visit_pool=None):
         cover = gate.coverage(db)
         require(cover.period() == [summary["packRecordPeriod"][k] for k in ("firstWgMeeting", "lastWgMeeting")], wg)
         ctx = gate.Context(wg, gate.gated_numbers(excluded), cover, "", len(reports))
-        # Keep the archived Insufficient documents, including their exact question and support.
+        # Rebuild each archived item, including its document-list status and evidence.
         left = {}
-        for identifier, item in gaps.items():
+        for item in items:
+            identifier = item["anchor"]
             v = gate.judge(db, identifier, ctx)
-            require(not v["problems"] and not v["gated"] and v["basis"] == gate.BASIS["gap"], identifier)
+            require(not v["problems"] and not v["gated"], identifier)
             ctx.form = gate.placeholder_form(item["question"], v, wg)
             require(not gate.template_failures(ctx.form) and gate.build_item(identifier, v, ctx) == item, identifier)
-            left[identifier] = evidence(v, ctx, reports)
+            if identifier in gaps:
+                require(v["basis"] == gate.BASIS["gap"], identifier)
+                left[identifier] = evidence(v, ctx, reports)
 
         # Exclude the 160 archived anchors and main-workload document mentions.
         # Preserve the original set for validating archived cases with the optional sources.
@@ -234,7 +259,7 @@ def main():
     batches = [query_audit(wg, rows, run, scores[wg, "claude-opus-subagent-run" + run])
                for wg, rows in src.items() for run in "AB"]
     pools, pairs = {}, []
-    for wg in ("RAN3", "RAN4"):
+    for wg in src:
         cells, matches = match(wg, src[wg], args.source_root)
         pools.update(cells)
         pairs.extend(matches)
@@ -247,7 +272,10 @@ def main():
                 for p in pairs), "Group/year match")
     results = {
         "archivedSample": prefix_audit(items),
+        "documentListStatus": status_audit(items),
         "repairedOpus": {"finalQueries": sum(b["count"] for b in batches),
+                         "referencesStatusToken": sum(b["count"] for b in batches if b["referencesStatusToken"]),
+                         "referencesEvidenceStatus": sum(b["count"] for b in batches if b["referencesEvidenceStatus"]),
                          "readsAssessmentMethod": sum(b["count"] for b in batches if b["readsAssessmentMethod"]),
                          "referencesResolutionScope": sum(b["count"] for b in batches if b["referencesResolutionScope"]),
                          "batches": batches},

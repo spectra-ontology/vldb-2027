@@ -1,0 +1,376 @@
+{
+  "cypher": {
+    "archived_exact": {
+      "questions": 481,
+      "sessions": 50,
+      "submissions": 4701
+    },
+    "base_exact": {
+      "questions": 481,
+      "sessions": 50,
+      "submissions": 4689
+    },
+    "both": {
+      "questions": 0,
+      "sessions": 0,
+      "submissions": 0
+    },
+    "cases": {
+      "all/ascending": {
+        "exact": 814
+      },
+      "all/ascending_part": {
+        "extra": 814
+      },
+      "all/base": {
+        "exact": 4689,
+        "missing": 12
+      },
+      "all/branch": {
+        "exact": 802
+      },
+      "all/other_release": {
+        "exact": 937
+      },
+      "all/part": {
+        "extra": 4689
+      },
+      "all/part_unmarked": {
+        "extra": 4689
+      },
+      "all/pending": {
+        "exact": 4689
+      },
+      "all/same_release": {
+        "exact": 937
+      },
+      "all/whole": {
+        "exact": 4689
+      },
+      "all/whole_unmarked": {
+        "exact": 4689
+      },
+      "clause_history/base": {
+        "exact": 937
+      },
+      "clause_history/other_release": {
+        "exact": 937
+      },
+      "clause_history/part": {
+        "extra": 937
+      },
+      "clause_history/part_unmarked": {
+        "extra": 937
+      },
+      "clause_history/pending": {
+        "exact": 937
+      },
+      "clause_history/same_release": {
+        "exact": 937
+      },
+      "clause_history/whole": {
+        "exact": 937
+      },
+      "clause_history/whole_unmarked": {
+        "exact": 937
+      },
+      "disposition_pack/base": {
+        "exact": 990
+      },
+      "disposition_pack/part": {
+        "extra": 990
+      },
+      "disposition_pack/part_unmarked": {
+        "extra": 990
+      },
+      "disposition_pack/pending": {
+        "exact": 990
+      },
+      "disposition_pack/whole": {
+        "exact": 990
+      },
+      "disposition_pack/whole_unmarked": {
+        "exact": 990
+      },
+      "full_chain/base": {
+        "exact": 960
+      },
+      "full_chain/part": {
+        "extra": 960
+      },
+      "full_chain/part_unmarked": {
+        "extra": 960
+      },
+      "full_chain/pending": {
+        "exact": 960
+      },
+      "full_chain/whole": {
+        "exact": 960
+      },
+      "full_chain/whole_unmarked": {
+        "exact": 960
+      },
+      "pack_origin/base": {
+        "exact": 1000
+      },
+      "pack_origin/part": {
+        "extra": 1000
+      },
+      "pack_origin/part_unmarked": {
+        "extra": 1000
+      },
+      "pack_origin/pending": {
+        "exact": 1000
+      },
+      "pack_origin/whole": {
+        "exact": 1000
+      },
+      "pack_origin/whole_unmarked": {
+        "exact": 1000
+      },
+      "revision_chain/ascending": {
+        "exact": 814
+      },
+      "revision_chain/ascending_part": {
+        "extra": 814
+      },
+      "revision_chain/base": {
+        "exact": 802,
+        "missing": 12
+      },
+      "revision_chain/branch": {
+        "exact": 802
+      },
+      "revision_chain/part": {
+        "extra": 802
+      },
+      "revision_chain/part_unmarked": {
+        "extra": 802
+      },
+      "revision_chain/pending": {
+        "exact": 802
+      },
+      "revision_chain/whole": {
+        "exact": 802
+      },
+      "revision_chain/whole_unmarked": {
+        "exact": 802
+      }
+    },
+    "either": {
+      "questions": 481,
+      "sessions": 50,
+      "submissions": 4689
+    },
+    "excluded_base": {
+      "questions": 12,
+      "sessions": 1,
+      "submissions": 12
+    },
+    "executions": 32522,
+    "literal_mentions_in_base_matches": {
+      "assessmentMethod": 200,
+      "resolutionScope": 1876,
+      "subdocument": 0,
+      "whole_target": 0
+    },
+    "uncompressed_sha256": "ebb10768261bae95a5677125637df5972ce9ec166a01bd4fa2daaf62fce3f390",
+    "unwanted_part": {
+      "questions": 481,
+      "sessions": 50,
+      "submissions": 4689
+    },
+    "unwanted_release": {
+      "questions": 0,
+      "sessions": 0,
+      "submissions": 0
+    }
+  },
+  "same_question_and_run_label": {
+    "branch": {
+      "cypher": {
+        "exact": 740
+      },
+      "sql": {
+        "exact": 740
+      }
+    },
+    "other_release": {
+      "cypher": {
+        "exact": 877
+      },
+      "sql": {
+        "exact": 677,
+        "extra": 200
+      }
+    },
+    "part": {
+      "cypher": {
+        "extra": 4388
+      },
+      "sql": {
+        "exact": 4206,
+        "extra": 182
+      }
+    },
+    "pending": {
+      "cypher": {
+        "exact": 4388
+      },
+      "sql": {
+        "exact": 4388
+      }
+    },
+    "whole": {
+      "cypher": {
+        "exact": 4388
+      },
+      "sql": {
+        "exact": 4388
+      }
+    }
+  },
+  "sql": {
+    "archived_exact": {
+      "questions": 481,
+      "sessions": 47,
+      "submissions": 4482
+    },
+    "base_exact": {
+      "questions": 481,
+      "sessions": 47,
+      "submissions": 4482
+    },
+    "both": {
+      "questions": 0,
+      "sessions": 0,
+      "submissions": 0
+    },
+    "cases": {
+      "all/base": {
+        "exact": 4482
+      },
+      "all/branch": {
+        "exact": 758
+      },
+      "all/other_release": {
+        "exact": 703,
+        "extra": 219
+      },
+      "all/part": {
+        "exact": 4299,
+        "extra": 183
+      },
+      "all/pending": {
+        "exact": 4482
+      },
+      "all/same_release": {
+        "exact": 922
+      },
+      "all/whole": {
+        "exact": 4482
+      },
+      "clause_history/base": {
+        "exact": 922
+      },
+      "clause_history/other_release": {
+        "exact": 703,
+        "extra": 219
+      },
+      "clause_history/part": {
+        "exact": 882,
+        "extra": 40
+      },
+      "clause_history/pending": {
+        "exact": 922
+      },
+      "clause_history/same_release": {
+        "exact": 922
+      },
+      "clause_history/whole": {
+        "exact": 922
+      },
+      "disposition_pack/base": {
+        "exact": 931
+      },
+      "disposition_pack/part": {
+        "exact": 891,
+        "extra": 40
+      },
+      "disposition_pack/pending": {
+        "exact": 931
+      },
+      "disposition_pack/whole": {
+        "exact": 931
+      },
+      "full_chain/base": {
+        "exact": 931
+      },
+      "full_chain/part": {
+        "exact": 891,
+        "extra": 40
+      },
+      "full_chain/pending": {
+        "exact": 931
+      },
+      "full_chain/whole": {
+        "exact": 931
+      },
+      "pack_origin/base": {
+        "exact": 940
+      },
+      "pack_origin/part": {
+        "exact": 900,
+        "extra": 40
+      },
+      "pack_origin/pending": {
+        "exact": 940
+      },
+      "pack_origin/whole": {
+        "exact": 940
+      },
+      "revision_chain/base": {
+        "exact": 758
+      },
+      "revision_chain/branch": {
+        "exact": 758
+      },
+      "revision_chain/part": {
+        "exact": 735,
+        "extra": 23
+      },
+      "revision_chain/pending": {
+        "exact": 758
+      },
+      "revision_chain/whole": {
+        "exact": 758
+      }
+    },
+    "either": {
+      "questions": 242,
+      "sessions": 13,
+      "submissions": 402
+    },
+    "excluded_base": {
+      "questions": 0,
+      "sessions": 0,
+      "submissions": 0
+    },
+    "executions": 20530,
+    "uncompressed_sha256": "cb94ac7b09ba231d05b62b83497f2ade69eaa7d8870e15e7461db54913d664ae",
+    "unwanted_part": {
+      "questions": 183,
+      "sessions": 2,
+      "submissions": 183
+    },
+    "unwanted_part_sessions": {
+      "RAN1_D": 83,
+      "RAN2_D": 100
+    },
+    "unwanted_release": {
+      "questions": 79,
+      "sessions": 11,
+      "submissions": 219
+    }
+  }
+}
