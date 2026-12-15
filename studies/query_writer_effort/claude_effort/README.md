@@ -12,6 +12,8 @@ The [effort comparison](effort_comparison.json) contains all 24 model/language/e
 | SQL exact, % (95% interval) | 39.1 (27.1–52.0) | 31.5 (19.0–45.3) | 67.9 (59.6–76.2) |
 | Median delivered full-workload session, seconds | 65 | 73 | 340 |
 
+For Fable, the [full-workload totals](full_repetitions.json) rise from 4,055 to 5,515 in Cypher and from 2,099 to 4,532 in SQL. Dividing each difference by 6,670 gives 21.9 and 36.5 percentage points, respectively, rounded after subtraction.
+
 For the high-effort matched cohort, Fable averaged 34.0/50 on Cypher and 38.0/50 on SQL with the schema alone. With the value list its means were 49.5/50 and 50.0/50. The comparison file gives every model’s means and all ten individual counts for each input. Across the sweep, low-effort Haiku SQL averaged 22.7/50 with the value list and 8.0/50 with the schema alone.
 
 ## Table 10 and deposited responses

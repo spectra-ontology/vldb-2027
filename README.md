@@ -157,6 +157,12 @@ Repeat either checker with `--offline` to verify cached bytes. The linked guide 
 
 [Retrieval restoration](restore/retrieval/README.md) supplies the five WG and plenary frontiers, official source recipes, native parsing commands and FTS construction. [Lexical containment](restore/lexical_containment/README.md) reproduces twelve deterministic routes for all 667 admitted questions. [Dense-reader input replay](restore/dense_retrieval/README.md) reconstructs the 1,334 recorded local-reader requests and documents its separate fresh-query pilot. [The census adapter](restore/census/README.md) provides the original pack and clause auditors with pinned metadata and complete source inventories. Each workflow records its actual source, parsing and execution coverage.
 
+## When does an exact answer test the intended condition?
+
+The [CRDB comparison](restore/crdb_empty_evidence/README.md) shows why the source of a decision matters. All 86 empty pack lookups agree with the Excel result. For 17 of them, the matched spreadsheet row lacks a qualifying status and the working group report supplies it.
+
+Two checks use the submitted queries. In the [archived Opus study](restore/opus_sql_diagnostics/README.md), a shared scope value accounts for 298 errors in 15 groups of queries. On the [five pairs of pack lookups](studies/query_writer_effort/input_diagnostics/README.md#paired-pack-lookups), the query for an existing pack sometimes returns an empty set even when the same pattern correctly answers the empty lookup.
+
 ## Test stored SQL with synthetic counterexamples
 
 Removing the scope condition alone preserves the answers to all 481 questions that require a decision. Removing both scope and source verification changes 29. The [reference-query check](restore/semantic_stress/README.md#reference-queries-on-the-released-snapshot) compares four versions of each query. In the [synthetic insertion test](restore/semantic_stress/README.md#what-the-scope-tests-admit), ten previously exact SQL queries admitted 14 extra rows. Their scope tests matched `doc` inside `subdocument`.

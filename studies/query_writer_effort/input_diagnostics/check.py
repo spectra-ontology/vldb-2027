@@ -86,6 +86,7 @@ def observations():
             require(rid not in runs and rep in set(REPS) and row["assigned"] == 50, rid)
             require(row["packetSha256"] == hashes[row["language"], condition], rid)
             runs[rid] = setting(row), rep, condition
+    recorded = {}
     writers = {key[0] for key, _, _ in runs.values()}
     expected = {((model, effort, lang), rep, condition)
                 for model in writers for effort in ("low", "medium", "high")
@@ -110,13 +111,41 @@ def observations():
                     require((row["rows"] == []) == bool(flag), item)
                 batch = cells[key, rep, condition]
                 require(item not in batch, (row["run"], item))
+                recorded[key, rep, condition, item] = row["recordedExact"]
+                require(row["recordedExact"] in (0, 1) and (status == "scored" or not row["recordedExact"]), item)
                 batch[item] = (flag, status)
                 if key[2] == "cypher" and condition == "schema_domains" and family not in PACK and flag:
                     tests[predicate(query)] += 1
     require(len(items) == 50 and {p for p, f in items.values()} == questions.keys(), "Item IDs")
     require(set(cells) == set(runs.values()) and all(b.keys() == items.keys() for b in cells.values()),
             "Question coverage")
-    return cells, {i: f for i, (_, f) in items.items()}, tests
+    return cells, {i: f for i, (_, f) in items.items()}, tests, recorded
+
+
+def sensitivity(cells, items, recorded):
+    """Recount the first ten repetitions under alternate subsets and archived scoring rules."""
+    order = {i for i, f in items.items() if f in ("clause_neighbours", "first_change", "previous_pack")}
+    require(len(order) == 15, "Order subset")
+    totals, changes = defaultdict(Counter), defaultdict(Counter)
+    for key, rep, arm in cells:
+        if arm != INPUTS[0]:
+            continue
+        for item in items:
+            pair = [cells[key, rep, c][item] for c in INPUTS]
+            variants = ["identity", "recorded"]
+            if item in order:
+                variants.append("orderOnly")
+            if all(status != "missing" for _, status in pair):
+                variants.append("bothSubmitted")
+            if all(status == "scored" for _, status in pair):
+                variants.append("bothCompleted")
+            for name in variants:
+                a, b = [recorded[key, rep, c, item] if name == "recorded" else flag
+                        for c, (flag, _) in zip(INPUTS, pair)]
+                totals[name].update(pairs=1, schema_only=a, schema_domains=b)
+                changes[name][key] += b - a
+    return {name: {**total, "bySetting": directions(changes[name].values())}
+            for name, total in totals.items()}
 
 
 def directions(values):
@@ -219,11 +248,11 @@ def serialization(tests):
 
 
 def build():
-    cells, items, tests = observations()
+    cells, items, tests, recorded = observations()
     metrics, series = check_scores(cells, items)
     cypher = {"exactDecisionWithLists": sum(tests.values()), "withScopeText": tests["containsScopeText"],
               "withoutScopeText": sum(tests.values()) - tests["containsScopeText"], **serialization(tests)}
-    return {"groups": metrics, "cypher": cypher, "repetitions": REPS,
+    return {"sensitivity": sensitivity(cells, items, recorded), "groups": metrics, "cypher": cypher, "repetitions": REPS,
             "columns": ["model", "effort", "language", *INPUTS], "exactByRun": series}
 
 
