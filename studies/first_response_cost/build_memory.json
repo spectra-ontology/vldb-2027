@@ -1,0 +1,31 @@
+{
+  "metric": "GNU time maximum resident set size in KiB for each disposition build. Each digest joins the original timing file to build_records.json.",
+  "records": [
+    {
+      "wg": "RAN1",
+      "max_rss_KiB": 6034496,
+      "time_file_sha256": "72c6a39252b9f4d2e69d7551eca8289c16bd6b72a61a096d591be945ffcfd769"
+    },
+    {
+      "wg": "RAN2",
+      "max_rss_KiB": 6009568,
+      "time_file_sha256": "591477e0532d8baac0eed8e4c6c47f484623766d39fe23879558ab4b12900ba1"
+    },
+    {
+      "wg": "RAN3",
+      "max_rss_KiB": 4197180,
+      "time_file_sha256": "e42bfcca479d2dc8369c6244d50082b4cc54efb5cd8db87d9aba65045b53aad8"
+    },
+    {
+      "wg": "RAN4",
+      "max_rss_KiB": 12751932,
+      "time_file_sha256": "1ca07e48b93e4271f1eee0a47b3d3c2426727e61bbe682648bf5926149f20e5d"
+    },
+    {
+      "wg": "RAN5",
+      "max_rss_KiB": 9415180,
+      "time_file_sha256": "778f643cfade1c231c45f031dfd6dcd21c7c5178af94c1b200af41ccd344b2a0"
+    }
+  ],
+  "highest_bytes": 13057978368
+}

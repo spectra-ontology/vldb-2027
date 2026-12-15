@@ -1,0 +1,183 @@
+--- a/scripts/tsg/RAN/formal/common/document_decision_storage.py
++++ b/scripts/tsg/RAN/formal/common/document_decision_storage.py
+@@ -246,6 +246,16 @@
+     return re.sub(r'(?:[-_]e|_Electronic)$', '', str(value), flags=re.I)
+
+
++def document_receipt_key(meeting, target, locator):
++    """Match Bis/bis in a meeting number without merging electronic meetings.
++
++    The stored spelling, source path, document number and locator stay intact.
++    The caller also checks the actual report bytes and quoted passage.
++    """
++    meeting = re.sub(r'(?<=[0-9])bis(?=(?:[-_]e|_Electronic)?\Z)', 'bis', meeting, flags=re.I | re.ASCII)
++    return meeting, target, locator
++
++
+ def check_own_header_adjudication(review, root):
+     """Bind a literal cover-label typo to original member bytes and exact rows."""
+     import decision_disposition as d
+@@ -376,7 +386,7 @@
+     raw = path.read_bytes()
+     reviews = {}
+     for review in json.loads(raw)['reviews']:
+-        key = (review['meetingId'], review['targetTdocNumber'], review['decisionEvidence']['locator'])
++        key = document_receipt_key(review['meetingId'], review['targetTdocNumber'], review['decisionEvidence']['locator'])
+         if key in reviews:
+             raise ValueError('Duplicate document identity review')
+         if review['identityStatus'] not in {'same_document_source_verified', 'same_document_metadata_discrepancy', 'identity_conflict',
+@@ -485,7 +495,8 @@
+         return None
+     stat = path.stat()
+     locator = document_evidence_locator(event)
+-    review = _document_identity_reviews(str(path), stat.st_mtime_ns, stat.st_size).get((event['meeting_id'], target, locator))
++    key = document_receipt_key(event['meeting_id'], target, locator)
++    review = _document_identity_reviews(str(path), stat.st_mtime_ns, stat.st_size).get(key)
+     if review:
+         import decision_disposition as d
+         receipt = review['decisionEvidence']
+@@ -516,7 +527,7 @@
+     raw = path.read_bytes()
+     aliases = {}
+     for alias in json.loads(raw)['aliases']:
+-        key = (alias['meetingId'], alias['sourceTdocNumber'], alias['decisionEvidence']['locator'])
++        key = document_receipt_key(alias['meetingId'], alias['sourceTdocNumber'], alias['decisionEvidence']['locator'])
+         if key in aliases or not re.fullmatch(r'R[1-5]-\d{6,8}', alias['resolvedTdocNumber']):
+             raise ValueError('Invalid or duplicate entry-specific target alias')
+         for evidence in alias['actualDocumentEvidence']:
+@@ -570,7 +581,8 @@
+         return target, None
+     stat = path.stat()
+     locator = document_evidence_locator(event)
+-    alias = _target_aliases(str(path), stat.st_mtime_ns, stat.st_size).get((event['meeting_id'], target, locator))
++    key = document_receipt_key(event['meeting_id'], target, locator)
++    alias = _target_aliases(str(path), stat.st_mtime_ns, stat.st_size).get(key)
+     if alias:
+         import decision_disposition as d
+         source = root / event['document_entry']['sourcePath']
+--- a/scripts/tsg/RAN/formal/common/build_annex_identity_reviews.py
++++ b/scripts/tsg/RAN/formal/common/build_annex_identity_reviews.py
+@@ -30,7 +30,7 @@
+
+ import decision_disposition as d
+ from document_decision_source import annex_cr_table_events, annex_source_evidence
+-from document_decision_storage import check_annex_own_cr_fields, document_evidence_locator
++from document_decision_storage import check_annex_own_cr_fields, document_evidence_locator, document_receipt_key
+ from common.atomic_io import write_text_atomic
+
+ CR_FORM = re.compile(r'(?<![\w.])(?:(?:TS|TR)\s*)?(\d{2,3}\.\d{3}(?:-\d+)?)>?\s*\|\s*CR\s*\|\s*([^|]*)\|\s*(?:⌘\s*)?rev\s*\|\s*([^|]*)\|'
+@@ -182,7 +182,7 @@
+         return added, counts
+     events, _ = annex_cr_table_events(report, root)
+     for event in events:
+-        key = (event['meeting_id'], event['subject_tdoc'], document_evidence_locator(event))
++        key = document_receipt_key(event['meeting_id'], event['subject_tdoc'], document_evidence_locator(event))
+         if key in present:
+             counts['already_reviewed'] += 1
+             continue
+@@ -196,6 +196,16 @@
+     return added, counts
+
+
++def receipt_keys(reviews):
++    keys = set()
++    for row in reviews:
++        key = document_receipt_key(row['meetingId'], row['targetTdocNumber'], row['decisionEvidence']['locator'])
++        if key in keys:
++            raise ValueError(f'Duplicate document identity review: {key}')
++        keys.add(key)
++    return keys
++
++
+ def main() -> None:
+     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+     parser.add_argument('--wg', required=True)
+@@ -207,7 +217,7 @@
+     corpus = root / f'data/corpus/tsg/RAN/formal/meetings/{args.wg}/derived'
+     out = args.out or root / f'ontology/input/tsg/RAN/formal/meetings/{args.wg}/document_decision_identity_reviews.json'
+     payload = json.loads(out.read_text()) if out.exists() else {'schema': 1, 'scope': '', 'reviews': []}
+-    present = {(r['meetingId'], r['targetTdocNumber'], r['decisionEvidence']['locator']) for r in payload['reviews']}
++    present = receipt_keys(payload['reviews'])
+     counts: collections.Counter = collections.Counter()
+     added = []
+     reports = sorted((root / f'ontology/output/tsg/RAN/formal/parsed_reports/{args.wg}').glob('*.json'))
+@@ -215,6 +225,8 @@
+         for found, counted in pool.map(reviews_of, [(str(path), args.wg, present) for path in reports]):
+             added += found
+             counts += counted
++    # Distinct workers may have proposed the same row. Check before writing.
++    receipt_keys(payload['reviews'] + added)
+     print(json.dumps({'wg': args.wg, 'added': len(added), **counts}, ensure_ascii=False))
+     if args.dry_run or not added:
+         return
+--- a/scripts/tsg/RAN/formal/common/test_document_decision_storage.py
++++ b/scripts/tsg/RAN/formal/common/test_document_decision_storage.py
+@@ -193,6 +193,68 @@
+                 'decisionText': 'Decision: The document was agreed.', 'sourcePath': 'source.docx',
+                 'documentType': 'CR', 'typeBlock': 1, 'headerText': 'R5-213430 title'}}
+
++    def test_bis_receipt_applies_to_exact_source_and_keeps_original_meeting(self):
++        with tempfile.TemporaryDirectory() as directory:
++            root = Path(directory)
++            (root / '.git').mkdir()
++            event = dict(self.event(), meeting_id='RAN5#91bis', body_blocks=[0, 1])
++            target = event['subject_tdoc']
++            phase1 = root / 'ontology/output/tsg/RAN/formal/instances/phase-1/RAN5/tdocs.jsonld'
++            phase1.parent.mkdir(parents=True)
++            phase1.write_text(json.dumps({'@graph': []}))
++            source = root / event['document_entry']['sourcePath']
++            text = target + ' Decision: Withdrawn'
++            self.write_synthetic_docx(source, [text])
++            evidence = dict(self.synthetic_receipt(root, source), quote=text,
++                            locator=storage.document_evidence_locator(event))
++            review = {'meetingId': 'RAN5#91Bis', 'targetTdocNumber': target,
++                      'decisionEvidence': evidence, 'actualDocumentEvidence': [],
++                      'identityStatus': 'unresolved_source_document', 'inventoryReason': 'missing'}
++            path = root / 'ontology/input/tsg/RAN/formal/meetings/RAN5/document_decision_identity_reviews.json'
++            path.parent.mkdir(parents=True)
++            path.write_text(json.dumps({'reviews': [review]}))
++            for label in ('91Bis', '91bis', '91BIS'):
++                code, method = storage.assess_document_identity(
++                    dict(event, meeting_id='RAN5#' + label), target, 'withdrawn', {}, root)
++                self.assertEqual((code, method['sourceDispositionCode']), ('ambiguous', 'withdrawn'))
++                self.assertEqual(method['rule'], 'source_target_identity_review_pending')
++                self.assertEqual(method['identityReview']['meetingId'], review['meetingId'])
++            for label in ('91', '91bis-e', '91bis_Electronic', '92bis'):
++                other = dict(event, meeting_id='RAN5#' + label)
++                self.assertIsNone(storage.document_identity_review(other, target, root))
++            self.assertIsNone(storage.document_identity_review(event, 'R5-213431', root))
++            self.assertIsNone(storage.document_identity_review(dict(event, body_blocks=[0, 2]), target, root))
++            for field in ('path', 'sha256', 'quote'):
++                with self.subTest(field=field):
++                    changed = dict(evidence, **{field: 'mismatched-' + field})
++                    path.write_text(json.dumps({'reviews': [dict(review, decisionEvidence=changed)]}))
++                    storage._document_identity_reviews.cache_clear()
++                    with self.assertRaisesRegex(ValueError, 'report source changed'):
++                        storage.document_identity_review(event, target, root)
++            import build_annex_identity_reviews as builder
++            collision = [review, dict(review, meetingId=event['meeting_id'])]
++            path.write_text(json.dumps({'reviews': collision}))
++            with self.assertRaisesRegex(ValueError, 'Duplicate document identity review'):
++                storage.document_identity_review(event, target, root)
++            with self.assertRaisesRegex(ValueError, 'Duplicate document identity review'):
++                builder.receipt_keys(collision)
++
++    def test_bis_alias_rejects_conflicting_receipts(self):
++        with tempfile.TemporaryDirectory() as directory:
++            root = Path(directory)
++            target = 'R3-9990001'
++            event, = self.synthetic_alias_events(root, 'RAN3', {target: 'R3-990001'})
++            event['meeting_id'] += 'bis'
++            path = root / 'ontology/input/tsg/RAN/formal/meetings/RAN3/document_decision_target_aliases.json'
++            alias, = json.loads(path.read_text())['aliases']
++            alias['meetingId'] += 'Bis'
++            path.write_text(json.dumps({'aliases': [alias]}))
++            self.assertEqual(storage.resolve_document_target(event, target, root)[0], 'R3-990001')
++            other = dict(alias, meetingId=event['meeting_id'], resolvedTdocNumber='R3-990002')
++            path.write_text(json.dumps({'aliases': [alias, other]}))
++            with self.assertRaisesRegex(ValueError, 'duplicate entry-specific target alias'):
++                storage.resolve_document_target(event, target, root)
++
+     def test_electronic_meeting_keeps_actual_phase1_iri(self):
+         indexes = {'meetings': {('RAN5#91',): ['tdoc:meeting/RAN5_91-e']},
+                    'agenda_items': {('91', '7.1'): ['tdoc:agenda/91-7.1']}}

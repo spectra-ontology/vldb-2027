@@ -1,6 +1,6 @@
 # Review-dependent gold and subset-score replay
 
-This workflow connects the public identity-review receipts to the benchmark's exact gold evidence and recomputes the complete stored-response sensitivity. It reconstructs **242 of 1,640 gold evidence rows in 99 of 667 items**, comprising **53 RAN1 and 46 RAN2 items**, from all 358,062 released disposition records. Every dependent gold evidence row has `source_verified` status.
+This workflow counts gold evidence linked to an identity review embedded in the stored assessment and recomputes the complete stored-response sensitivity. It reconstructs **242 of 1,640 gold evidence rows in 99 of 667 items**, comprising **53 RAN1 and 46 RAN2 items**, from all 358,062 released disposition records. Every dependent gold evidence row has `source_verified` status. A [separate check](../../restore/IDENTITY.md) matches the source passage and document across receipts.
 
 The replay compares all **37 conditions × 2 scoring rules × 4 subsets = 296 complete score cells** with the original analysis. Each comparison includes the correct count, subset denominator and share. Question hashes, missing/duplicate/stale response counts and separately recorded electronic meetings retain the published scoring contract.
 

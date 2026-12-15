@@ -98,7 +98,7 @@ recovered JSONL artifacts match the retained originals byte for byte.
 the first-stage accounting to the initial execution artifacts.
 
 `build_records.json` records the 3,573.48-second disposition build from prepared
-document text and the verified 358,062-record result. `summary.json` also exposes
+document text and the verified 358,062-record result. The [peak resident memory readings](build_memory.json) share the timing-file hashes in this record. RAN4 reached 12,751,932 KiB (13.1 GB, decimal). `summary.json` also exposes
 descriptive build-time equivalents under the observed unequal batch sizes. It
 uses exact seconds and rounds an item threshold upward: median equivalents are
 123 SQL items and 122 Cypher items; mean equivalents are 115 and 112. The
