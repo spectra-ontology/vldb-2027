@@ -10,7 +10,7 @@ From the release root, run this command on Linux with Python 3.10 or later. It u
 python3 -B restore/identity_answers.py
 ```
 
-The [source comparison](identity_join.py) matches the document number, source path, SHA-256 and passage locator. It checks the meeting name separately, so `RAN4#86Bis` and `RAN4#86bis` can refer to the same meeting. The [answer check](identity_answers.py) removes each set of decisions in a fresh copy and compares every reference result with its frozen row set. Expect 964 matches in each direction for each exclusion. The original release files stay unchanged.
+The [source comparison](identity_join.py) matches the document number, source path, SHA-256 and passage locator. It checks the meeting name separately, so `RAN4#86Bis` and `RAN4#86bis` can refer to the same meeting. The [answer check](identity_answers.py) removes each set of decisions in a fresh copy and compares every reference result with its frozen row set. Expect 964 matches in each direction for each exclusion. A third check applies the recorded changes to a temporary copy. The original release files stay unchanged.
 
 ## What the join establishes
 
@@ -32,13 +32,16 @@ For the main answers, [the dependency study](../studies/disposition_reading/fini
 
 Only RAN4 changes in the two sensitivity checks. Withholding the six unresolved cases also preserves the six RAN4 [operator answers](../studies/operator_pilot/frozen/selection_and_gold.json) and 15 RAN4 [witness answers](../studies/semantic_witnesses/measurement/selection_and_gold.json). Withholding all 40 changes one separate witness, the grouped counts for RAN4#80bis. The distinct-document counts fall from 472 to 471 for agreements and from 64 to 63 for endorsements. Both removed decisions have metadata discrepancies and resolved identities.
 
-The [builder patch](bis-receipts.patch) matches the spelling of the numeric meeting suffix `Bis` or `bis` while preserving meeting numbers and electronic-session suffixes. It rejects duplicate normalized keys and keeps the checks on target, passage, file hash and quotation. Four pending decisions also have reviews that resolve metadata differences, so a new build can change their status. The exclusion checks hold the published questions fixed and test only the removal of decisions.
+The [builder patch](bis-receipts.patch) matches the spelling of the numeric meeting suffix `Bis` or `bis` while preserving meeting numbers and electronic-session suffixes. It rejects duplicate normalized keys and keeps the checks on target, passage, file hash and quotation. We reassessed those 40 entries against the reports using the patched builder. Six verified decisions became pending. Four pending decisions became verified (two agreements and two revisions). The [comparison](bis-comparison.json) records all 40 outcomes. Its hash for `document_decision_storage.py` refers to the patched file. Applying just these ten changes to the frozen SQLite partition gives 333,537 verified decisions across all five groups. All 964 reference answers and all six RAN4 operator answers hold. The same separate witness changes, this time from 472 to 473 agreements and 239 to 241 revisions. All three checks use the original question sets.
 
-The historical code and measurements remain available for replay. To exercise the 51 storage tests on the corrected implementation in a temporary copy, use Python 3.10 and GNU patch from the release root.
+## Test the patch
+
+The optional builder tests use GNU patch, Python 3.11 and the Python packages below, including the Neo4j driver for exception types. Run these commands from the release root in an activated virtual environment.
 
 ```sh
 (
 set -eu
+python3 -m pip install -r requirements-sources.txt neo4j==5.28.3
 scratch=$(mktemp -d)
 trap 'rm -rf -- "$scratch"' EXIT
 cp -R code/scripts "$scratch/"
@@ -47,3 +50,5 @@ patch -s -d "$scratch" -p1 < restore/bis-receipts.patch
 python3 -B -m unittest discover -s "$scratch/scripts/tsg/RAN/formal/common" -p test_document_decision_storage.py
 )
 ```
+
+Expect 51 passing tests. The [answer check](identity_answers.py) uses the recorded outcomes and runs with the Python standard library alone.

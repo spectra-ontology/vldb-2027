@@ -1,0 +1,1115 @@
+{
+  "summary": {
+    "comparison": "RAN4 dispositions assessed with bis-receipts.patch, compared with the frozen records",
+    "scope": "Only the 40 RAN4 spelling differences, with reference queries checked on the RAN4 partition in memory",
+    "sha256": {
+      "decision_dispositions.jsonld.gz": "11269df9ec3d74dc64d646e9679a5949a5763da25da16d41fd434d315ec1d704",
+      "document_decision_storage.py": "f9a112ba7339841025f64739c6ee1f4da717b751c9e888ad890acc9ba61e9ecd",
+      "decision_disposition.py": "9cb674a1a13d96e1c82712c5fddc9da9668aa560759c8586abea1c710677fc2d",
+      "document_decision_source.py": "209a0796a3f1ddb3fb82cb6f5e7f1844b1e83402175ff62764fca49ec95c4e51",
+      "original_RAN4_receipt": "27d1c45a4d593aee2ef78dea42748d506af340a5918e171349f18f31cdf88cc8",
+      "published_RAN4_receipt": "d78b617f92352a1497c51a6591390e827874d84dc37a0e928151ab3eba393115"
+    },
+    "document_identity_reviews_checked": 1571,
+    "disposition_identity_reviews_checked": 4,
+    "overrides": 0,
+    "transitions": {
+      "noted -> noted": 8,
+      "agreed -> agreed": 9,
+      "ambiguous -> revised": 2,
+      "ambiguous -> agreed": 2,
+      "endorsed -> endorsed": 3,
+      "withdrawn -> ambiguous": 5,
+      "revised -> ambiguous": 1,
+      "ambiguous -> ambiguous": 3,
+      "not_treated -> not_treated": 3,
+      "revised -> revised": 3,
+      "postponed -> postponed": 1
+    },
+    "code_changes": 10,
+    "status_changes": {
+      "source_verified -> source_verified": 27,
+      "pending -> source_verified": 4,
+      "source_verified -> pending": 6,
+      "pending -> pending": 3
+    },
+    "queries": {
+      "partition": "RAN4",
+      "checked": {
+        "items_final_cr_side": 139,
+        "items_final_container_side": 139,
+        "headroom_cr_side": 59,
+        "headroom_container_side": 59,
+        "operator_pilot/frozen": 6,
+        "semantic_witnesses/measurement": 15
+      },
+      "differences": [
+        {
+          "id": "RAN4-witness-meeting_duplicates",
+          "removed": [
+            [
+              "agreed",
+              "472"
+            ],
+            [
+              "revised",
+              "239"
+            ]
+          ],
+          "added": [
+            [
+              "agreed",
+              "473"
+            ],
+            [
+              "revised",
+              "241"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "rows": [
+    {
+      "dispositionId": "RAN4:DOC-78bis-R4-162182-b6714:R4-162182",
+      "@id": "tdoc:decision-disposition/dd678b5cbdb7f2a958c8eb39913a2d2f02ecf5fd033dc08f862e46c59c50a25e",
+      "target": "R4-162182",
+      "report_sha256": "fb14fdb838c028061e9e47fdfa09604da416f2bce9499a183db541894c0c7c00",
+      "locator": "word/document.xml accepted body blocks [6700,6715)",
+      "receipt_meeting": "RAN4#78Bis",
+      "event_meeting": "RAN4#78bis",
+      "identity_status": "same_document_metadata_discrepancy",
+      "report_code": "noted",
+      "document_layer_code": "noted",
+      "secondary_override": false,
+      "resolved_target": "R4-162182",
+      "before": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "noted",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      },
+      "after": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "noted",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      }
+    },
+    {
+      "dispositionId": "RAN4:DOC-80bis-R4-168706-b2109:R4-168706",
+      "@id": "tdoc:decision-disposition/b6a9e554b28e3f6191d227f9240cdda33e08a47a11836cbb676f09714c105634",
+      "target": "R4-168706",
+      "report_sha256": "918b7640989b1903dc5dda6b3ec21f2c7177300c8d4faf4f19ba8da6162f0995",
+      "locator": "word/document.xml accepted body blocks [2100,2110)",
+      "receipt_meeting": "RAN4#80Bis",
+      "event_meeting": "RAN4#80bis",
+      "identity_status": "same_document_metadata_discrepancy",
+      "report_code": "agreed",
+      "document_layer_code": "agreed",
+      "secondary_override": false,
+      "resolved_target": "R4-168706",
+      "before": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "agreed",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      },
+      "after": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "agreed",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      }
+    },
+    {
+      "dispositionId": "RAN4:DOC-80bis-R4-168965-b4606:R4-168965",
+      "@id": "tdoc:decision-disposition/a4726b1a1305324f45ae7539c8cbf30dd0892f9f71a737ae4e36db0684bbeffc",
+      "target": "R4-168965",
+      "report_sha256": "918b7640989b1903dc5dda6b3ec21f2c7177300c8d4faf4f19ba8da6162f0995",
+      "locator": "word/document.xml accepted body blocks [4595,4607)",
+      "receipt_meeting": "RAN4#80Bis",
+      "event_meeting": "RAN4#80bis",
+      "identity_status": "same_document_metadata_discrepancy",
+      "report_code": "revised",
+      "document_layer_code": "revised",
+      "secondary_override": false,
+      "resolved_target": "R4-168965",
+      "before": {
+        "status": "pending",
+        "scope": "undetermined",
+        "code": "ambiguous",
+        "rule": "source_target_identity_conflict"
+      },
+      "after": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "revised",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      }
+    },
+    {
+      "dispositionId": "RAN4:DOC-80bis-R4-169006-b4618:R4-169006",
+      "@id": "tdoc:decision-disposition/b1b84988100704737a4849de8f4dd4f4114c65548433f9c40ff8404be6de7c9c",
+      "target": "R4-169006",
+      "report_sha256": "918b7640989b1903dc5dda6b3ec21f2c7177300c8d4faf4f19ba8da6162f0995",
+      "locator": "word/document.xml accepted body blocks [4607,4619)",
+      "receipt_meeting": "RAN4#80Bis",
+      "event_meeting": "RAN4#80bis",
+      "identity_status": "same_document_metadata_discrepancy",
+      "report_code": "agreed",
+      "document_layer_code": "agreed",
+      "secondary_override": false,
+      "resolved_target": "R4-169006",
+      "before": {
+        "status": "pending",
+        "scope": "undetermined",
+        "code": "ambiguous",
+        "rule": "source_target_identity_conflict"
+      },
+      "after": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "agreed",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      }
+    },
+    {
+      "dispositionId": "RAN4:DOC-80bis-R4-167835-b4630:R4-167835",
+      "@id": "tdoc:decision-disposition/320a9a5d49c139e6a354ac911f470946ede4659a7419a1a379201c50fe5a9363",
+      "target": "R4-167835",
+      "report_sha256": "918b7640989b1903dc5dda6b3ec21f2c7177300c8d4faf4f19ba8da6162f0995",
+      "locator": "word/document.xml accepted body blocks [4619,4631)",
+      "receipt_meeting": "RAN4#80Bis",
+      "event_meeting": "RAN4#80bis",
+      "identity_status": "same_document_metadata_discrepancy",
+      "report_code": "revised",
+      "document_layer_code": "revised",
+      "secondary_override": false,
+      "resolved_target": "R4-167835",
+      "before": {
+        "status": "pending",
+        "scope": "undetermined",
+        "code": "ambiguous",
+        "rule": "source_target_identity_conflict"
+      },
+      "after": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "revised",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      }
+    },
+    {
+      "dispositionId": "RAN4:DOC-80bis-R4-168698-b10082:R4-168698",
+      "@id": "tdoc:decision-disposition/03e5f7f6753bdf619072deb177b52d91825b01e8ba2904eef6c63b3181469a5b",
+      "target": "R4-168698",
+      "report_sha256": "918b7640989b1903dc5dda6b3ec21f2c7177300c8d4faf4f19ba8da6162f0995",
+      "locator": "word/document.xml accepted body blocks [10076,10083)",
+      "receipt_meeting": "RAN4#80Bis",
+      "event_meeting": "RAN4#80bis",
+      "identity_status": "same_document_metadata_discrepancy",
+      "report_code": "endorsed",
+      "document_layer_code": "endorsed",
+      "secondary_override": false,
+      "resolved_target": "R4-168698",
+      "before": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "endorsed",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      },
+      "after": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "endorsed",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      }
+    },
+    {
+      "dispositionId": "RAN4:DOC-84bis-R4-1711179-b845:R4-1711179",
+      "@id": "tdoc:decision-disposition/18aa7d4239d29e413b57e04849e2a6117ffd1d0c80119e12823e18b9b3c963db",
+      "target": "R4-1711179",
+      "report_sha256": "cdba766eba1db77a56bd7d3f98dd838743b9d010a1273640281a2d1168b00379",
+      "locator": "word/document.xml accepted body blocks [839,846)",
+      "receipt_meeting": "RAN4#84Bis",
+      "event_meeting": "RAN4#84bis",
+      "identity_status": "same_document_metadata_discrepancy",
+      "report_code": "agreed",
+      "document_layer_code": "agreed",
+      "secondary_override": false,
+      "resolved_target": "R4-1711179",
+      "before": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "agreed",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      },
+      "after": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "agreed",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      }
+    },
+    {
+      "dispositionId": "RAN4:DOC-84bis-R4-1711180-b853:R4-1711180",
+      "@id": "tdoc:decision-disposition/888c285b90744d3e3b73d7e32b36d8478c563bb05aea902030d1ee33ba35fccb",
+      "target": "R4-1711180",
+      "report_sha256": "cdba766eba1db77a56bd7d3f98dd838743b9d010a1273640281a2d1168b00379",
+      "locator": "word/document.xml accepted body blocks [847,854)",
+      "receipt_meeting": "RAN4#84Bis",
+      "event_meeting": "RAN4#84bis",
+      "identity_status": "same_document_metadata_discrepancy",
+      "report_code": "agreed",
+      "document_layer_code": "agreed",
+      "secondary_override": false,
+      "resolved_target": "R4-1711180",
+      "before": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "agreed",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      },
+      "after": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "agreed",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      }
+    },
+    {
+      "dispositionId": "RAN4:DOC-84bis-R4-1711182-b870:R4-1711182",
+      "@id": "tdoc:decision-disposition/0953ae06a6e27b32d95e22204b378442807833b930114ef37632c1c9df426e40",
+      "target": "R4-1711182",
+      "report_sha256": "cdba766eba1db77a56bd7d3f98dd838743b9d010a1273640281a2d1168b00379",
+      "locator": "word/document.xml accepted body blocks [865,871)",
+      "receipt_meeting": "RAN4#84Bis",
+      "event_meeting": "RAN4#84bis",
+      "identity_status": "same_document_metadata_discrepancy",
+      "report_code": "agreed",
+      "document_layer_code": "agreed",
+      "secondary_override": false,
+      "resolved_target": "R4-1711182",
+      "before": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "agreed",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      },
+      "after": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "agreed",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      }
+    },
+    {
+      "dispositionId": "RAN4:DOC-84bis-R4-1711183-b877:R4-1711183",
+      "@id": "tdoc:decision-disposition/38204c7c6f6b6a0fba29168c5ec68f60a6d5e373707f27f9138450547ff4b96a",
+      "target": "R4-1711183",
+      "report_sha256": "cdba766eba1db77a56bd7d3f98dd838743b9d010a1273640281a2d1168b00379",
+      "locator": "word/document.xml accepted body blocks [872,878)",
+      "receipt_meeting": "RAN4#84Bis",
+      "event_meeting": "RAN4#84bis",
+      "identity_status": "same_document_metadata_discrepancy",
+      "report_code": "agreed",
+      "document_layer_code": "agreed",
+      "secondary_override": false,
+      "resolved_target": "R4-1711183",
+      "before": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "agreed",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      },
+      "after": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "agreed",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      }
+    },
+    {
+      "dispositionId": "RAN4:DOC-84bis-R4-1711671-b1364:R4-1711671",
+      "@id": "tdoc:decision-disposition/56c52a05b9685bcac44a5c3f42da952de21ec3e7944d831bd7e3afd63ec7f529",
+      "target": "R4-1711671",
+      "report_sha256": "cdba766eba1db77a56bd7d3f98dd838743b9d010a1273640281a2d1168b00379",
+      "locator": "word/document.xml accepted body blocks [1359,1365)",
+      "receipt_meeting": "RAN4#84Bis",
+      "event_meeting": "RAN4#84bis",
+      "identity_status": "same_document_metadata_discrepancy",
+      "report_code": "agreed",
+      "document_layer_code": "agreed",
+      "secondary_override": false,
+      "resolved_target": "R4-1711671",
+      "before": {
+        "status": "pending",
+        "scope": "undetermined",
+        "code": "ambiguous",
+        "rule": "source_target_identity_conflict"
+      },
+      "after": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "agreed",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      }
+    },
+    {
+      "dispositionId": "RAN4:DOC-84bis-R4-1711173-b2699:R4-1711173",
+      "@id": "tdoc:decision-disposition/fb86ce65a73467b0fcb7d936ea0d3fb47a8663d21769e78f26c9d2ed811d79ae",
+      "target": "R4-1711173",
+      "report_sha256": "cdba766eba1db77a56bd7d3f98dd838743b9d010a1273640281a2d1168b00379",
+      "locator": "word/document.xml accepted body blocks [2694,2700)",
+      "receipt_meeting": "RAN4#84Bis",
+      "event_meeting": "RAN4#84bis",
+      "identity_status": "same_document_metadata_discrepancy",
+      "report_code": "agreed",
+      "document_layer_code": "agreed",
+      "secondary_override": false,
+      "resolved_target": "R4-1711173",
+      "before": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "agreed",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      },
+      "after": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "agreed",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      }
+    },
+    {
+      "dispositionId": "RAN4:DOC-86bis-R4-1805006-b1485:R4-1805006",
+      "@id": "tdoc:decision-disposition/522b838f81c1d5367017ff58ed13d788070695094cde140ac95817d69a8b9781",
+      "target": "R4-1805006",
+      "report_sha256": "85f404c4998b0ec93cf5a36c456d9009274dd657f1f77d54f1e490dc7906ce83",
+      "locator": "word/document.xml accepted body blocks [1475,1486)",
+      "receipt_meeting": "RAN4#86Bis",
+      "event_meeting": "RAN4#86bis",
+      "identity_status": "unresolved_source_document",
+      "report_code": "withdrawn",
+      "document_layer_code": "ambiguous",
+      "secondary_override": false,
+      "resolved_target": "R4-1805006",
+      "before": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "withdrawn",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      },
+      "after": {
+        "status": "pending",
+        "scope": "undetermined",
+        "code": "ambiguous",
+        "rule": "source_target_identity_review_pending"
+      }
+    },
+    {
+      "dispositionId": "RAN4:DOC-88bis-R4-1813647-b1154:R4-1813647",
+      "@id": "tdoc:decision-disposition/e5874329344d6ea30dfa83e7c0406fad93582846ed609f5e04b9813b251b3cf6",
+      "target": "R4-1813647",
+      "report_sha256": "8cf2bd277e53f5fdfda14dc8ef1556a3f5d2edb27e986cebe5692a0a50715d94",
+      "locator": "word/document.xml accepted body blocks [1142,1155)",
+      "receipt_meeting": "RAN4#88Bis",
+      "event_meeting": "RAN4#88bis",
+      "identity_status": "unresolved_source_document",
+      "report_code": "revised",
+      "document_layer_code": "ambiguous",
+      "secondary_override": false,
+      "resolved_target": "R4-1813647",
+      "before": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "revised",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      },
+      "after": {
+        "status": "pending",
+        "scope": "undetermined",
+        "code": "ambiguous",
+        "rule": "source_target_identity_review_pending"
+      }
+    },
+    {
+      "dispositionId": "RAN4:DOC-88bis-R4-1813717-b1163:R4-1813717",
+      "@id": "tdoc:decision-disposition/be85715ab89faf8cd3a96969308f81576a285eb9263612d138cb76c1aa448249",
+      "target": "R4-1813717",
+      "report_sha256": "8cf2bd277e53f5fdfda14dc8ef1556a3f5d2edb27e986cebe5692a0a50715d94",
+      "locator": "word/document.xml accepted body blocks [1155,1164)",
+      "receipt_meeting": "RAN4#88Bis",
+      "event_meeting": "RAN4#88bis",
+      "identity_status": "same_document_metadata_discrepancy",
+      "report_code": "noted",
+      "document_layer_code": "noted",
+      "secondary_override": false,
+      "resolved_target": "R4-1813717",
+      "before": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "noted",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      },
+      "after": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "noted",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      }
+    },
+    {
+      "dispositionId": "RAN4:DOC-88bis-R4-1813648-b1169:R4-1813648",
+      "@id": "tdoc:decision-disposition/596f6747fedef4d9ab4e4c12a108d9d09c6a4fae6b4f50455d13e13d612e51c8",
+      "target": "R4-1813648",
+      "report_sha256": "8cf2bd277e53f5fdfda14dc8ef1556a3f5d2edb27e986cebe5692a0a50715d94",
+      "locator": "word/document.xml accepted body blocks [1164,1170)",
+      "receipt_meeting": "RAN4#88Bis",
+      "event_meeting": "RAN4#88bis",
+      "identity_status": "unresolved_source_document",
+      "report_code": "withdrawn",
+      "document_layer_code": "ambiguous",
+      "secondary_override": false,
+      "resolved_target": "R4-1813648",
+      "before": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "withdrawn",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      },
+      "after": {
+        "status": "pending",
+        "scope": "undetermined",
+        "code": "ambiguous",
+        "rule": "source_target_identity_review_pending"
+      }
+    },
+    {
+      "dispositionId": "RAN4:DOC-88bis-R4-1813649-b1175:R4-1813649",
+      "@id": "tdoc:decision-disposition/b03d4197d89d084f1fd72a577ab1fdb1318f2e3c8ebf7dc909d2b4c3a3253b39",
+      "target": "R4-1813649",
+      "report_sha256": "8cf2bd277e53f5fdfda14dc8ef1556a3f5d2edb27e986cebe5692a0a50715d94",
+      "locator": "word/document.xml accepted body blocks [1170,1176)",
+      "receipt_meeting": "RAN4#88Bis",
+      "event_meeting": "RAN4#88bis",
+      "identity_status": "unresolved_source_document",
+      "report_code": "withdrawn",
+      "document_layer_code": "ambiguous",
+      "secondary_override": false,
+      "resolved_target": "R4-1813649",
+      "before": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "withdrawn",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      },
+      "after": {
+        "status": "pending",
+        "scope": "undetermined",
+        "code": "ambiguous",
+        "rule": "source_target_identity_review_pending"
+      }
+    },
+    {
+      "dispositionId": "RAN4:DOC-88bis-R4-1813650-b1181:R4-1813650",
+      "@id": "tdoc:decision-disposition/6f3f3b70dd7c027d9184493f341aa6fadfd8484eade8577fc97a9c68eb9dff3b",
+      "target": "R4-1813650",
+      "report_sha256": "8cf2bd277e53f5fdfda14dc8ef1556a3f5d2edb27e986cebe5692a0a50715d94",
+      "locator": "word/document.xml accepted body blocks [1176,1182)",
+      "receipt_meeting": "RAN4#88Bis",
+      "event_meeting": "RAN4#88bis",
+      "identity_status": "unresolved_source_document",
+      "report_code": "withdrawn",
+      "document_layer_code": "ambiguous",
+      "secondary_override": false,
+      "resolved_target": "R4-1813650",
+      "before": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "withdrawn",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      },
+      "after": {
+        "status": "pending",
+        "scope": "undetermined",
+        "code": "ambiguous",
+        "rule": "source_target_identity_review_pending"
+      }
+    },
+    {
+      "dispositionId": "RAN4:DOC-88bis-R4-1812244-b21110:R4-1812244",
+      "@id": "tdoc:decision-disposition/0c5800446dca7cbb9f99ffb2e23a38f9ef2a8ecd4b8b412a3a3b8f5afb68f92e",
+      "target": "R4-1812244",
+      "report_sha256": "8cf2bd277e53f5fdfda14dc8ef1556a3f5d2edb27e986cebe5692a0a50715d94",
+      "locator": "word/document.xml accepted body blocks [21105,21111)",
+      "receipt_meeting": "RAN4#88Bis",
+      "event_meeting": "RAN4#88bis",
+      "identity_status": "same_document_metadata_discrepancy",
+      "report_code": "ambiguous",
+      "document_layer_code": "ambiguous",
+      "secondary_override": false,
+      "resolved_target": "R4-1812244",
+      "before": {
+        "status": "pending",
+        "scope": "undetermined",
+        "code": "ambiguous",
+        "rule": "checked_document_decision_field:no_explicit_target_disposition"
+      },
+      "after": {
+        "status": "pending",
+        "scope": "undetermined",
+        "code": "ambiguous",
+        "rule": "checked_document_decision_field:no_explicit_target_disposition"
+      }
+    },
+    {
+      "dispositionId": "RAN4:DOC-88bis-R4-1813349-b21822:R4-1813349",
+      "@id": "tdoc:decision-disposition/50d912618450b67500deea2abc23cbd7037f675851f9a90c6e8e9a37ecb68575",
+      "target": "R4-1813349",
+      "report_sha256": "8cf2bd277e53f5fdfda14dc8ef1556a3f5d2edb27e986cebe5692a0a50715d94",
+      "locator": "word/document.xml accepted body blocks [21817,21823)",
+      "receipt_meeting": "RAN4#88Bis",
+      "event_meeting": "RAN4#88bis",
+      "identity_status": "same_document_metadata_discrepancy",
+      "report_code": "not_treated",
+      "document_layer_code": "not_treated",
+      "secondary_override": false,
+      "resolved_target": "R4-1813349",
+      "before": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "not_treated",
+        "rule": "explicit_formal_document_status_field"
+      },
+      "after": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "not_treated",
+        "rule": "explicit_formal_document_status_field"
+      }
+    },
+    {
+      "dispositionId": "RAN4:DOC-88bis-R4-1812315-b21892:R4-1812315",
+      "@id": "tdoc:decision-disposition/ab7de1dfb90c038741dd988ac1822d52226889a98cac4246385dbd1747d95626",
+      "target": "R4-1812315",
+      "report_sha256": "8cf2bd277e53f5fdfda14dc8ef1556a3f5d2edb27e986cebe5692a0a50715d94",
+      "locator": "word/document.xml accepted body blocks [21879,21893)",
+      "receipt_meeting": "RAN4#88Bis",
+      "event_meeting": "RAN4#88bis",
+      "identity_status": "same_document_metadata_discrepancy",
+      "report_code": "revised",
+      "document_layer_code": "revised",
+      "secondary_override": false,
+      "resolved_target": "R4-1812315",
+      "before": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "revised",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      },
+      "after": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "revised",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      }
+    },
+    {
+      "dispositionId": "RAN4:DOC-88bis-R4-1814142-b21900:R4-1814142",
+      "@id": "tdoc:decision-disposition/3eb14ae1961d6f8d19d0293f69f93aa05b5671fc5716d604134a3b806fd39332",
+      "target": "R4-1814142",
+      "report_sha256": "8cf2bd277e53f5fdfda14dc8ef1556a3f5d2edb27e986cebe5692a0a50715d94",
+      "locator": "word/document.xml accepted body blocks [21894,21901)",
+      "receipt_meeting": "RAN4#88Bis",
+      "event_meeting": "RAN4#88bis",
+      "identity_status": "same_document_metadata_discrepancy",
+      "report_code": "noted",
+      "document_layer_code": "noted",
+      "secondary_override": false,
+      "resolved_target": "R4-1814142",
+      "before": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "noted",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      },
+      "after": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "noted",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      }
+    },
+    {
+      "dispositionId": "RAN4:DOC-90bis-R4-1904395-b1595:R4-1904395",
+      "@id": "tdoc:decision-disposition/55439a215575e6a33bd6be81dd448fb046215abf7cf550479cb639839abcf8c6",
+      "target": "R4-1904395",
+      "report_sha256": "4944da8f01a0b06f09c22960668bb8c6ce89ea87c79e76246f46328600e0fbfe",
+      "locator": "word/document.xml accepted body blocks [1590,1596)",
+      "receipt_meeting": "RAN4#90Bis",
+      "event_meeting": "RAN4#90bis",
+      "identity_status": "same_document_metadata_discrepancy",
+      "report_code": "agreed",
+      "document_layer_code": "agreed",
+      "secondary_override": false,
+      "resolved_target": "R4-1904395",
+      "before": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "agreed",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      },
+      "after": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "agreed",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      }
+    },
+    {
+      "dispositionId": "RAN4:DOC-90bis-R4-1903790-b1746:R4-1903790",
+      "@id": "tdoc:decision-disposition/f735267a7b20dbd03ccb9afd4f46f32c619dcf68d79a099126709ab4c2b9e51b",
+      "target": "R4-1903790",
+      "report_sha256": "4944da8f01a0b06f09c22960668bb8c6ce89ea87c79e76246f46328600e0fbfe",
+      "locator": "word/document.xml accepted body blocks [1741,1747)",
+      "receipt_meeting": "RAN4#90Bis",
+      "event_meeting": "RAN4#90bis",
+      "identity_status": "unresolved_source_document",
+      "report_code": "withdrawn",
+      "document_layer_code": "ambiguous",
+      "secondary_override": false,
+      "resolved_target": "R4-1903790",
+      "before": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "withdrawn",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      },
+      "after": {
+        "status": "pending",
+        "scope": "undetermined",
+        "code": "ambiguous",
+        "rule": "source_target_identity_review_pending"
+      }
+    },
+    {
+      "dispositionId": "RAN4:DOC-90bis-R4-1904363-b3779:R4-1904363",
+      "@id": "tdoc:decision-disposition/b2025015708fa71af6b872f1cf0dda3404d4c310315b30244db7441978998ad3",
+      "target": "R4-1904363",
+      "report_sha256": "4944da8f01a0b06f09c22960668bb8c6ce89ea87c79e76246f46328600e0fbfe",
+      "locator": "word/document.xml accepted body blocks [3773,3780)",
+      "receipt_meeting": "RAN4#90Bis",
+      "event_meeting": "RAN4#90bis",
+      "identity_status": "same_document_metadata_discrepancy",
+      "report_code": "noted",
+      "document_layer_code": "noted",
+      "secondary_override": false,
+      "resolved_target": "R4-1904363",
+      "before": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "noted",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      },
+      "after": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "noted",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      }
+    },
+    {
+      "dispositionId": "RAN4:DOC-90bis-R4-1904942-b4154:R4-1904942",
+      "@id": "tdoc:decision-disposition/c143c46353761caba683066e300fff1c70a1ee6da5c29aebd699518a512edfc7",
+      "target": "R4-1904942",
+      "report_sha256": "4944da8f01a0b06f09c22960668bb8c6ce89ea87c79e76246f46328600e0fbfe",
+      "locator": "word/document.xml accepted body blocks [4148,4155)",
+      "receipt_meeting": "RAN4#90Bis",
+      "event_meeting": "RAN4#90bis",
+      "identity_status": "same_document_metadata_discrepancy",
+      "report_code": "postponed",
+      "document_layer_code": "postponed",
+      "secondary_override": false,
+      "resolved_target": "R4-1904942",
+      "before": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "postponed",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      },
+      "after": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "postponed",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      }
+    },
+    {
+      "dispositionId": "RAN4:DOC-90bis-R4-1905201-b6963:R4-1905201",
+      "@id": "tdoc:decision-disposition/f06051eae330c5ec52a9aae91a2ca9a7625b2ee2ed4dcd78ca8479d288ee8be0",
+      "target": "R4-1905201",
+      "report_sha256": "4944da8f01a0b06f09c22960668bb8c6ce89ea87c79e76246f46328600e0fbfe",
+      "locator": "word/document.xml accepted body blocks [6958,6964)",
+      "receipt_meeting": "RAN4#90Bis",
+      "event_meeting": "RAN4#90bis",
+      "identity_status": "identity_conflict",
+      "report_code": "noted",
+      "document_layer_code": "ambiguous",
+      "secondary_override": false,
+      "resolved_target": "R4-1905201",
+      "before": {
+        "status": "pending",
+        "scope": "undetermined",
+        "code": "ambiguous",
+        "rule": "source_target_identity_conflict"
+      },
+      "after": {
+        "status": "pending",
+        "scope": "undetermined",
+        "code": "ambiguous",
+        "rule": "source_target_identity_review_pending"
+      }
+    },
+    {
+      "dispositionId": "RAN4:DOC-90bis-R4-1903982-b16167:R4-1903982",
+      "@id": "tdoc:decision-disposition/de817dea96bf486b6535d6f55db91066a93ea9378b3ace3c364c76da688b99d0",
+      "target": "R4-1903982",
+      "report_sha256": "4944da8f01a0b06f09c22960668bb8c6ce89ea87c79e76246f46328600e0fbfe",
+      "locator": "word/document.xml accepted body blocks [16162,16168)",
+      "receipt_meeting": "RAN4#90Bis",
+      "event_meeting": "RAN4#90bis",
+      "identity_status": "same_document_metadata_discrepancy",
+      "report_code": "not_treated",
+      "document_layer_code": "not_treated",
+      "secondary_override": false,
+      "resolved_target": "R4-1903982",
+      "before": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "not_treated",
+        "rule": "explicit_formal_document_status_field"
+      },
+      "after": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "not_treated",
+        "rule": "explicit_formal_document_status_field"
+      }
+    },
+    {
+      "dispositionId": "RAN4:DOC-90bis-R4-1903425-b17876:R4-1903425",
+      "@id": "tdoc:decision-disposition/5fd4fdac20e53fc11fac12067eff8af19fa0e2496cbd0481acb07a2e278175fe",
+      "target": "R4-1903425",
+      "report_sha256": "4944da8f01a0b06f09c22960668bb8c6ce89ea87c79e76246f46328600e0fbfe",
+      "locator": "word/document.xml accepted body blocks [17871,17877)",
+      "receipt_meeting": "RAN4#90Bis",
+      "event_meeting": "RAN4#90bis",
+      "identity_status": "same_document_metadata_discrepancy",
+      "report_code": "endorsed",
+      "document_layer_code": "endorsed",
+      "secondary_override": false,
+      "resolved_target": "R4-1903425",
+      "before": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "endorsed",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      },
+      "after": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "endorsed",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      }
+    },
+    {
+      "dispositionId": "RAN4:DOC-90bis-R4-1903257-b18106:R4-1903257",
+      "@id": "tdoc:decision-disposition/b11cbffd7ee5492f146d4f0621c27c05d0099395f8250779f5bb06014cf6d5fe",
+      "target": "R4-1903257",
+      "report_sha256": "4944da8f01a0b06f09c22960668bb8c6ce89ea87c79e76246f46328600e0fbfe",
+      "locator": "word/document.xml accepted body blocks [18101,18107)",
+      "receipt_meeting": "RAN4#90Bis",
+      "event_meeting": "RAN4#90bis",
+      "identity_status": "same_document_metadata_discrepancy",
+      "report_code": "endorsed",
+      "document_layer_code": "endorsed",
+      "secondary_override": false,
+      "resolved_target": "R4-1903257",
+      "before": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "endorsed",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      },
+      "after": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "endorsed",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      }
+    },
+    {
+      "dispositionId": "RAN4:DOC-90bis-R4-1903521-b18771:R4-1903521",
+      "@id": "tdoc:decision-disposition/9759c69652796a431838886d29d43e113cecdd4d7f3a456806c79360809cb144",
+      "target": "R4-1903521",
+      "report_sha256": "4944da8f01a0b06f09c22960668bb8c6ce89ea87c79e76246f46328600e0fbfe",
+      "locator": "word/document.xml accepted body blocks [18766,18772)",
+      "receipt_meeting": "RAN4#90Bis",
+      "event_meeting": "RAN4#90bis",
+      "identity_status": "same_document_metadata_discrepancy",
+      "report_code": "ambiguous",
+      "document_layer_code": "ambiguous",
+      "secondary_override": false,
+      "resolved_target": "R4-1903521",
+      "before": {
+        "status": "pending",
+        "scope": "undetermined",
+        "code": "ambiguous",
+        "rule": "checked_document_decision_field:no_explicit_target_disposition"
+      },
+      "after": {
+        "status": "pending",
+        "scope": "undetermined",
+        "code": "ambiguous",
+        "rule": "checked_document_decision_field:no_explicit_target_disposition"
+      }
+    },
+    {
+      "dispositionId": "RAN4:DOC-92bis-R4-1910758-b1610:R4-1910758",
+      "@id": "tdoc:decision-disposition/c7f191ee3c459e411e69bcc5eb3884091dbf69c26113d63afcd9d20a8ddb5bdf",
+      "target": "R4-1910758",
+      "report_sha256": "e58b815ac9d9f3d6d0e4ad19a8f5c5de8336c0d9af2681794cd13e713c8fd1bb",
+      "locator": "word/document.xml accepted body blocks [1603,1611)",
+      "receipt_meeting": "RAN4#92Bis",
+      "event_meeting": "RAN4#92bis",
+      "identity_status": "same_document_metadata_discrepancy",
+      "report_code": "noted",
+      "document_layer_code": "noted",
+      "secondary_override": false,
+      "resolved_target": "R4-1910758",
+      "before": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "noted",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      },
+      "after": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "noted",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      }
+    },
+    {
+      "dispositionId": "RAN4:DOC-92bis-R4-1912408-b2420:R4-1912408",
+      "@id": "tdoc:decision-disposition/4ef3de9b491e5034ba437e709dba14a0e93e5ba1b477f3e7ea26343f6171f5fd",
+      "target": "R4-1912408",
+      "report_sha256": "e58b815ac9d9f3d6d0e4ad19a8f5c5de8336c0d9af2681794cd13e713c8fd1bb",
+      "locator": "word/document.xml accepted body blocks [2415,2421)",
+      "receipt_meeting": "RAN4#92Bis",
+      "event_meeting": "RAN4#92bis",
+      "identity_status": "same_document_metadata_discrepancy",
+      "report_code": "noted",
+      "document_layer_code": "noted",
+      "secondary_override": false,
+      "resolved_target": "R4-1912408",
+      "before": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "noted",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      },
+      "after": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "noted",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      }
+    },
+    {
+      "dispositionId": "RAN4:DOC-92bis-R4-1911500-b20719:R4-1911500",
+      "@id": "tdoc:decision-disposition/e88a73122ce49025c71a39d1f3c2d3d91d4323cb07799d732011dbad5e979b0b",
+      "target": "R4-1911500",
+      "report_sha256": "e58b815ac9d9f3d6d0e4ad19a8f5c5de8336c0d9af2681794cd13e713c8fd1bb",
+      "locator": "word/document.xml accepted body blocks [20709,20720)",
+      "receipt_meeting": "RAN4#92Bis",
+      "event_meeting": "RAN4#92bis",
+      "identity_status": "same_document_metadata_discrepancy",
+      "report_code": "revised",
+      "document_layer_code": "revised",
+      "secondary_override": false,
+      "resolved_target": "R4-1911500",
+      "before": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "revised",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      },
+      "after": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "revised",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      }
+    },
+    {
+      "dispositionId": "RAN4:DOC-92bis-R4-1912903-b20725:R4-1912903",
+      "@id": "tdoc:decision-disposition/1cedf53f199c98455e33d44f7e5b4c8f085f6f1da817459332ab3fb596bc4452",
+      "target": "R4-1912903",
+      "report_sha256": "e58b815ac9d9f3d6d0e4ad19a8f5c5de8336c0d9af2681794cd13e713c8fd1bb",
+      "locator": "word/document.xml accepted body blocks [20721,20726)",
+      "receipt_meeting": "RAN4#92Bis",
+      "event_meeting": "RAN4#92bis",
+      "identity_status": "same_document_metadata_discrepancy",
+      "report_code": "agreed",
+      "document_layer_code": "agreed",
+      "secondary_override": false,
+      "resolved_target": "R4-1912903",
+      "before": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "agreed",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      },
+      "after": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "agreed",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      }
+    },
+    {
+      "dispositionId": "RAN4:DOC-92bis-R4-1911501-b20731:R4-1911501",
+      "@id": "tdoc:decision-disposition/38d78c86159bc9d7d87a47280a53d0fc276d332f3467c744754ac9e96fc90300",
+      "target": "R4-1911501",
+      "report_sha256": "e58b815ac9d9f3d6d0e4ad19a8f5c5de8336c0d9af2681794cd13e713c8fd1bb",
+      "locator": "word/document.xml accepted body blocks [20726,20732)",
+      "receipt_meeting": "RAN4#92Bis",
+      "event_meeting": "RAN4#92bis",
+      "identity_status": "same_document_metadata_discrepancy",
+      "report_code": "revised",
+      "document_layer_code": "revised",
+      "secondary_override": false,
+      "resolved_target": "R4-1911501",
+      "before": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "revised",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      },
+      "after": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "revised",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      }
+    },
+    {
+      "dispositionId": "RAN4:DOC-92bis-R4-1913071-b20738:R4-1913071",
+      "@id": "tdoc:decision-disposition/735b968a095bffa7006f5a49ebffd6a5093ce467ca4b1a105b589766ec9a731a",
+      "target": "R4-1913071",
+      "report_sha256": "e58b815ac9d9f3d6d0e4ad19a8f5c5de8336c0d9af2681794cd13e713c8fd1bb",
+      "locator": "word/document.xml accepted body blocks [20733,20739)",
+      "receipt_meeting": "RAN4#92Bis",
+      "event_meeting": "RAN4#92bis",
+      "identity_status": "same_document_metadata_discrepancy",
+      "report_code": "agreed",
+      "document_layer_code": "agreed",
+      "secondary_override": false,
+      "resolved_target": "R4-1913071",
+      "before": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "agreed",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      },
+      "after": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "agreed",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      }
+    },
+    {
+      "dispositionId": "RAN4:DOC-92bis-R4-1912007-b20744:R4-1912007",
+      "@id": "tdoc:decision-disposition/86245dfd947e7c54e1d4b8f73708abc89a02148cdbb952ae33f9a9cb1310abbf",
+      "target": "R4-1912007",
+      "report_sha256": "e58b815ac9d9f3d6d0e4ad19a8f5c5de8336c0d9af2681794cd13e713c8fd1bb",
+      "locator": "word/document.xml accepted body blocks [20739,20745)",
+      "receipt_meeting": "RAN4#92Bis",
+      "event_meeting": "RAN4#92bis",
+      "identity_status": "same_document_metadata_discrepancy",
+      "report_code": "noted",
+      "document_layer_code": "noted",
+      "secondary_override": false,
+      "resolved_target": "R4-1912007",
+      "before": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "noted",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      },
+      "after": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "noted",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      }
+    },
+    {
+      "dispositionId": "RAN4:DOC-92bis-R4-1911502-b20769:R4-1911502",
+      "@id": "tdoc:decision-disposition/da1a93cc257c9021a47ec084d62601adc0534d358288ea5a1b6a63d7f5ee0eca",
+      "target": "R4-1911502",
+      "report_sha256": "e58b815ac9d9f3d6d0e4ad19a8f5c5de8336c0d9af2681794cd13e713c8fd1bb",
+      "locator": "word/document.xml accepted body blocks [20764,20770)",
+      "receipt_meeting": "RAN4#92Bis",
+      "event_meeting": "RAN4#92bis",
+      "identity_status": "same_document_metadata_discrepancy",
+      "report_code": "noted",
+      "document_layer_code": "noted",
+      "secondary_override": false,
+      "resolved_target": "R4-1911502",
+      "before": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "noted",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      },
+      "after": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "noted",
+        "rule": "checked_document_decision_field:explicit_target_predicate"
+      }
+    },
+    {
+      "dispositionId": "RAN4:DOC-92bis-R4-1911503-b20782:R4-1911503",
+      "@id": "tdoc:decision-disposition/8b4c59d0e52e03e6c0975368694778544b5fc1c9b9576584ec1bbd62c98bcf26",
+      "target": "R4-1911503",
+      "report_sha256": "e58b815ac9d9f3d6d0e4ad19a8f5c5de8336c0d9af2681794cd13e713c8fd1bb",
+      "locator": "word/document.xml accepted body blocks [20777,20783)",
+      "receipt_meeting": "RAN4#92Bis",
+      "event_meeting": "RAN4#92bis",
+      "identity_status": "same_document_metadata_discrepancy",
+      "report_code": "not_treated",
+      "document_layer_code": "not_treated",
+      "secondary_override": false,
+      "resolved_target": "R4-1911503",
+      "before": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "not_treated",
+        "rule": "explicit_formal_document_status_field"
+      },
+      "after": {
+        "status": "source_verified",
+        "scope": "whole_target",
+        "code": "not_treated",
+        "rule": "explicit_formal_document_status_field"
+      }
+    }
+  ]
+}
