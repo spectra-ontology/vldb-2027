@@ -42,9 +42,34 @@ python3 restore/describe_workload.py --release . --out work/workload_inventory.j
 
 [The builder](code/scripts/publication/paper/ongoing/vldb-2027-experiment-analysis-benchmark/build_chain_items.py) defines the family contracts; [reproduction instructions](REPRODUCING.md) connect fixed-anchor construction, independent admission and scoring. Preserve item identity, requested fields and gold row sets when adding a comparison.
 
+## Order extension selection
+
+The [analysis plan](responses/final/next_cycle/analysis_plan_headroom.json) specified three families and their sampling rules before question generation. We count candidates by working group, family and anchor. A change request anchors `clause_neighbours`. Each of the 4,345 packs counts once in `first_change` and once in `previous_pack`.
+
+The [builder](code/scripts/publication/paper/ongoing/vldb-2027-experiment-analysis-benchmark/build_chain_items.py) derived the answer from links on the change requests and again from links on the packs and clauses. Eligibility required identical sets of 1–61 rows. Both directions agreed for all 58,756 candidates. The upper bound matches the largest answer in the main workload. It applies before sampling, so every selected answer retains all its rows.
+
+| Family | Candidates | Empty | Over 61 rows | Eligible | Drawn | Admitted |
+|---|---:|---:|---:|---:|---:|---:|
+| `clause_neighbours` | 50,066 | 26,345 | 3,436 | 20,285 | 100 | 100 |
+| `first_change` | 4,345 | 1,618 | 99 | 2,628 | 100 | 98 |
+| `previous_pack` | 4,345 | 1,352 | 213 | 2,780 | 100 | 99 |
+| **Total** | **58,756** | **29,315** | **3,748** | **25,693** | **300** | **297** |
+
+We drew 20 eligible anchors without replacement per family and working group. Each of the 15 draws used a random stream keyed by seed `20261111`, working group and family. The gate excluded three questions where pack membership differed between the secretariat list and the pack records. Two were `first_change` questions in RAN3 and RAN4, and one was a `previous_pack` question in RAN3.
+
+Run the [selection check](restore/check_order_selection.py) from the repository root to reproduce the table from the [RAN1–4](benchmark/headroom/items/core/chain_items_summary.json) and [RAN5](benchmark/headroom/items/ran5/chain_items_summary.json) screening counts. It checks the sampled items against both gate reports ([RAN1–4](benchmark/headroom/gate/core/chain_items_gate.json), [RAN5](benchmark/headroom/gate/ran5/chain_items_gate.json)) and the admitted files.
+
+```sh
+python3 restore/check_order_selection.py
+```
+
 ## Public-schema comparison
 
 [Table 4’s comparison](sources/schema_comparison_review.json) covers 16 public resources and SPECTRA across all 667 main questions. The [evidence index](docs/schema_evidence.json) links each resource to its citation and the inspected source. The calculation preserves the original 15-resource report, applies the three KG reassessments and adds 3GPP-EvoCorp. Its `affects` edges establish CR-to-clause links (E6). E1–E5 and the resulting item count remain undetermined (`null`).
+
+The benchmark uses the reported disposition (E1), the meeting that recorded it (E2) and directed revision links (E3). The [secretariat-list comparison](code/scripts/publication/paper/ongoing/vldb-2027-experiment-analysis-benchmark/measure_substitution_ablation.py) tests list status, presentation meeting and the earlier document’s `revisedTo` field as substitutes. The schema inventory’s E2 label describes the presentation meeting used as a proxy.
+
+The [CRDB Excel lookup](responses/final/crdb_baseline/crdb_lookup_run.json) uses `WG-level status` for E1 and `Meeting WG-level` for E2. For E3 it selects higher `Revision` numbers within the same specification and CR number. The [schema assessment](responses/final/public_schema_expressibility_with_cr_db.json) counts 385 questions that the export supports without revision links and 82 more with this revision proxy, for a total of 467.
 
 The command checks that each cited resource has one assessment. For each family, a missing required slot rules out schema support. If the remaining required slots include an unresolved field, support for that family stays undetermined. A positive count measures what the schema can express, independently of how many records populate those slots.
 

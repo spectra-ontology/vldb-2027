@@ -36,9 +36,24 @@ Both queries in every pair included the verified whole-document endorsement and 
 
 All 877 SQL queries mentioned `target_release`, including the 200 that returned a CR targeting another release. For example, [RAN3 run B](../../responses/chain_eval/text2sql/RAN3_text2sql_runB.jsonl) used `COALESCE(s.release, d.target_release)`. A populated section release takes precedence, so the comparison can succeed even when the CR targets a different release.
 
+## Do the same questions fail on every run?
+
+The following post hoc counts group the SQL side of the same 877 pairs in two ways. A pass requires both the scope and target-release tests to exclude the added row.
+
+* **By session.** Within each of the 44 working-group sessions, every matched SQL submission had the same outcome. In 32 sessions all passed both tests. In two sessions all admitted the partial endorsement (39 submissions). In ten all admitted the CR for another release (200 submissions).
+* **By question.** All 100 questions had at least one SQL submission that passed both tests. For 80 questions, another run failed a test. Across runs, 20 questions showed only scope errors, 41 only release errors and 19 both kinds on different runs. The remaining 20 passed throughout.
+
+The counts describe the matched submissions. They show how one session can contribute many errors while the same question passes in another session. Every matched Cypher submission admitted the partial endorsement and excluded the CR targeting a different release.
+
 ## Reproduce
 
-From the release root, use Python 3.11 or later with `sqlite3.Connection.deserialize`. The check uses the standard library and prints JSON to standard output.
+To check just the archived pairs and the session and question counts from the release root, use Python 3.10 or later.
+
+```sh
+python3 -B restore/semantic_stress/check_clause_history.py --archived-only
+```
+
+For the full record comparison, use Python 3.11 or later with `sqlite3.Connection.deserialize`. The check uses the standard library and prints JSON to standard output.
 
 ```sh
 python3 -B restore/semantic_stress/check_clause_history.py

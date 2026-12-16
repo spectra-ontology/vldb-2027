@@ -175,6 +175,8 @@ On the [five pairs of pack lookups](studies/query_writer_effort/input_diagnostic
 
 Across [34,599 eligible clause histories](restore/semantic_stress/CLAUSE_HISTORY.md), dropping scope changes 14 answer sets and dropping the target-release check changes 1,241. To test both conditions on the same questions, we replayed archived Opus queries on [synthetic records](restore/paired_queries/README.md). In 877 matched pairs, 39 SQL and 877 Cypher queries kept an endorsement of only part of the document. When a second CR targeted another release, 200 SQL and zero Cypher queries kept it. Both queries in each pair passed the corresponding inclusion checks.
 
+Each of the 100 questions had a matched SQL submission that passed both exclusion tests. On [80 of those questions](restore/semantic_stress/CLAUSE_HISTORY.md#do-the-same-questions-fail-on-every-run), another run failed one test. Within each of the 44 working-group sessions, all matched SQL submissions had the same outcome.
+
 A [reference-informed SQL control](restore/semantic_stress/DECISION_SHORTCUT.md) uses the document presentation meeting and the constant `agreed`. It recovers 472 of the 481 decision answers without consulting decision records. The nine remaining questions distinguish wrong codes from spurious documents.
 
 Removing the scope condition alone preserves the answers to all 481 questions that require a decision. Removing both scope and source verification changes 29. The [reference-query check](restore/semantic_stress/README.md#reference-queries-on-the-released-snapshot) compares four versions of each query. In the [synthetic insertion test](restore/semantic_stress/README.md#what-the-scope-tests-admit), ten previously exact SQL queries admitted 14 extra rows. Their scope tests matched `doc` inside `subdocument`.
@@ -207,7 +209,9 @@ The JSON-LD records and the five SQLite databases represent the same query graph
 python3 restore/rescore_stored.py --release . --out work/rescored.json
 ```
 
-This command replays all 60 historical stored-score entries with the released scorer and 667 admitted items. Local preparation reproduced 60/60 entries in every field except the response path. The broader historical score-report check and its per-entry coverage are recorded in `datasheet.md`; the package preserves the original response and score bytes.
+The [offline replay](sources/package_checks.json) matched all 60 entries in [scores.json](responses/chain_eval/scores.json) in every field except the response path. Ten entries cover 14-question search samples, one per working group and search interface. These 60 entries are part of a [broader audit](datasheet.md) that matched 202 of 206 entries across 30 reports.
+
+All four differences concern an [earlier dense retrieval report](responses/chain_eval/oracle_evidence/scores_dense_current_items.json) for Llama 3.1 8B in RAN1, RAN2, RAN4 and RAN5. Table 8 uses the [final dense results](responses/chain_eval/summary.json), with 15 correct empty answers out of 86, compared with 16 in the earlier report.
 
 ## Replay the 37 search and query-writing conditions
 

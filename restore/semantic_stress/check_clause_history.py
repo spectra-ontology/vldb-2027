@@ -153,6 +153,31 @@ def projection(db, wg, sample, changes):
     return totals
 
 
+def sql_repeat_patterns(common, outcomes, by_id):
+    """Group the same paired SQL submissions by batch and by question."""
+    categories = {"part": "scope", "other_release": "release"}
+    batches, questions = {}, {}
+    for question, run in sorted(common):
+        row = outcomes[question, run]
+        failed = tuple(label for test, label in categories.items() if row[test] == "extra")
+        require(len(failed) <= 1, "SQL submission failed both contrasts")
+        pattern = failed[0] if failed else "pass"
+        batches.setdefault((by_id[question], run), Counter())[pattern] += 1
+        questions.setdefault(question, Counter())[pattern] += 1
+    require(all(len(labels) == 1 for labels in batches.values()), "Mixed outcomes within a batch")
+    profile = Counter(next(iter(c)) for c in batches.values())
+    require(profile == {"pass": 32, "scope": 2, "release": 10}, "Batch profile")
+    require(all(row["pass"] for row in questions.values()), "Question with no passing submission")
+    # Each question contributes once, even if both failure types appeared across runs.
+    patterns = Counter("+".join(sorted(c)) for c in questions.values())
+    require(patterns == {"pass": 20, "pass+scope": 20, "pass+release": 41,
+                         "pass+release+scope": 19}, "Question profile")
+    return {"batches": profile, "questions": patterns,
+            "questions_with_pass_and_failure": len(questions) - patterns["pass"],
+            "batch_details": [{"wg": wg, "run": run, "outcomes": c}
+                              for (wg, run), c in sorted(batches.items())]}
+
+
 def paired(root, sample):
     """Read the original per-submission outcomes. No submitted query executes here."""
     by_id = {j["id"]: j["wg"] for j in sample.values()}
@@ -191,6 +216,8 @@ def paired(root, sample):
         report[lang] = {"base_matches": len(records[lang]), "pending_exact": len(pending),
                         **{c: counts(v) for c, v in failures.items()}}
 
+    report["sql"]["repeat_patterns"] = sql_repeat_patterns(common, records["sql"], by_id)
+
     # A textual mention and a successful exclusion are separate observations.
     mentions = set()
     for wg, run in sorted({(by_id[q], r) for q, r in common}):
@@ -214,9 +241,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--release", type=Path, default=Path(__file__).resolve().parents[2])
     parser.add_argument("--details", action="store_true", help="Include added rows for every affected section")
+    parser.add_argument("--archived-only", action="store_true",
+                        help="Group the stored clause-history outcomes without opening a database")
     args = parser.parse_args()
+    if args.archived_only and args.details:
+        parser.error("--details requires the database comparison")
     root = args.release
     sample = load_sample(root)
+    if args.archived_only:
+        print(json.dumps(paired(root, sample), indent=2, sort_keys=True))
+        return
     hashes = pinned(root, "sqlite/SHA256SUMS.txt").decode().splitlines()
     digests = {name: h for h, name in (line.split() for line in hashes)}
     changes = [] if args.details else None

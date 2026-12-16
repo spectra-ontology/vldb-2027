@@ -2,6 +2,8 @@
 
 The paper compares search, SQL and Cypher on TraceChain. This guide records what each solver received and which measurements use reference answers or stored outputs.
 
+In §7.1, the [closed-book and dense readers](code/scripts/publication/paper/ongoing/vldb-2027-experiment-analysis-benchmark/run_chain_eval.py#L47-L52) received examples of identifier formats and disposition codes. The *Record chunks* and *Record bodies* prompts also included these examples. The [archived schema-only SQL and Cypher packets](benchmark/task_exposure/README.md) specified the output fields without those examples.
+
 | Condition or measurement | Input and attached fields | Execution and evidence |
 |---|---|---|
 | Figure 3(c), repeated query writers | Eight writers at medium effort. For each language (SQL or Cypher), all writers receive the same question and schema files for each working group. | The [medium-effort study](studies/repeated_query_writers/README.md) reports ten repetitions per writer and language over all 667 questions. The effort comparison below shares its Claude medium submissions and uses separate Codex sessions. |
@@ -25,6 +27,8 @@ The paper compares search, SQL and Cypher on TraceChain. This guide records what
 | [Matched SQL and Cypher checks](restore/paired_queries/README.md) | Original first submissions exact on the 481 decision questions. Each synthetic instance preserves the anchor. | After the base case, pairs of records isolate scope, verification and target release. A separate revision case tests branching. The denominator counts queries that passed the base case for each family. |
 | Disposition-stage rebuild | Prepared text and existing links | The measured stage reconstructs dispositions. Source acquisition and the rest of the process graph have their own construction steps. |
 
+The [Table 10 sensitivity check](studies/query_writer_effort/input_diagnostics/session_pairs.md) retained 446 of 480 session pairs. Each retained session had documented exposure to the full packet, a submission covering all 50 queries and no recorded assembly deviations or helper flags. Only the Codex index records a separate helper flag.
+
 ## Fitting the evidence into a prompt
 
 Figure 2 measures field coverage before prompt packing. With one hop, [record keys](responses/final/text_route_ceiling/ceiling.json) reached all reference values on 554 of 581 questions at a median of 34 chunks. Matching mentions as well reached 573 at 550 chunks with the first 1,500 characters of each body and 575 at 961 chunks with full bodies.
@@ -33,7 +37,7 @@ Section 7.2 compares record keys with a separate [WG and plenary text route](res
 
 ## Reproduction status
 
-The [reproduction guide](REPRODUCING.md) gives the commands for Table 10, the 667-question evaluations, source checks and benchmark reconstruction. The general offline replay reproduces 60 historical score entries and 37 search and query-writing conditions under both scoring rules.
+The [reproduction guide](REPRODUCING.md) gives the commands for Table 10, the 667-question evaluations, source checks and benchmark reconstruction. The offline replay uses recorded meeting notation for the 60 historical score entries. It checks the 37 search and query-writing conditions under both recorded notation and meeting identity.
 
 The [retrieval restoration workflow](restore/retrieval/README.md) supplies
 text-free frontiers, source locators and executable reconstruction for the five

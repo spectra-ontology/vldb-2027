@@ -88,7 +88,7 @@ Source-verified dispositions cite 276 meeting reports: 61 in RAN1, 61 in RAN2, 5
 1. 581 items are answerable. The 86 `pack_lookup_empty` items expect an empty answer: 66 in the core set and 20 in RAN5.
 2. Questions are generated from templates and name documents by identifier. The longest question has 315 characters.
 3. Requested fields come from `cr_pack`, `tsg_meeting`, `disposition`, `wg_meeting`, `clause`, `final_document` and `document`.
-4. The five-hop sets in `benchmark/headroom/` hold 297 admitted items of 300 drawn, in the families `clause_neighbours`, `first_change` and `previous_pack`.
+4. The [order extension](BENCHMARK.md#order-extension-selection) covers `clause_neighbours`, `first_change` and `previous_pack`. Both link directions had to yield the same 1–61 answer rows. We drew 20 eligible anchors per family and working group. The gate admitted 297 of 300 questions after excluding three conflicts between the secretariat list and pack records.
 
 **Abstention items.** 160 items: 60 in RAN3, 60 in RAN4 and 40 in RAN5. By class, 60 are `answer`, 60 `none` and 40 `insufficient`; the `insufficient` items are in RAN3 and RAN4. The [diagnostic](abstention/diagnostics/README.md) pairs each of the 40 with an empty answer from the same working group and year. The pairs reuse the 40 insufficient cases with new controls, leaving the 160 scored items unchanged. Among the 100 scored cases without a pack, the list status was agreed for all 40 insufficient cases and none of the 60 supported empty answers.
 
@@ -133,7 +133,7 @@ Two link audits, written apart from the build code, check each pack link against
 
 **What runs on the released files.**
 
-1. *Scoring.* Rescoring the stored responses with the released scorer reproduces 202 of the 206 entries of the 30 stored score reports, equal in every field except the response path. The other four entries belong to `responses/chain_eval/oracle_evidence/scores_dense_current_items.json`.
+1. *Scoring.* The [main-workload check](sources/package_checks.json) reproduced all 60 entries in [`scores.json`](responses/chain_eval/scores.json) including the closed-book and dense-retrieval rows for the 667 questions in Table 8. Ten entries cover 14-question search samples. The [replay command](README.md#rescore-stored-responses) compares every field except the response path. A broader historical check included these 60 entries and reproduced 202 of 206 entries across 30 reports. All four differences were in a [separate dense-retrieval report](responses/chain_eval/oracle_evidence/scores_dense_current_items.json) for Llama 3.1 8B in RAN1, RAN2, RAN4 and RAN5.
 2. *Text-to-SQL.* `sqlite/` holds, byte for byte, the five databases of the query conditions; `SHA256SUMS.txt` gives their hashes.
 3. *Item builder and gate.* `restore/check_benchmark.py` stages a clean copy of the released records and rebuilds each working group from its stored anchors, then runs the independent SQL gate and compares the drawn and admitted files byte for byte. The current preparation report is `sources/package_checks.json`.
 
