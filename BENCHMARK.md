@@ -44,7 +44,9 @@ python3 restore/describe_workload.py --release . --out work/workload_inventory.j
 
 ## Public-schema comparison
 
-[The current schema review](sources/schema_comparison_review.json) records the six typed process elements, the exact frozen comparison report, and the primary-text scope for the three KG schema reassessments. It reproduces the manuscript's comparison of 15 public resources and the released process records across all 667 main items. The calculation keeps undetermined slots and counts (`null`) distinct from assessed absent slots and zero expressible items; expressibility measures schema support independently of slot population. The original report remains available as the historical measurement.
+[Table 4’s comparison](sources/schema_comparison_review.json) covers 16 public resources and SPECTRA across all 667 main questions. The [evidence index](docs/schema_evidence.json) links each resource to its citation and the inspected source. The calculation preserves the original 15-resource report, applies the three KG reassessments and adds 3GPP-EvoCorp. Its `affects` edges establish CR-to-clause links (E6). E1–E5 and the resulting item count remain undetermined (`null`).
+
+The command checks that each cited resource has one assessment. For each family, a missing required slot rules out schema support. If the remaining required slots include an unresolved field, support for that family stays undetermined. A positive count measures what the schema can express, independently of how many records populate those slots.
 
 ```sh
 free -h

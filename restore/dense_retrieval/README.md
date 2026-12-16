@@ -69,7 +69,7 @@ backend provides exact cosine reference retrieval; the localhost server accepts
 the frozen HNSW/optimizer/WAL settings for full collection construction.
 
 [`empty_collection_pilot_receipt.json`](empty_collection_pilot_receipt.json)
-records the executed 15-point build and five question retrievals.
+records one indexed chunk in each of 15 collections and five question retrievals.
 [`empty_collection_point_ledger.jsonl`](empty_collection_point_ledger.jsonl)
 provides source IDs, content hashes and encoded float32 vector receipts.
 [`empty_collection_pilot_verification.json`](empty_collection_pilot_verification.json)

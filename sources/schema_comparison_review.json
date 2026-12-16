@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "scope": "Current public-schema comparison for the 667-item main workload. A typed slot is assessed separately from its population; expressibility is a schema upper bound.",
   "frozen_report": {
     "path": "responses/final/public_schema_expressibility_with_cr_db.json",
@@ -17,7 +17,7 @@
     {"id": "E5", "key": "pack_tsg_meeting", "meaning": "Plenary meeting associated with the CR pack"},
     {"id": "E6", "key": "cr_clause", "meaning": "Clause affected by the change request"}
   ],
-  "review_rule": "The frozen report supplies the family requirements and the original 15 resource assessments. The three explicit overrides below retain all six elements as undetermined because the reviewed public schema descriptions give examples rather than a complete field enumeration for these process elements. Undetermined is distinct from an assessed absent slot and from a count of zero. Other resource assessments retain the frozen report's source and basis.",
+  "review_rule": "The frozen report supplies the family requirements and the original 15 resource assessments. The three explicit overrides below retain all six elements as undetermined because the reviewed public schema descriptions give examples rather than a complete field enumeration for these process elements. Undetermined is distinct from an assessed absent slot and from a count of zero. The other original resources retain their source and basis. The evidence index also covers 3GPP-EvoCorp, assessed separately from the frozen comparison.",
   "overrides": [
     {
       "name": "Tele-KG",
@@ -44,6 +44,46 @@
       "source": "https://arxiv.org/abs/2606.19821v2",
       "reviewed_scope": "TelcoAgent: A Scalable 5G Multi-KPM Forecasting With 3GPP-Grounded Explainability, Section III-A and the Fig. 2 caption, in the public arXiv full text.",
       "basis": "The description covers a specification-derived ontology for KPM definitions, physical-layer constraints and causal relationships. Its construction prose and illustration caption do not establish a complete enumeration of the six documentary process slots; each remains undetermined."
+    }
+  ],
+  "evidence_index": {
+    "path": "docs/schema_evidence.json",
+    "sha256": "85a10bf138024c37b96747d741257ad0c4432d5f7fdc4c52aa76485b670325a1"
+  },
+  "citation_to_resource": {
+    "crdb3gpp": "3GPP CR database",
+    "reimes3gppcrawler": "3gpp-crawler",
+    "dong2026evolution": "3GPP-EvoCorp",
+    "deepspecs2025": "DeepSpecs",
+    "xie2026cellularspecsec": "SpecReasoning KG (CellularSpecSec-Bench)",
+    "gsma2026telecomkg": "3GPP Rel-19 Telecom KG (GSMA Open Telco)",
+    "yang2026semrag": "SEM-RAG",
+    "luo2025kg2qa": "KG2QA",
+    "teleqna2023": "TeleQnA",
+    "nikbakht2024tspec": "TSpec-LLM",
+    "spec5g2023": "SPEC5G",
+    "telcodpr2024": "Telco-DPR",
+    "xiao2026telecombench": "TeleCom-Bench",
+    "chen2023telekg": "Tele-KG",
+    "yuan2026kgrag": "KG-RAG telecom KG",
+    "kim2026telcoagent": "TelcoAgent 3GPP KG"
+  },
+  "additional_resources": [
+    {
+      "name": "3GPP-EvoCorp",
+      "has": [
+        "cr_clause"
+      ],
+      "undetermined": [
+        "disposition",
+        "wg_meeting",
+        "revision_link",
+        "pack_membership",
+        "pack_tsg_meeting"
+      ],
+      "source": "https://arxiv.org/pdf/2611.39386v1",
+      "reviewed_scope": "Sections 3.1 and 3.3 and Appendices B and C describe approved CRs, deduplication, version nodes and affects edges. Appendix J gives the history of CR 0339 and pack SP-090811.",
+      "basis": "The affects edge links approved change requests to clause versions (E6). Clause supersession concerns editions of a clause. A pack example and approval dates leave the typed WG decisions, meetings, proposal revisions and pack links in E1–E5 undetermined."
     }
   ],
   "process_resource": {

@@ -53,10 +53,24 @@ def describe(release):
     if review["process_resource"]["name"] in original:
         raise ValueError("Process resource duplicates a comparison resource")
 
+    # A new citation must have both a primary-source record and a slot assessment.
+    index = bound_json(release, review["evidence_index"])
+    citations = [row["citation_key"] for row in index["resources"]]
+    names = review["citation_to_resource"]
+    additions = {row["name"]: row for row in review["additional_resources"]}
+    process = review["process_resource"]
+    if (len(additions) != len(review["additional_resources"]) or
+            set(additions) & (set(original) | {process["name"]})):
+        raise ValueError("Duplicate additional resource")
+    if (len(citations) != len(set(citations)) or set(citations) != set(names) or
+            len(names) != len(set(names.values())) or
+            set(names.values()) != set(original) | set(additions)):
+        raise ValueError("Evidence index and resource assessments must match one to one")
+    assessments = {**original, **overrides, **additions, process["name"]: process}
+    resource_keys = {name: key for key, name in names.items()}
     resources = []
-    for name in [*original, review["process_resource"]["name"]]:
-        assessment = (overrides.get(name, original.get(name))
-                      if name in original else review["process_resource"])
+    for name in [*(names[key] for key in citations), process["name"]]:
+        assessment = assessments[name]
         present = set(assessment["has"])
         unknown = set(assessment.get("undetermined", []))
         if not (present | unknown) <= element_set or present & unknown:
@@ -75,8 +89,10 @@ def describe(release):
                                  "missing": missing, "undetermined": uncertain}
         row = {
             "name": name,
+            "citation_key": resource_keys.get(name),
             "assessment": ("review_override" if name in overrides else
-                           "frozen_report" if name in original else "released_process_schema"),
+                           "frozen_report" if name in original else
+                           "additional_review" if name in additions else "released_process_schema"),
             "cells": {element["id"]: ("typed" if element["key"] in present else
                       "undetermined" if element["key"] in unknown else "absent")
                       for element in review["elements"]},
@@ -101,7 +117,8 @@ def describe(release):
         "needs": frozen["needs"],
         "elementsEveryFamilyNeeds": sorted(set.intersection(
             *(set(needs) for needs in frozen["needs"].values()))),
-        "comparisonResources": len(original),
+        "comparisonResources": len(names),
+        "evidenceIndex": review["evidence_index"],
         "review": {"path": "sources/schema_comparison_review.json", "sha256": digest(review_path)},
         "frozenReport": review["frozen_report"],
         "itemSources": review["item_sources"],

@@ -14,22 +14,24 @@ The execution evidence has three distinct scopes. The complete retained-source R
 
 An isolated code-layout check copied code, the redacted credentials stub, and eight local DOCX inputs into `/tmp`, used an empty `PYTHONPATH`, and replayed one case per WG. All 1,101 chunks matched; all loaded repository modules came from the staged code root (`standalone_receipt.json`). The RAN4 case includes three continuation documents. `source_guard_controls_final.json` checks rejection of an altered exact-member source with a forged output-only sidecar, acceptance of a pinned native conversion, and rejection of a mismatching native digest. Resume and assembly controls also check raw-field mismatches, altered cached text, and target-position length mismatches.
 
-Preserve the `scripts/...` layout in `CODE_ROOT`, with a `.git` root marker for the original helper modules. The code list and SHA256 pins are in `dependency_pins_final.json`; use the selected redacted `credentials.py` stub. Dependencies and the measured runtime are in `public_selection.json`. Parsing uses the cached BAAI/bge-m3 tokenizer in offline mode. Native Word source paths use the pinned LibreOffice conversion procedure; successful native-conversion acquisition receipts identify LibreOffice 7.3.7.2 and, where specified, the tracked-change acceptance procedure.
+First complete the [runtime setup](../../README.md#runtime-and-local-paths) at the package root. Preserve the `scripts/...` layout in `CODE_ROOT`, with a `.git` root marker for the original helper modules. The code list and SHA256 pins are in `dependency_pins_final.json`; use the selected redacted `credentials.py` stub. The [dependency file](../../../../requirements-retrieval.txt) pins the Python packages. Parsing uses the cached BAAI/bge-m3 tokenizer in offline mode. Native Word source paths use the pinned LibreOffice conversion procedure; successful native-conversion acquisition receipts identify LibreOffice 7.3.7.2 and, where specified, the tracked-change acceptance procedure.
 
 ```sh
-python3 CR_BUNDLE/restore_cr_probe.py acquired-batch \
-  --repository CODE_ROOT \
-  --recipes CR_BUNDLE/ran3_restore_recipes.jsonl.gz \
-  --cache LOCAL_CACHE/archives --source-root LOCAL_CACHE/sources \
-  --text-cache LOCAL_CACHE/text --receipt-dir LOCAL_CACHE/receipts \
-  --report LOCAL_CACHE/acquired_summary.json --download
+CR_BUNDLE=restore/retrieval/raw/cr
+CODE_ROOT=code
+LOCAL_CACHE=work/ran3-cr
+mkdir -p "$LOCAL_CACHE"
+"$retrieval_python" "$CR_BUNDLE/restore_cr_probe.py" acquired-batch \
+  --repository "$CODE_ROOT" \
+  --recipes "$CR_BUNDLE/ran3_restore_recipes.jsonl.gz" \
+  --cache "$LOCAL_CACHE/archives" --source-root "$LOCAL_CACHE/sources" \
+  --text-cache "$LOCAL_CACHE/text" --receipt-dir "$LOCAL_CACHE/receipts" \
+  --report "$LOCAL_CACHE/acquired_summary.json" --download
 
-python3 CR_BUNDLE/restore_cr_probe.py assemble \
-  --recipes CR_BUNDLE/ran3_restore_recipes.jsonl.gz \
-  --text-cache LOCAL_CACHE/text --output-root LOCAL_CACHE/parsed \
-  --report LOCAL_CACHE/assemble_receipt.json
+"$retrieval_python" "$CR_BUNDLE/restore_cr_probe.py" assemble \
+  --recipes "$CR_BUNDLE/ran3_restore_recipes.jsonl.gz" \
+  --text-cache "$LOCAL_CACHE/text" --output-root "$LOCAL_CACHE/parsed" \
+  --report "$LOCAL_CACHE/assemble_receipt.json"
 ```
 
 Run the acquisition command separately for each WG manifest; add `--resume` to validate and reuse prior successful local outputs. Acquisition outcomes stream to a referenced JSONL file, and the summary records its SHA256 and execution modes. The assembled local JSON preserves the complete original target order for the parent index-restoration procedure. The selected public bundle contains reconstruction code, metadata, hashes, and receipts; locally parsed text belongs in the chosen local cache. Package integration, source terms, publication, and external download verification are recorded by the parent release workflow.
-
-This is an implementation contribution. The earlier independent review and its verdict remain a separate assessment.
