@@ -165,7 +165,11 @@ Repeat either checker with `--offline` to verify cached bytes. The linked guide 
 
 The [CRDB comparison](restore/crdb_empty_evidence/README.md) shows why the source of a decision matters. All 86 empty pack lookups agree with the Excel result. For 17 of them, the matched spreadsheet row lacks a qualifying status and the working group report supplies it.
 
-Two checks use the submitted queries. In the [archived Opus study](restore/opus_sql_diagnostics/README.md), a shared scope value accounts for 298 errors in 15 groups of queries. On the [five pairs of pack lookups](studies/query_writer_effort/input_diagnostics/README.md#paired-pack-lookups), the query for an existing pack sometimes returns an empty set even when the same pattern correctly answers the empty lookup.
+The [report overlap analysis](studies/report_overlap/README.md) follows the decision evidence beyond the 50 matched questions. In the separate Table 9 Codex run, 293 questions drew their decisions from 115 other working group reports. With language-specific value domains, Codex answered 293 exactly in SQL and 291 in Cypher, up from zero in both languages.
+
+In the [archived Opus study](restore/opus_sql_diagnostics/README.md), a shared scope value accounts for 298 errors in 15 groups of queries. In [two selected RAN4 sessions](studies/ran4_scope/README.md), adding the stored value to the SQL lists recovered the same 100 answers for Terra and Astra.
+
+On the [five pairs of pack lookups](studies/query_writer_effort/input_diagnostics/README.md#paired-pack-lookups), the query for an existing pack sometimes returns an empty set even when the same pattern correctly answers the empty lookup.
 
 ## Test stored queries on controlled examples
 

@@ -80,6 +80,15 @@ python3 -B code/scripts/publication/paper/ongoing/vldb-2027-experiment-analysis-
   --out work/checks/abstention-opus-a.json
 ```
 
+## Trace the results beyond the matched questions
+
+The [report comparison](studies/report_overlap/README.md) partitions the archived Table 9 scores by the reports cited for decisions. The [RAN4 check](studies/ran4_scope/README.md) reconstructs two sets of SQL edits and compares the archived rows with the reference sets. Both commands use the Python standard library and read stored results.
+
+```sh
+python3 -B studies/report_overlap/check.py
+python3 -B studies/ran4_scope/verify.py --release .
+```
+
 ## Runtime and access
 
 The offline replay requires Python 3.11 or later and the pinned NumPy dependency. It reads the compressed SQLite files through a disposable workspace; the source download and full graph services are separate workflows. Its receipt reports elapsed time on the executing machine. SQLite release and timeout affect SQL execution measurements, so those measurements retain their recorded environments.
