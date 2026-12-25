@@ -1,10 +1,16 @@
-# SPECTRA: An Ontology and Benchmark for 3GPP Traceability [Experiment, Analysis & Benchmark]
+# SPECTRA: An Ontology and Benchmark for 3GPP Traceability
 
 SPECTRA links contributions from five 3GPP Radio Access Network working groups to recorded decisions, plenary change-request packs and specification clauses. The [ontology](docs/spectra.ttl) defines those links. Readers can locate the source passage for each recorded decision using the report path, file hash and passage locator.
 
 The [TraceChain benchmark](BENCHMARK.md) supplies reference answer sets for 667 questions and 297 more that test clause relationships and meeting order. The [JSON-LD records](records/) and [SQLite databases](sqlite/) let researchers compare interfaces on the same changes. The release also provides the [graph views for 654 competency queries](restore/competency_queries/README.md) and the [SHACL shapes](docs/spectra-shapes.ttl) used to check the records.
 
-## Start with the published results
+## Retrieval and reader inputs
+
+The **[SIGIR Resources guide](sigir/README.md)** connects each figure and table in the resource paper to its evidence. Start with [three small files](sigir/README.md#rerank-passages) to rerank the passages in 2,324 archived inputs, measure coverage at different depths and compare answer scores on matched questions. The example runs offline with Python's standard library.
+
+## Database experiments and accompanying studies
+
+The table and figure numbers below refer to the database study. For the retrieval study, use the [resource guide](sigir/README.md#find-a-result).
 
 Use Python 3.11 or later. Clone the reproducibility package from the SPECTRA organization on GitHub.
 

@@ -1,8 +1,7 @@
 Licensing of the reproducibility package
 ========================================
 
-Package of the paper "SPECTRA: An Ontology and Benchmark for 3GPP Traceability
-[Experiment, Analysis & Benchmark]".
+Package for "SPECTRA: An Ontology and Benchmark for 3GPP Traceability".
 Repository: https://github.com/spectra-ontology/vldb-2027
 
 ----------------------------------------------------------------------
@@ -16,6 +15,8 @@ retains its original rights.
 
   - code/ and restore/: the build, benchmark, gate, scoring, analysis and
     restore scripts;
+  - sigir/: the retrieval guide, scripts, questions, passage identifiers,
+    and derived coverage and response annotations;
   - ontology/: the OWL ontology and its SHACL shapes;
   - records/ and sqlite/: the identifier, code, date, link, hash and locator
     fields of the records, in JSON-LD and SQLite;
