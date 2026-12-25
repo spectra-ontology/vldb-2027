@@ -3,6 +3,8 @@
 python3 replay.py
 python3 replay.py --priority --k 8
 python3 replay.py --bm25 --k 8
+python3 replay.py --bm25 --short-first wg --k 4 8 --outcomes scores.jsonl
+python3 replay.py --write-folds folds.jsonl
 python3 replay.py --write-orders example.jsonl
 python3 replay.py --orders example.jsonl --k 4 8 12
 """
@@ -11,6 +13,7 @@ from collections import Counter, defaultdict
 from functools import cache
 import gzip
 import hashlib
+import io
 from itertools import zip_longest
 import json
 import math
@@ -77,6 +80,38 @@ def bm25_order(topic, k1=1.2, b=0.75):
 
     # The original order breaks ties.
     return sorted(range(n), key=score, reverse=True)
+
+
+def short_first(topic, order, source):
+    """Reorder within selected sources only, retaining BM25 order for equal lengths."""
+    if topic["route"] != "raw_source":
+        return order
+    result = order.copy()
+    prefixes = {"wg": ["w:"], "plenary": ["t:"], "both": ["w:", "t:"]}
+    for prefix in prefixes[source]:
+        slots = [r for r, i in enumerate(order) if topic["keys"][i].startswith(prefix)]
+        passages = sorted((order[r] for r in slots), key=lambda i: topic["lexical"][i][0])
+        for rank, i in zip(slots, passages, strict=True):
+            result[rank] = i
+    return result
+
+
+def folds(pools):
+    """Keep a question's four views together. Remove training questions sharing test keys."""
+    keys = defaultdict(set)
+    questions = {}
+    for k, p in pools.items():
+        q = (p["wg"], p["question"])
+        questions[k] = q
+        keys[q].update(p["keys"])
+    for wg in sorted({q[0] for q in keys}):
+        held = set().union(*(v for q, v in keys.items() if q[0] == wg))
+        fold = {"held_out": wg, "train": [], "test": [], "excluded": []}
+        for k in sorted(questions):
+            q = questions[k]
+            part = "test" if q[0] == wg else "train" if keys[q].isdisjoint(held) else "excluded"
+            fold[part].append(k)
+        yield fold
 
 
 def priority_order(topic):
@@ -164,7 +199,30 @@ def prefix_status(value_rank, citation_rank, needed, depth):
     return "citations" if citation_rank > depth else "joint"
 
 
-def evaluate(pools, labels, orders, depths, details, ranking="comparison order"):
+def replacement(order, hits, n, refs):
+    """Return a sufficient single change to the top four, if one exists. Uses judgments."""
+    for add in order[4:]:
+        for drop in order[:4]:
+            selected = (set(order[:4]) - {drop}) | {add}
+            if (all(selected.intersection(ids) for ids in refs.values())
+                    and len({v for i in selected for v in hits[i]}) == n):
+                return [drop, add]
+    return None
+
+
+def finite(rank):
+    return None if math.isinf(rank) else rank
+
+
+def outcome(order, depth, a, ca, hits, n, refs):
+    prefix = order[:depth]
+    present = {j for i in prefix for j in hits[i]}
+    return dict(order=prefix, values_at=finite(a), cited_at=finite(ca), joint_at=finite(max(a, ca)),
+                missing_values=sorted(set(range(n)) - present),
+                missing_citations=sorted(k for k, ids in refs.items() if set(prefix).isdisjoint(ids)))
+
+
+def evaluate(pools, labels, orders, depths, details, ranking="comparison order", outcomes=None):
     require(pools.keys() == labels.keys() == orders.keys(), "Mismatched pool IDs")
     runs = defaultdict(dict)
     scores = defaultdict(Counter)
@@ -195,6 +253,8 @@ def evaluate(pools, labels, orders, depths, details, ranking="comparison order")
         require(bool(refs) == ("disposition" in topic["fields"]), f"Check citations for {k}")
         ca = cited_at(refs, original) if refs else float("inf")
         cb = cited_at(refs, order) if refs else float("inf")
+        needed = float("inf")
+        swap = None
         if refs:
             citations = frozenset(refs)
             require(references.setdefault(uid, citations) == citations, f"Inconsistent citations for {uid}")
@@ -205,8 +265,14 @@ def evaluate(pools, labels, orders, depths, details, ranking="comparison order")
             families[m, family][route] += int(max(a, ca) <= len(original))
             if route == "raw_source":
                 families[m, family]["n"] += 1
-                if 4 in depths:
-                    status[m][prefix_status(b, cb, needed, 4)] += 1
+            if 4 in depths:
+                reason = prefix_status(b, cb, needed, 4)
+                if reason in {"citations", "values", "both"} and (route == "raw_source" or outcomes):
+                    swap = replacement(order, hits, n, refs)
+                if route == "raw_source":
+                    status[m][reason] += 1
+                    if reason == "citations" and swap:
+                        scores[m, route, 4].update(single_change=1, still_missing=int(cb > 8))
             if route == "raw_source" and 8 in depths:
                 attainable_split = False
                 for slots, indices in source_splits(topic["keys"]):
@@ -237,6 +303,13 @@ def evaluate(pools, labels, orders, depths, details, ranking="comparison order")
                 score.update(cited_old=int(ca <= depth), cited_new=int(cb <= depth),
                              joint_old=int(max(a, ca) <= depth), joint_new=int(max(b, cb) <= depth),
                              values_old=int(old), values_new=int(new), joint_limit=int(needed <= depth))
+            if outcomes is not None:
+                row = dict(pool=k, id=uid, depth=depth, model=m, route=route, decision=bool(refs),
+                           minimum_values=finite(optimum), minimum_joint=finite(needed),
+                           original=outcome(original, depth, a, ca, hits, n, refs),
+                           proposed=outcome(order, depth, b, cb, hits, n, refs),
+                           replacement=swap if depth == 4 else None)
+                print(json.dumps(row, allow_nan=False), file=outcomes)
             if old == new:
                 continue
             good, bad = (order, original) if new else (original, order)
@@ -333,6 +406,12 @@ def evaluate(pools, labels, orders, depths, details, ranking="comparison order")
             print(f"{m:13} {s['joint']:6} {s['citations']:19} {s['values']:16} {s['both']:14}"
                   f" {s['slots']:12} {s['outside']:9}")
 
+        print("\nAmong missing_citations above, one substitution suffices at k=4 (uses judgments)")
+        print("reader         single_change   of_which_still_missing_at_8_in_comparison_order")
+        for m in MODELS:
+            c = scores[m, "raw_source", 4]
+            print(f"{m:13} {c['single_change']:13} {c['still_missing']:13}")
+
     print("\nAll values and cited resolutions in the complete archived input (decision questions)")
     print("reader        family                n   raw_source   hopkey")
     for m in MODELS:
@@ -350,29 +429,48 @@ def main():
     parser.add_argument("--data", type=Path, default=HERE, help="Directory containing the two .jsonl.gz files")
     parser.add_argument("--k", type=int, nargs="+", default=[1, 2, 4, 8, 12, 16], help="Positive prefix depths")
     parser.add_argument("--details", type=Path, help="Write changed questions and source groups to new JSONL")
+    parser.add_argument("--outcomes", type=Path, help="Write all per-depth results to new JSONL")
+    parser.add_argument("--short-first", choices=["wg", "plenary", "both"],
+                        help="With --bm25, sort selected source text by length at fixed source positions")
     baseline = parser.add_mutually_exclusive_group()
     baseline.add_argument("--bm25", action="store_true", help="Rerank by BM25 within each pool")
     baseline.add_argument("--priority", action="store_true", help="Place plenary or change request chunks first")
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--orders", type=Path, help="JSONL with pool and order fields")
     group.add_argument("--write-orders", type=Path, help="Write baseline JSONL without reading judgments")
+    group.add_argument("--write-folds", type=Path, help="Write five held-out WG splits without judgments")
     args = parser.parse_args()
     if min(args.k) < 1 or len(set(args.k)) != len(args.k):
         parser.error("Use distinct positive depths")
+    paths = [p for p in (args.write_folds, args.write_orders, args.details, args.outcomes) if p]
+    if any(p.suffix == ".gz" for p in paths):
+        parser.error("Outputs are uncompressed JSONL. Use .jsonl instead of .gz.")
+    if len({p.resolve() for p in paths}) != len(paths) or any(p.exists() or p.is_symlink() for p in paths):
+        parser.error("Provide a distinct, new path for each output.")
+    if (args.write_orders or args.write_folds) and (args.details or args.outcomes):
+        parser.error("--details and --outcomes require scoring.")
+    if args.write_folds and (args.bm25 or args.priority):
+        parser.error("Fold generation does not use a ranking.")
+    if args.short_first and not args.bm25:
+        parser.error("--short-first requires --bm25.")
     pools = checked(args.data / "pools.jsonl.gz")
+    if args.write_folds:
+        with args.write_folds.open("x", encoding="utf-8") as out:
+            for fold in folds(pools):
+                print(json.dumps(fold), file=out)
+        return
     if (args.priority or args.bm25) and args.orders:
         parser.error("Use --orders alone to score your own ranking.")
     if args.bm25 or args.priority:
         method = bm25_order if args.bm25 else priority_order
         name = "BM25 within pool" if args.bm25 else "priority"
         orders = {k: method(row) for k, row in pools.items()}
+        if args.short_first:
+            name += f", shorter passages first ({args.short_first}, source text only)"
+            orders = {k: short_first(p, orders[k], args.short_first) for k, p in pools.items()}
     else:
         name = "custom" if args.orders else "round robin"
         orders = orders_for(pools, args.orders)
-    if args.write_orders and args.details:
-        parser.error("--details requires scoring. Omit --write-orders.")
-    if args.write_orders and args.write_orders.suffix == ".gz":
-        parser.error("--write-orders writes uncompressed JSONL. Use a .jsonl extension.")
     if args.write_orders:
         with args.write_orders.open("x", encoding="utf-8") as out:
             for k, order in orders.items():
@@ -380,11 +478,13 @@ def main():
         return
     print("Comparison order:", name)
     labels = checked(args.data / "judgments.jsonl.gz")
-    if args.details:
-        with args.details.open("x", encoding="utf-8") as out:
-            evaluate(pools, labels, orders, args.k, out, name)
-    else:
-        evaluate(pools, labels, orders, args.k, None, name)
+    details = io.StringIO() if args.details else None
+    outcomes = io.StringIO() if args.outcomes else None
+    evaluate(pools, labels, orders, args.k, details, name, outcomes)
+    for path, data in [(args.details, details), (args.outcomes, outcomes)]:
+        if path:
+            with path.open("x", encoding="utf-8") as out:
+                out.write(data.getvalue())
 
 
 if __name__ == "__main__":
