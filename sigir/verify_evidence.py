@@ -51,6 +51,86 @@ def overlap(items, covered):
     return dict(totals=sizes, by_family=families, recovered_with_mentions=gained)
 
 
+def other_inputs(read, items, hashes):
+    """Check separate reference-selected inputs and interactive searches on the original questions."""
+    import re
+
+    def load(pattern, method, model, ids):
+        rows = [r for i in range(1, 6) for r in read(pattern.format(wg=f"RAN{i}"))]
+        check(len(rows) == len(ids) and {r["id"] for r in rows} == ids, pattern)
+        check(all(r["method"] == method and r["model"] == model and r["questionSha256"] == hashes[r["id"]]
+                  and items[r["id"]]["wg"] == r["wg"] for r in rows), method)
+        return {r["id"]: r for r in rows}
+
+    # Apply the archived scorer's case and bis rules. Test the plenary suffix separately.
+    def exact(uid, answer, ignore=()):
+        def normalized(row):
+            cells = []
+            for field, value in zip(items[uid]["fields"], row):
+                text = "" if value is None else str(value).strip().lower()
+                text = re.sub(r"(#\d+)-e-b(?:is)?(?![a-z0-9])", r"\1bis-e", text)
+                text = re.sub(r"(#\d+)-?b(?:is)?(?![a-z0-9])", r"\1bis", text)
+                cells.append(text.removesuffix("-e") if field in ignore and text != "ran1#100-e" else text)
+            return len(row), tuple(cells)
+        return answer is not None and set(map(normalized, answer)) == set(map(normalized, items[uid]["gold"]))
+
+    folder = "responses/chain_eval/oracle_evidence/"
+    contexts = {r["id"]: r for r in read(folder + "oracle_contexts.jsonl")}
+    check(contexts.keys() == {u for u, q in items.items() if q["gold"]} and len(contexts) == 581
+          and median(c["chunkCount"] for c in contexts.values()) == 3, "Reference-selected chunks")
+    oracle, paired = {}, []
+    for method, target in (("oracle_evidence_textonly", (16, 1, 53)), ("oracle_evidence", (580, 323, 58))):
+        run = load(folder + "{wg}_" + method + "_llama3_1_8b.jsonl", method, LLAMA, contexts.keys())
+        chunks = lambda row: [(x["collection"], x["chunkId"]) for x in row]
+        check(all(c["questionSha256"] == hashes[u] and chunks(c["chunks"]) == chunks(run[u]["retrieved"])
+                  for u, c in contexts.items()), method)
+        covered = sum("missing" not in c["containment"][method]["rows"] for c in contexts.values())
+        correct = {u for u, r in run.items() if exact(u, r["rows"])}
+        windows = Counter(r["oracle"]["numCtx"] for r in run.values())
+        filled = {u for u, r in run.items() if r["oracle"]["contextFilled"]}
+        check((covered, len(correct), windows[32768]) == target and set(windows) == {16384, 32768}
+              and filled == {"RAN5-pack_origin-RP-190076"}, method)
+        oracle[method] = dict(covered=covered, exact=len(correct), windows=windows, filled=sorted(filled))
+        paired.append((run, correct))
+    a, b = paired[0][0], paired[1][0]
+    common = {u for u in a if a[u]["oracle"]["numCtx"] == b[u]["oracle"]["numCtx"]}
+    check(len(common) == 576 and len(common - filled) == 575
+          and all(correct <= common - filled for _, correct in paired), "Matched Llama windows")
+    oracle.update(same_window=len(common), same_window_unfilled=len(common - filled))
+
+    directory = "studies/first_response_cost/"
+    identity = read(directory + "figure3_identity.json")["methods"]
+    costs = read(directory + "summary.json")["routes"]
+    agents = {}
+    for route, method, expected, tokens in (("text_search", "text_search", [652, 654, 654], 282316017),
+                                            ("raw_text", "raw_index", [551, 557], 336506925)):
+        recorded, relaxed = [], []
+        for tag in "ABC"[:len(expected)]:
+            suffix = "" if tag == "A" else "_run" + tag
+            base = (f"responses/chain_eval/text_search_full{suffix}" if route == "text_search" else
+                    f"responses/final/supplement_cycle/raw_agent/run{tag}/collected")
+            run = load(base + "/{wg}_" + method + "_claude_subagent.jsonl", method, "claude-subagent", items.keys())
+            def hits(ignore):
+                return {u for u, r in run.items() if exact(u, r["rows"], ignore)}
+            strict, plenary = hits(()), hits(("tsg_meeting",))
+            check(strict <= plenary == hits(("tsg_meeting", "wg_meeting"))
+                  and len(plenary) == identity[method]["exactByRun"][method + "_run" + tag], (route, tag))
+            recorded.append(len(strict))
+            relaxed.append(len(plenary))
+        n = len(items) * len(expected)
+        c = costs[route]
+        first = c["first_submission"]
+        usage = first["usage"]
+        check(recorded == expected and c["completed_items"] == n and c["completed_sessions"] == 15 * len(expected)
+              and tokens == first["processed_input_tokens"] == sum(usage[k] for k in (
+                  "input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"))
+              and tokens / n == first["processed_input_tokens_per_item"], route)
+        agents[route] = dict(assigned=n, exact_by_run=recorded, identity_by_run=relaxed,
+                             plenary_suffix_gains=sum(relaxed) - sum(recorded), processed_input=tokens,
+                             mean_input=tokens / n)
+    return dict(llama_reference_selected=oracle, opus_bm25=agents)
+
+
 def verify(repo):
     def read(path):
         data = subprocess.check_output(
@@ -160,6 +240,7 @@ def verify(repo):
                 report["example"][route] = dict(rows=r["rows"], full_chunks=case["chunks"],
                                                packed_chunks=p["packedChunks"], prompt_tokens=p["promptTokens"])
     report["pre_packing_overlap"] = overlap(items, covered)
+    report.update(other_inputs(read, items, hashes))
     return report
 
 

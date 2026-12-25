@@ -153,11 +153,26 @@ def source_splits(keys):
         yield slots, wg[:w] + plenary[:8-w]
 
 
-def evaluate(pools, labels, orders, depths, details):
+def prefix_status(value_rank, citation_rank, needed, depth):
+    """Distinguish a missing target in the pool from one missed by the prefix."""
+    if math.isinf(needed):
+        return "outside"
+    if needed > depth:
+        return "slots"
+    if value_rank > depth:
+        return "both" if citation_rank > depth else "values"
+    return "citations" if citation_rank > depth else "joint"
+
+
+def evaluate(pools, labels, orders, depths, details, ranking="comparison order"):
     require(pools.keys() == labels.keys() == orders.keys(), "Mismatched pool IDs")
     runs = defaultdict(dict)
     scores = defaultdict(Counter)
     splits = defaultdict(Counter)
+    paired = defaultdict(Counter)
+    status = defaultdict(Counter)
+    families = defaultdict(Counter)
+    references = {}
     for k, topic in pools.items():
         label = labels[k]
         uid, n, hits = label["id"], label["nvalues"], label["hits"]
@@ -181,14 +196,24 @@ def evaluate(pools, labels, orders, depths, details):
         ca = cited_at(refs, original) if refs else float("inf")
         cb = cited_at(refs, order) if refs else float("inf")
         if refs:
+            citations = frozenset(refs)
+            require(references.setdefault(uid, citations) == citations, f"Inconsistent citations for {uid}")
             needed = joint_minimum(hits, n, refs)
             require((needed <= len(original)) == (max(a, ca) <= len(original))
                     and needed <= min(max(a, ca), max(b, cb)), f"Invalid joint cover for {k}")
+            family = uid.split("-", 2)[1]
+            families[m, family][route] += int(max(a, ca) <= len(original))
+            if route == "raw_source":
+                families[m, family]["n"] += 1
+                if 4 in depths:
+                    status[m][prefix_status(b, cb, needed, 4)] += 1
             if route == "raw_source" and 8 in depths:
                 attainable_split = False
                 for slots, indices in source_splits(topic["keys"]):
                     values = len({j for i in indices for j in hits[i]}) == n
                     resolutions = all(set(indices).intersection(ix) for ix in refs.values())
+                    if slots == 1 and values and b <= 8:
+                        paired[m][resolutions, cb <= 8] += 1
                     joint = values and resolutions
                     wg_count = sum(topic["keys"][i].startswith("w:") for i in indices)
                     as_requested = len(indices) == 8 and wg_count == slots
@@ -285,6 +310,40 @@ def evaluate(pools, labels, orders, depths, details):
             print(f"  Joint coverage, any allocation vs comparison order: shared {c['shared']}, "
                   f"allocation only {c['split_only']}, comparison only {c['proposed_only']}")
 
+        print(f"\nSource text at k=8: 1 WG / 7 plenary with backfill vs {ranking}")
+        print("Both rankings contain all values. Columns count coverage of all cited resolutions.")
+        print("reader           n   both   comparison_only   split_only   neither")
+        for m in MODELS:
+            p = paired[m]
+            print(f"{m:13} {sum(p.values()):4} {p[True, True]:6} {p[False, True]:17}"
+                  f" {p[True, False]:12} {p[False, False]:9}")
+
+    if 4 in depths:
+        print(f"\nSource text at k=4: {ranking}, mutually exclusive outcomes on 481 decision questions")
+        print("For the three missing-target columns, a different top four from the same pool covers both targets.")
+        print("More slots = feasible in this pool at greater depth. Outside = additional candidates needed.")
+        print("reader         joint   missing_citations   missing_values   missing_both   more_slots   outside")
+        for m in MODELS:
+            s = status[m]
+            require(sum(s.values()) == 481, "Expected one outcome per decision question")
+            totals = scores[m, "raw_source", 4]
+            require(s["joint"] == totals["joint_new"] and
+                    s["citations"] + s["values"] + s["both"] == totals["joint_limit"] - s["joint"],
+                    "Mismatch between top-four outcomes and the joint coverage totals")
+            print(f"{m:13} {s['joint']:6} {s['citations']:19} {s['values']:16} {s['both']:14}"
+                  f" {s['slots']:12} {s['outside']:9}")
+
+    print("\nAll values and cited resolutions in the complete archived input (decision questions)")
+    print("reader        family                n   raw_source   hopkey")
+    for m in MODELS:
+        for family in ("disposition_pack", "full_chain", "pack_origin", "revision_chain", "clause_history"):
+            c = families[m, family]
+            print(f"{m:13} {family:18} {c['n']:4} {c['raw_source']:12} {c['hopkey']:8}")
+
+    revisions = [c for uid, c in references.items() if "-revision_chain-" in uid]
+    print(f"\n{sum(map(len, references.values()))} question-resolution pairs on {len(references)} questions")
+    print(f"Revision questions with multiple cited resolutions: {sum(len(c) > 1 for c in revisions)}/{len(revisions)}")
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -323,9 +382,9 @@ def main():
     labels = checked(args.data / "judgments.jsonl.gz")
     if args.details:
         with args.details.open("x", encoding="utf-8") as out:
-            evaluate(pools, labels, orders, args.k, out)
+            evaluate(pools, labels, orders, args.k, out, name)
     else:
-        evaluate(pools, labels, orders, args.k, None)
+        evaluate(pools, labels, orders, args.k, None, name)
 
 
 if __name__ == "__main__":
