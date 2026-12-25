@@ -13,7 +13,7 @@ Save [replay.py](replay.py), [pools.jsonl.gz](pools.jsonl.gz) and [judgments.jso
 ```sh
 python3 -B replay.py
 python3 -B replay.py --priority --k 8
-python3 -B replay.py --bm25 --k 8
+python3 -B replay.py --bm25 --k 1 2 3 4 5 6 7 8
 python3 -B replay.py --write-orders example.jsonl
 python3 -B replay.py --orders example.jsonl --k 8 12 --details changes.jsonl
 ```
@@ -42,7 +42,7 @@ At depth eight, alternating sources gains complete coverage on 186 questions per
 | Llama · text | 44 | 223 | 286 | 321 |
 | Llama · keys | 335 | 328 | 239 | 419 |
 
-**Figure 3.** Which mix of sources retrieves both the answer strings and the cited decisions? Run `python3 -B replay.py --bm25 --k 8` to reproduce the two curves and the BM25 points. The final block reports all nine target splits of eight positions between working group (WG) and plenary files. Take the first passages from each source in their original order. Fill any shortfall from the other source, using the entire pool if shorter. The counts below use all 481 decision questions for each reader.
+**Figure 3(a).** Which mix of sources retrieves both the answer strings and the cited decisions? Run `python3 -B replay.py --bm25 --k 8` to reproduce the two curves and the BM25 points. The final block reports all nine target splits of eight positions between working group (WG) and plenary files. Take the first passages from each source in their original order. Fill any shortfall from the other source, using the entire pool if shorter. The counts below use all 481 decision questions for each reader.
 
 | WG target | Plenary target | Qwen · values | Qwen · cited | Qwen · both | Llama · values | Llama · cited | Llama · both |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -60,7 +60,17 @@ For each question, the ontology links the reference dispositions to specific res
 
 The last two columns of the script output distinguish the requested mix from the passages available. For Qwen, the one-WG, seven-plenary target gives that exact mix on 160 questions (`as requested`). The five questions meeting both criteria all used additional WG passages because fewer than seven plenary passages were available (`joint as requested` is zero). Even a zero-WG target can therefore bring a cited WG record into the first eight. Across the nine targets, five WG positions give the highest joint count (75), compared with 105 for BM25.
 
-**How much room is there to improve?** Allowing a different allocation for each question gives joint coverage on 96 Qwen and 97 Llama questions. This is the union of the questions covered by the nine allocations. The third output block shows a second upper bound (`joint limit`) for any selection of up to *k* passages. Exact set cover requires every distinct reference string and every cited resolution. In the Qwen text pools, 201 questions meet both criteria with eight passages or fewer. The remaining 280 require other candidates. For Llama the corresponding counts are 213 and 268.
+Allowing a different allocation for each question gives joint coverage on 96 Qwen and 97 Llama questions. This is the union of the questions covered by the nine allocations.
+
+**Figure 3(b).** How far can reranking go with the same passages? Run `python3 -B replay.py --bm25 --k 1 2 3 4 5 6 7 8`. In the third output block, read the `raw_source` rows for Qwen. Each entry below counts questions out of 481 with **both** all answer strings and a passage from every cited resolution.
+
+| Passages allowed | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original order | 0 | 0 | 0 | 0 | 0 | 1 | 2 | 11 |
+| BM25 | 0 | 0 | 12 | 30 | 49 | 72 | 89 | 105 |
+| Best possible | 0 | 102 | 195 | 200 | 200 | 200 | 200 | 201 |
+
+The first two rows score the first *k* passages in each order. The third row (`joint limit`) uses the judgments to solve exact set cover for each question. It counts pools with a qualifying subset of at most *k* passages. Four passages suffice on 200 questions, while BM25 places such a set in the first four on 30. Across all 481 questions, 201 pools meet both criteria at full depth. The remaining 280 need new candidates. In the Llama pools, four suffice on 212 of the 213 covered at full depth and BM25 finds such a set for 33.
 
 Use the `raw_source` rows at `k=8` in the first two commands to compare the archived order with interleaving and plenary priority. The `all` row uses the full pool. To check the record index, read the `hopkey` rows. For Qwen, interleaving changes the number of questions with all values from 249 to 248 and the joint count from 190 to 213.
 
@@ -98,9 +108,31 @@ Reserve `judgments.jsonl.gz` for scoring. The opaque pool ID joins the two files
 
 The `revision` rows select revision chains from `all`. The `single` rows select questions for which each input has at least one passage containing all the strings. For the 121 Qwen questions in this latter group, 17 answers with text and 117 with keys matched the entire reference set.
 
+**Find questions that need more candidates.** For the pack-origin row of Table 2, the Qwen source-text inputs cover all values for 41 questions. Only 14 of these include every cited resolution. The following check lists the other 27 question IDs. Run it beside the three replay files. Use these IDs for analysis after ranking.
+
+```sh
+python3 -B - <<'PYTHON'
+from replay import HERE, checked
+pools = checked(HERE / "pools.jsonl.gz")
+labels = checked(HERE / "judgments.jsonl.gz")
+covered = [
+    row for key, row in labels.items()
+    if pools[key]["model"] == "qwen2.5:14b"
+    and pools[key]["route"] == "raw_source"
+    and row["id"].split("-")[1] == "pack_origin"
+    and len({v for hits in row["hits"] for v in hits}) == row["nvalues"]
+]
+missing = [row["id"] for row in covered if not all(row["cited"].values())]
+print(len(covered), len(covered) - len(missing), len(missing))
+print(*missing, sep="\n")
+PYTHON
+```
+
 ## Inspect one answer
 
 Open the [question and reference row for R4-2600495](../benchmark/items_final/gate/core/chain_items_admitted.jsonl#L431). Compare the [source-text answer](../responses/chain_eval/identifier_route/RAN4_raw_source_qwen2_5_14b.jsonl#L41) with the [record-key answer](../responses/chain_eval/identifier_route/RAN4_hopkey_qwen2_5_14b.jsonl#L41). Each input contained 24 passages. Both answers give the right decision, pack and clause. In the Qwen source pool, passages 1 and 12 together contain all five values. Passages 4 and 12 do too, and passage 4 is the cited resolution. These numbers count from one. Only the record-key answer places the decision at `RAN4#118` and the submission at `RAN#111`.
+
+BM25 ranks the copy of the change request in the pack (passage 11) and the cover (12) first. Passage 4 ranks seventh. To check the order, run `python3 -B replay.py --bm25 --write-orders bm25.jsonl` beside the two compressed files with a fresh output path. The order for pool `7280c96f0d7dd9cd829eb42a` begins `[10, 11, 7, 4, 5, 6, 3]` because the file uses zero-based positions.
 
 These public links work without an account. Save [example.py](example.py) in a folder named `sigir` and run this command from its parent directory. In a clone, run this and all subsequent commands from the repository root.
 
@@ -118,11 +150,11 @@ The numbering below follows the SIGIR manuscript. The [repository overview](../R
 | --- | --- |
 | §1 · Figure 1 | The three files above and [check_prompt.py](check_prompt.py) connect the reference row to the report passage and the two reader inputs. |
 | §2 · Table 1 | The [ontology](../docs/spectra.ttl), [SHACL constraints](../docs/spectra-shapes.ttl) and [answer rules](../benchmark/ANSWER_CONTRACT.md) define the records and seven question families. The main collection has 581 nonempty and 86 empty answers. The 297 extension questions form a separate set. See the [two rederivation samples](../responses/final/chain_rederivation/fresh_codex/result.json) and the [subclause check](../responses/final/clause_subclause_reading.json). |
-| §3 · Retrieval and scoring | [Source-text results](../responses/final/raw_source_route/items.jsonl) and [record-key results](../responses/final/text_route_ceiling/items.jsonl) use the same question IDs. Compare `raw_wgtsg_1500` with `hopkey_1500`. |
+| §3 · Retrieval and scoring | [Source-text results](../responses/final/raw_source_route/items.jsonl) and [record-key results](../responses/final/text_route_ceiling/items.jsonl) use the same question IDs. Compare `raw_wgtsg_1500` with `hopkey_1500`. A [SQL control](../restore/semantic_stress/DECISION_SHORTCUT.md) given the family, starting ID and reference joins matches 472 of 481 decision answers without reading a decision record. |
 | §4 · Figure 2 and Table 2 | [Prompt coverage](../responses/final/identifier_route/budget_containment.json) and [answer scores](../responses/final/identifier_route/summary.json) cover both readers. For Qwen2.5 14B, 305 source-text and 440 record-key prompts contained every reference value. The corresponding exact counts were 56 and 352 across all 581 nonempty questions. |
 | Table 3 and Figure 3 | [Replay the two compressed files](#rerank-passages) for paired answers, value coverage and cited resolutions. [Rebuild the inputs](#rebuild-reader-inputs) to check the passage matches against the original text. |
 | §4 · Table 4 | Compare [dense retrieval](../responses/chain_eval/summary.json) with the two [identifier searches](../responses/final/identifier_route/summary.json) on 86 empty lookups and 100 lookups with a recorded pack. The [spreadsheet comparison](../restore/crdb_empty_evidence/README.md) checks the grounds for returning an empty set. |
-| §5 · Reuse | [Solver instructions](../benchmark/task_exposure/solver_wrapper_v1.txt), [paired test cases](../restore/paired_queries/README.md) and [retrieval replay](../restore/lexical_containment/README.md) support new systems and controlled comparisons. |
+| §5 · Reuse | The [DCAT catalog](../metadata/dcat_void.ttl) describes 57 distributions. [Solver instructions](../benchmark/task_exposure/solver_wrapper_v1.txt), [paired test cases](../restore/paired_queries/README.md) and [retrieval replay](../restore/lexical_containment/README.md) support new systems and controlled comparisons. |
 
 For the remaining checks, use a Git clone of this repository. The scripts read Git objects from [the fixed data snapshot](https://github.com/spectra-ontology/vldb-2027/tree/870b7a5339e454d3e91cc9c280a7807beb373d55). The first two lines fetch that commit if needed.
 
