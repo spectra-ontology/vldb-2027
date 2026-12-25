@@ -6,11 +6,12 @@ SPECTRA lets you check whether a search for a standards change finds the answer 
 
 ## Rerank passages
 
-Save [replay.py](replay.py), [pools.jsonl.gz](pools.jsonl.gz) and [judgments.jsonl.gz](judgments.jsonl.gz) in one directory using **Download raw file** on each page. Run the following commands there with Python 3.11 or later. The three files total about 0.59 MB. The script verifies each decompressed JSONL file by SHA-256 and runs offline with the standard library.
+Save [replay.py](replay.py), [pools.jsonl.gz](pools.jsonl.gz) and [judgments.jsonl.gz](judgments.jsonl.gz) in one directory using **Download raw file** on each page. Run the following commands there with Python 3.11 or later. The three files total about 1.35 MB. The script verifies each decompressed JSONL file by SHA-256 and runs offline with the standard library.
 
 ```sh
 python3 -B replay.py
 python3 -B replay.py --priority --k 8
+python3 -B replay.py --bm25 --k 8
 python3 -B replay.py --write-orders example.jsonl
 python3 -B replay.py --orders example.jsonl --k 8 12 --details changes.jsonl
 ```
@@ -59,6 +60,19 @@ For each question, the ontology links the reference dispositions to specific res
 
 Use the `raw_source` rows at `k=8` in the first two commands to compare the archived order with interleaving and plenary priority. The `all` row uses the full pool. To check the record index, read the `hopkey` rows. For Qwen, interleaving changes the number of questions with all values from 249 to 248 and the joint count from 190 to 213.
 
+**Rerank by the words in the question.** Run `python3 -B replay.py --bm25 --k 8`. This baseline ranks each pool separately using the passages as displayed, including the metadata shown by that route. It operates on the same candidates as Figure 3. The full-index retrieval experiment in §4.1 starts from the entire WG index.
+
+| 481 decision questions | Source pools with every value | Source pools with both criteria | Record pools with every value | Record pools with both criteria |
+| --- | ---: | ---: | ---: | ---: |
+| Qwen2.5 14B | 200 | 105 | 289 | 234 |
+| Llama 3.1 8B | 207 | 104 | 293 | 236 |
+
+For Qwen, the 105 source questions meeting both criteria include 57 reachable by some source allocation and 48 missed by all nine allocations. Conversely, 39 of the 96 questions reachable by an allocation fall outside those 105. For Llama these three counts are 52, 52 and 45. The final output block gives this comparison for any order you submit.
+
+Each pool in `pools.jsonl.gz` has a `lexical` array aligned with its passage keys. Each entry contains the passage length in tokens followed by pairs `[term_index, frequency]` for question terms present in that passage. For both the question and the displayed passage, extract ASCII letter and digit runs (regular expression `[A-Za-z0-9]+`) and lowercase them. Index the distinct question terms from zero in order of first appearance. The arrays store counts for 56,409 passage occurrences across 2,324 inputs, keeping the original text at its source.
+
+[BM25](https://doi.org/10.1561/1500000019) uses one contribution per distinct question term, with `k1=1.2`, `b=0.75` and the [Lucene IDF](https://lucene.apache.org/core/9_12_1/core/org/apache/lucene/search/similarities/BM25Similarity.html). Within a pool of *N* passages, a term present in *df* passages has weight `ln(1 + (N - df + 0.5)/(df + 0.5))`. Multiply by `(k1 + 1) * tf / (tf + k1 * (1 - b + b * length / mean_length))` and sum. The original order breaks ties. You can change these weights, combine the scores with source quotas or use any ranking derived from the pools alone.
+
 **Try your own ranking.** Use `pools.jsonl.gz` as input. Each line gives a `pool` ID, `question`, working group (`wg`), requested `fields`, `model`, `route` and ordered passage `keys`. The two routes are `raw_source` (text) and `hopkey` (keys). Use `--write-orders` with a fresh filename to generate a template. Replace each `order` with a permutation of all zero-based positions in that pool. Submit one line per pool, covering 581 questions × two readers × two routes. For each of the four empty pools, submit `"order": []`. Use `--details` with a fresh path to list the questions whose value coverage changed, the direction of the change and the collections supplying the strings absent from the incomplete prefix. For example, this three-passage pool moves its final passage to the front.
 
 ```json
@@ -82,7 +96,7 @@ The `revision` rows select revision chains from `all`. The `single` rows select 
 
 ## Inspect one answer
 
-Open the [question and reference row for R4-2600495](../benchmark/items_final/gate/core/chain_items_admitted.jsonl#L431). Compare the [source-text answer](../responses/chain_eval/identifier_route/RAN4_raw_source_qwen2_5_14b.jsonl#L41) with the [record-key answer](../responses/chain_eval/identifier_route/RAN4_hopkey_qwen2_5_14b.jsonl#L41). Each input contained 24 passages. Both answers give the right decision, pack and clause. Only the record-key answer places the decision at `RAN4#118` and the submission at `RAN#111`.
+Open the [question and reference row for R4-2600495](../benchmark/items_final/gate/core/chain_items_admitted.jsonl#L431). Compare the [source-text answer](../responses/chain_eval/identifier_route/RAN4_raw_source_qwen2_5_14b.jsonl#L41) with the [record-key answer](../responses/chain_eval/identifier_route/RAN4_hopkey_qwen2_5_14b.jsonl#L41). Each input contained 24 passages. Both answers give the right decision, pack and clause. In the Qwen source pool, passages 1 and 12 together contain all five values. Passages 4 and 12 do too, and passage 4 is the cited resolution. These numbers count from one. Only the record-key answer places the decision at `RAN4#118` and the submission at `RAN#111`.
 
 These public links work without an account. Save [example.py](example.py) in a folder named `sigir` and run this command from its parent directory. In a clone, run this and all subsequent commands from the repository root.
 

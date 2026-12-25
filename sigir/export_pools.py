@@ -22,7 +22,7 @@ from paired_inputs import MODELS, REV, ROUTES, check, snapshot, stage_tools
 
 
 # Digest of the complete 2,668-request replay against the fixed retrieval indexes.
-TRACE_SHA256 = "f722890ba742078a56e45c5ca45d8d9df5e8d91c04538318ca50a293e45cc779"
+TRACE_SHA256 = "aa8f648f1be9f94c18483beedbfe6cc9b5a32cd4b4249c66640f38e3b1d66827"
 
 
 def read_trace(path):
@@ -111,7 +111,7 @@ def export_rows(read, trace):
                           and response["packing"]["variant"] == variant
                           and response["questionSha256"] == digest
                           and response["requestSha256"] == record["requestSha256"]
-                          and len(keys) == len(hits) == response["packing"]["packedChunks"]
+                          and len(keys) == len(hits) == len(record["lexical"]) == response["packing"]["packedChunks"]
                           and all(isinstance(k, str) and k for k in keys), (path, uid))
                     gold = question["gold"]
                     nvalues = len({cell_key(c) for row in gold for c in row})
@@ -122,7 +122,8 @@ def export_rows(read, trace):
                     pool = pool_id(model, route, digest)
                     check(pool not in pools, ("duplicate pool", pool))
                     pools[pool] = dict(pool=pool, question=question["question"], wg=wg,
-                                       fields=question["fields"], model=model, route=route, keys=keys)
+                                       fields=question["fields"], model=model, route=route, keys=keys,
+                                       lexical=record["lexical"])
                     rows = response["rows"]
                     extra = set(map(key, rows or [])) > set(map(key, gold))
                     cited = {rid: [int(pos) for pos, value in record["resolutions"].items() if value == rid]

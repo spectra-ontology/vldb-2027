@@ -25,6 +25,7 @@ from contextlib import ExitStack
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -92,6 +93,20 @@ def open_indexes(stack, directory, plenary_path):
     return groups, plenary
 
 
+def lexical_features(question, passages):
+    """Lengths and sparse question-term counts in exactly the text fed to the reader."""
+    def tokens(text):
+        return re.findall(r"[a-z0-9]+", text, re.I | re.ASCII)
+
+    indices = {term: i for i, term in enumerate(dict.fromkeys(t.lower() for t in tokens(question)))}
+    features = []
+    for text in passages:
+        words = tokens(text)
+        counts = Counter(indices[w.lower()] for w in words if w.lower() in indices)
+        features.append([len(words), *sorted(counts.items())])
+    return features
+
+
 def replay_request(indexes, route, item, response, trace):
     import run_identifier_route_reader as reader
     from score_chain_eval import meeting_spelling, cell_key
@@ -129,7 +144,8 @@ def replay_request(indexes, route, item, response, trace):
     hits = [[i for i, value in enumerate(values) if value in piece] for piece in pieces]
     if trace is not None:
         trace.append(dict(id=item["id"], model=response["model"], route=route,
-                          requestSha256=response["requestSha256"], hits=hits, resolutions=resolutions))
+                          requestSha256=response["requestSha256"], hits=hits, resolutions=resolutions,
+                          lexical=lexical_features(item["question"], texts)))
     return bool(values) and len({i for chunk in hits for i in chunk}) == len(values)
 
 

@@ -2,6 +2,7 @@
 
 python3 replay.py
 python3 replay.py --priority --k 8
+python3 replay.py --bm25 --k 8
 python3 replay.py --write-orders example.jsonl
 python3 replay.py --orders example.jsonl --k 4 8 12
 """
@@ -12,12 +13,13 @@ import gzip
 import hashlib
 from itertools import zip_longest
 import json
+import math
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 # Hash the decompressed JSONL so that different gzip implementations can reproduce it.
 SHA256 = {
-    "pools.jsonl.gz": "b27beaa4190e1b62ff512cba850707b67b8aef55d670732f8a10d5df7b9f6c6b",
+    "pools.jsonl.gz": "eeb0f7921b570d5200e7ec12950b5d533c69f88cec95d979016243e8282fb844",
     "judgments.jsonl.gz": "d8b5161179a55005ce08134b64fb46ee80415eb2d090dc83e70c1f4be7c8ee2a",
 }
 MODELS = ("qwen2.5:14b", "llama3.1:8b")
@@ -53,6 +55,28 @@ def interleave(keys):
     for position, key in enumerate(keys):
         groups[key.split(":", 1)[0]].append(position)
     return [i for turn in zip_longest(*groups.values()) for i in turn if i is not None]
+
+
+def bm25_order(topic, k1=1.2, b=0.75):
+    """BM25 over each input separately, with the Lucene IDF and one vote per distinct term."""
+    features = topic["lexical"]
+    n = len(features)
+    require(n == len(topic["keys"]), "Expected one length and term histogram per passage")
+    if not n:
+        return []
+    avg = sum(row[0] for row in features) / n
+    if not avg:
+        return list(range(n))
+    df = Counter(j for row in features for j, _ in row[1:])
+    idf = {j: math.log1p((n - d + 0.5) / (d + 0.5)) for j, d in df.items()}
+
+    def score(i):
+        length, *counts = features[i]
+        norm = k1 * (1 - b + b * length / avg)
+        return math.fsum(idf[j] * (k1 + 1) * count / (norm + count) for j, count in counts)
+
+    # The original order breaks ties.
+    return sorted(range(n), key=score, reverse=True)
 
 
 def priority_order(topic):
@@ -168,7 +192,11 @@ def evaluate(pools, labels, orders, depths, details):
                     joint = values and resolutions
                     splits[m, slots].update(values=int(values), cited=int(resolutions), joint=int(joint))
                     attainable_split |= joint
-                splits[m, "any"]["joint"] += int(attainable_split)
+                proposed_joint = max(b, cb) <= 8
+                splits[m, "any"].update(joint=int(attainable_split),
+                                        shared=int(proposed_joint and attainable_split),
+                                        split_only=int(attainable_split and not proposed_joint),
+                                        proposed_only=int(proposed_joint and not attainable_split))
         runs[m, route][uid] = (a <= len(original), label["exact"], label["extra"],
                                optimum == 1, bool(refs), ca <= len(original))
         for depth in depths:
@@ -246,7 +274,10 @@ def evaluate(pools, labels, orders, depths, details):
             for slots in range(9):
                 c = splits[m, slots]
                 print(f"{m:13} {slots:4} {8-slots:8} {c['values']:8} {c['cited']:7} {c['joint']:7}")
-            print(f"{m:13} any allocation per question {splits[m, 'any']['joint']:7}")
+            c = splits[m, "any"]
+            print(f"{m:13} any allocation per question {c['joint']:7}")
+            print(f"  Joint coverage, any allocation vs comparison order: shared {c['shared']}, "
+                  f"allocation only {c['split_only']}, comparison only {c['proposed_only']}")
 
 
 def main():
@@ -254,7 +285,9 @@ def main():
     parser.add_argument("--data", type=Path, default=HERE, help="Directory containing the two .jsonl.gz files")
     parser.add_argument("--k", type=int, nargs="+", default=[1, 2, 4, 8, 12, 16], help="Positive prefix depths")
     parser.add_argument("--details", type=Path, help="Write changed questions and source groups to new JSONL")
-    parser.add_argument("--priority", action="store_true", help="Place plenary or change request chunks first")
+    baseline = parser.add_mutually_exclusive_group()
+    baseline.add_argument("--bm25", action="store_true", help="Rerank by BM25 within each pool")
+    baseline.add_argument("--priority", action="store_true", help="Place plenary or change request chunks first")
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--orders", type=Path, help="JSONL with pool and order fields")
     group.add_argument("--write-orders", type=Path, help="Write baseline JSONL without reading judgments")
@@ -262,10 +295,15 @@ def main():
     if min(args.k) < 1 or len(set(args.k)) != len(args.k):
         parser.error("Use distinct positive depths")
     pools = checked(args.data / "pools.jsonl.gz")
-    if args.priority and args.orders:
-        parser.error("Choose one of --orders and --priority")
-    orders = ({k: priority_order(row) for k, row in pools.items()} if args.priority
-              else orders_for(pools, args.orders))
+    if (args.priority or args.bm25) and args.orders:
+        parser.error("Use --orders alone to score your own ranking.")
+    if args.bm25 or args.priority:
+        method = bm25_order if args.bm25 else priority_order
+        name = "BM25 within pool" if args.bm25 else "priority"
+        orders = {k: method(row) for k, row in pools.items()}
+    else:
+        name = "custom" if args.orders else "round robin"
+        orders = orders_for(pools, args.orders)
     if args.write_orders and args.details:
         parser.error("--details requires scoring. Omit --write-orders.")
     if args.write_orders and args.write_orders.suffix == ".gz":
@@ -275,7 +313,7 @@ def main():
             for k, order in orders.items():
                 print(json.dumps({"pool": k, "order": order}), file=out)
         return
-    print("Comparison order:", "custom" if args.orders else "priority" if args.priority else "round robin")
+    print("Comparison order:", name)
     labels = checked(args.data / "judgments.jsonl.gz")
     if args.details:
         with args.details.open("x", encoding="utf-8") as out:
