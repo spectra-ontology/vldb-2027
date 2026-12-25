@@ -22,7 +22,7 @@ from paired_inputs import MODELS, REV, ROUTES, check, snapshot, stage_tools
 
 
 # Digest of the complete 2,668-request replay against the fixed retrieval indexes.
-TRACE_SHA256 = "1f7dfa8f9065552604f7aea4610de2bd9cd4b8695bd0e67930b160b6624f0a86"
+TRACE_SHA256 = "f722890ba742078a56e45c5ca45d8d9df5e8d91c04538318ca50a293e45cc779"
 
 
 def read_trace(path):
@@ -42,6 +42,48 @@ def pool_id(model, route, question_digest):
     return hashlib.sha256(identity.encode("utf-8")).hexdigest()[:24]
 
 
+def reference_resolutions(read, questions):
+    """Resolve the citations chosen by the item builder via the published graph."""
+    decisions = [q for q in questions if "disposition" in q["fields"]]
+    check(len(decisions) == 481, "decision inventory")
+    references = {}
+    for i in range(1, 6):
+        wg = f"RAN{i}"
+        group = [q for q in decisions if q["wg"] == wg]
+        evidence = [e for q in group for e in q["evidence"]]
+        required = {e["dispositionId"] for e in evidence}
+
+        def graph(name, compressed):
+            prefix = f"records/phase-2/{wg}/{name}.jsonld"
+            raw = gzip.decompress(read(prefix + ".gz")) if compressed else read(prefix)
+            return json.loads(raw)["@graph"]
+
+        records = {d["dispositionId"]: d for d in graph("decision_dispositions", i != 1)
+                   if d["dispositionId"] in required}
+        for e in evidence:
+            d = records[e["dispositionId"]]
+            check(d["evidenceStatus"] == "source_verified" and
+                  d["dispositionTarget"] == "tdoc:" + e["document"] and
+                  d["dispositionCode"] == e["disposition"] and
+                  d["evidenceSha256"] == e["sha256"] and
+                  d["evidenceLocator"] == e["locator"], e["dispositionId"])
+        wanted = {d["dispositionOf"] for d in records.values()}
+        targets = {}
+        types = ["document_dispositions", "conclusions"]
+        if i != 5:
+            types += ["agreements", "working_assumptions"]
+        for kind in types:
+            for entry in graph("resolutions_" + kind, i == 4 and kind == "document_dispositions"):
+                if entry["@id"] in wanted:
+                    targets[entry["@id"]] = entry["resolutionId"]
+        check(wanted == targets.keys(), (wg, "resolution inventory"))
+        for q in group:
+            ids = {targets[records[e["dispositionId"]]["dispositionOf"]] for e in q["evidence"]}
+            check(ids, (q["id"], "missing citations"))
+            references[q["id"]] = sorted(ids)
+    return references
+
+
 def export_rows(read, trace):
     from score_chain_eval import cell_key, key, score
 
@@ -50,6 +92,7 @@ def export_rows(read, trace):
     items = {item["id"]: item for item in questions}
     check(len(questions) == len(items) == 667 and sum(bool(q["gold"]) for q in questions) == 581,
           "question inventory")
+    references = reference_resolutions(read, questions)
     pools, judgments = {}, {}
     for model, tag in MODELS.items():
         for route, variant in ROUTES.items():
@@ -82,7 +125,9 @@ def export_rows(read, trace):
                                        fields=question["fields"], model=model, route=route, keys=keys)
                     rows = response["rows"]
                     extra = set(map(key, rows or [])) > set(map(key, gold))
-                    judgments[pool] = dict(pool=pool, id=uid, requestSha256=record["requestSha256"],
+                    cited = {rid: [int(pos) for pos, value in record["resolutions"].items() if value == rid]
+                             for rid in references.get(uid, [])}
+                    judgments[pool] = dict(pool=pool, id=uid, requestSha256=record["requestSha256"], cited=cited,
                                            hits=hits, nvalues=nvalues, exact=score(gold, rows)["exact"],
                                            extra=int(extra))
     check(not trace and len(pools) == len(judgments) == 2324, "incomplete export")

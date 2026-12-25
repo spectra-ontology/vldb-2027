@@ -17,6 +17,7 @@ Gold plus extra means the predicted row set strictly contains the gold set.
 Add --write-trace PATH to create an ordered JSONL trace. Each hit list contains
 zero-based positions in the sorted unique normalized gold values for that item.
 The outer list follows the recorded chunks, including chunks with no hits.
+Resolution IDs come from the WG index metadata, independent of string matching.
 """
 import argparse
 from collections import Counter
@@ -98,13 +99,27 @@ def replay_request(indexes, route, item, response, trace):
     groups, plenary = indexes
     wg = groups[item["wg"]]
     keys = [chunk["key"] for chunk in response["retrieved"]]
+    resolutions = {}
     if route == "raw_source":
         chunks = {}
         reader.load(keys, [wg, plenary], chunks)
         texts = [reader.raw_visible(chunks[k], reader.PASSAGE_CHARS) for k in keys]
+        if trace is not None:
+            for i, key in enumerate(keys):
+                if key.startswith("w:"):
+                    prefix, group, rowid = key.split(":")
+                    check(group == item["wg"], key)
+                    collection, meta = wg.con.execute(
+                        "SELECT collection, meta FROM docs WHERE id = ?", (int(rowid),)).fetchone()
+                    if collection.endswith("_resolution_chunks"):
+                        resolutions[i] = json.loads(meta)["resolutionId"]
     else:
-        texts = [reader.hop_visible(wg.index.by_chunk(*k.split(":", 1)), reader.PASSAGE_CHARS)
-                 for k in keys]
+        records = [wg.index.by_chunk(*k.split(":", 1)) for k in keys]
+        texts = [reader.hop_visible(row, reader.PASSAGE_CHARS) for row in records]
+        if trace is not None:
+            resolutions = {i: json.loads(row["metaJson"])["resolutionId"]
+                           for i, row in enumerate(records)
+                           if keys[i].split(":", 1)[0].endswith("_resolution_chunks")}
     request = reader.passage_request(item, response["model"], texts)
     check(reader.request_sha(request) == response["requestSha256"],
           (response["model"], route, item["id"], "request digest"))
@@ -114,7 +129,7 @@ def replay_request(indexes, route, item, response, trace):
     hits = [[i for i, value in enumerate(values) if value in piece] for piece in pieces]
     if trace is not None:
         trace.append(dict(id=item["id"], model=response["model"], route=route,
-                          requestSha256=response["requestSha256"], hits=hits))
+                          requestSha256=response["requestSha256"], hits=hits, resolutions=resolutions))
     return bool(values) and len({i for chunk in hits for i in chunk}) == len(values)
 
 

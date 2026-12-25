@@ -6,7 +6,7 @@ The [TraceChain benchmark](BENCHMARK.md) supplies reference answer sets for 667 
 
 ## Retrieval and reader inputs
 
-The **[SIGIR Resources guide](sigir/README.md)** connects each figure and table in the resource paper to its evidence. Start with [three small files](sigir/README.md#rerank-passages) to rerank the passages in 2,324 archived inputs, measure coverage at different depths and compare answer scores on matched questions. The example runs offline with Python's standard library.
+The **[SIGIR Resources guide](sigir/README.md)** connects each figure and table in the resource paper to its evidence. Start with [three small files](sigir/README.md#rerank-passages) to rerank the passages in 2,324 archived inputs, track answer strings and cited resolutions at different depths and compare answer scores on matched questions. The example runs offline with Python's standard library.
 
 ## Database experiments and accompanying studies
 

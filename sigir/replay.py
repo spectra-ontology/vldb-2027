@@ -18,7 +18,7 @@ HERE = Path(__file__).resolve().parent
 # Hash the decompressed JSONL so that different gzip implementations can reproduce it.
 SHA256 = {
     "pools.jsonl.gz": "b27beaa4190e1b62ff512cba850707b67b8aef55d670732f8a10d5df7b9f6c6b",
-    "judgments.jsonl.gz": "e2ada9459d1201106529dc91a8916f49b46b4e93a270d937854f3151eedcaf9f",
+    "judgments.jsonl.gz": "d8b5161179a55005ce08134b64fb46ee80415eb2d090dc83e70c1f4be7c8ee2a",
 }
 MODELS = ("qwen2.5:14b", "llama3.1:8b")
 ROUTES = ("raw_source", "hopkey")
@@ -103,10 +103,37 @@ def changed_sources(keys, hits, covered, incomplete):
                          if any(j not in present for j in hits[i])}))
 
 
+def cited_at(cited, order):
+    """First depth with a passage from every resolution referenced by the item."""
+    ranks = {position: rank for rank, position in enumerate(order, 1)}
+    return max(min((ranks[i] for i in positions), default=float("inf"))
+               for positions in cited.values())
+
+
+def joint_minimum(hits, nvalues, citations):
+    """Treat each required resolution as another target for exact set cover."""
+    augmented = [list(row) for row in hits]
+    for j, positions in enumerate(citations.values(), nvalues):
+        for i in positions:
+            augmented[i].append(j)
+    return minimum_hits(augmented, nvalues + len(citations))
+
+
+def source_splits(keys):
+    """All allocations of the first eight positions, backfilling either shortfall."""
+    wg = [i for i, key in enumerate(keys) if key.startswith("w:")]
+    plenary = [i for i, key in enumerate(keys) if key.startswith("t:")]
+    require(len(wg) + len(plenary) == len(keys), "Unknown source group")
+    for slots in range(9):
+        w = min(len(wg), max(slots, 8 - len(plenary)))
+        yield slots, wg[:w] + plenary[:8-w]
+
+
 def evaluate(pools, labels, orders, depths, details):
     require(pools.keys() == labels.keys() == orders.keys(), "Mismatched pool IDs")
     runs = defaultdict(dict)
     scores = defaultdict(Counter)
+    splits = defaultdict(Counter)
     for k, topic in pools.items():
         label = labels[k]
         uid, n, hits = label["id"], label["nvalues"], label["hits"]
@@ -125,12 +152,34 @@ def evaluate(pools, labels, orders, depths, details):
         optimum = minimum_hits(hits, n)
         require((a <= len(original)) == (optimum <= len(original)) and optimum <= min(a, b),
                 f"Invalid minimum cover for {k}")
-        runs[m, route][uid] = (a <= len(original), label["exact"], label["extra"])
+        refs = label["cited"]
+        require(bool(refs) == ("disposition" in topic["fields"]), f"Check citations for {k}")
+        ca = cited_at(refs, original) if refs else float("inf")
+        cb = cited_at(refs, order) if refs else float("inf")
+        if refs:
+            needed = joint_minimum(hits, n, refs)
+            require((needed <= len(original)) == (max(a, ca) <= len(original))
+                    and needed <= min(max(a, ca), max(b, cb)), f"Invalid joint cover for {k}")
+            if route == "raw_source" and 8 in depths:
+                attainable_split = False
+                for slots, indices in source_splits(topic["keys"]):
+                    values = len({j for i in indices for j in hits[i]}) == n
+                    resolutions = all(set(indices).intersection(ix) for ix in refs.values())
+                    joint = values and resolutions
+                    splits[m, slots].update(values=int(values), cited=int(resolutions), joint=int(joint))
+                    attainable_split |= joint
+                splits[m, "any"]["joint"] += int(attainable_split)
+        runs[m, route][uid] = (a <= len(original), label["exact"], label["extra"],
+                               optimum == 1, bool(refs), ca <= len(original))
         for depth in depths:
             old, new = a <= depth, b <= depth
             score = scores[m, route, depth]
             score.update(original=int(old), proposed=int(new), attainable=int(optimum <= depth),
                          gains=int(new and not old), losses=int(old and not new))
+            if refs:
+                score.update(cited_old=int(ca <= depth), cited_new=int(cb <= depth),
+                             joint_old=int(max(a, ca) <= depth), joint_new=int(max(b, cb) <= depth),
+                             values_old=int(old), values_new=int(new), joint_limit=int(needed <= depth))
             if old == new:
                 continue
             good, bad = (order, original) if new else (original, order)
@@ -159,11 +208,45 @@ def evaluate(pools, labels, orders, depths, details):
     for m in MODELS:
         text, keys = (runs[m, r] for r in ROUTES)
         common = {i for i in ids if text[i][0] and keys[i][0]}
-        for name, selected in (("all", common), ("revision", {i for i in common if "-revision_chain-" in i})):
+        decision = {i for i in ids if text[i][4]}
+        require(len(decision) == 481 and decision == {i for i in ids if keys[i][4]}, "Decision inventory")
+        subsets = {
+            "all": common,
+            "revision": {i for i in common if "-revision_chain-" in i},
+            "single": {i for i in common if text[i][3] and keys[i][3]},
+            "decision": common & decision,
+            "cited": {i for i in common if text[i][5] and keys[i][5]},
+        }
+        for name, selected in subsets.items():
             a, b = ({i for i in selected if run[i][1]} for run in (text, keys))
             x, y = (sum(run[i][2] for i in selected) for run in (text, keys))
             print(f"{m:13} {name:9} {len(selected):4} {len(a):5} {len(b):5} {len(a & b):5}"
                   f" {len(a-b):10} {len(b-a):10} {len(selected-a-b):8} {x:11} {y:11}")
+
+    print("\nCoverage on 481 decision questions (old = archived, new = comparison order)")
+    print("reader        route          k    values old/new   cited old/new   joint old/new   joint limit")
+    for m in MODELS:
+        for r in ROUTES:
+            for depth in depths:
+                c = scores[m, r, depth]
+                print(f"{m:13} {r:12} {depth:3} "
+                      f"{c['values_old']:11} / {c['values_new']:3}"
+                      f"{c['cited_old']:9} / {c['cited_new']:3}"
+                      f"{c['joint_old']:9} / {c['joint_new']:3} {c['joint_limit']:12}")
+            run = runs[m, r]
+            full = [sum(v[4] and v[0] for v in run.values()), sum(v[5] for v in run.values()),
+                    sum(v[5] and v[0] for v in run.values())]
+            print(f"{m:13} {r:12} all {full[0]:11} / {full[0]:3}{full[1]:9} / {full[1]:3}"
+                  f"{full[2]:9} / {full[2]:3} {full[2]:12}")
+
+    if 8 in depths:
+        print("\nSource allocations at depth eight on 481 decision questions")
+        print("reader          WG  plenary   values   cited   joint")
+        for m in MODELS:
+            for slots in range(9):
+                c = splits[m, slots]
+                print(f"{m:13} {slots:4} {8-slots:8} {c['values']:8} {c['cited']:7} {c['joint']:7}")
+            print(f"{m:13} any allocation per question {splits[m, 'any']['joint']:7}")
 
 
 def main():

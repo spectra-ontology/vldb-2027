@@ -2,19 +2,20 @@
 
 **SIGIR Resources guide** · [Rerank passages](#rerank-passages) · [Inspect one answer](#inspect-one-answer) · [Find a result](#find-a-result) · [Evaluate a system](#evaluate-a-system) · [Rebuild reader inputs](#rebuild-reader-inputs)
 
-SPECTRA lets you check three things about a search for a standards change. Did the search find every answer value? Did those values fit in the reader's input? Did the reader connect the right decision, meeting and submission to each change?
+SPECTRA lets you check whether a search for a standards change finds the answer strings, the meeting records cited for the decision, or both. Compare rankings on the same passages, then inspect how two readers assembled the original answers.
 
 ## Rerank passages
 
-Save [replay.py](replay.py), [pools.jsonl.gz](pools.jsonl.gz) and [judgments.jsonl.gz](judgments.jsonl.gz) in one directory using **Download raw file** on each page. Run the following commands there with Python 3.11 or later. The three files total about 0.53 MB. The script verifies each decompressed JSONL file by SHA-256 and runs offline with the standard library.
+Save [replay.py](replay.py), [pools.jsonl.gz](pools.jsonl.gz) and [judgments.jsonl.gz](judgments.jsonl.gz) in one directory using **Download raw file** on each page. Run the following commands there with Python 3.11 or later. The three files total about 0.59 MB. The script verifies each decompressed JSONL file by SHA-256 and runs offline with the standard library.
 
 ```sh
 python3 -B replay.py
+python3 -B replay.py --priority --k 8
 python3 -B replay.py --write-orders example.jsonl
 python3 -B replay.py --orders example.jsonl --k 8 12 --details changes.jsonl
 ```
 
-**Figure 3.** How early do the passages cover every reference value? The first command compares the saved order with a round-robin order. It groups passage keys by the part before the first colon, visits groups in order of first appearance and preserves order within each group. For source text, this alternates between working group and plenary passages. For record keys, it cycles through record types.
+**Value coverage on 581 questions.** How early do the passages cover every reference value? The first command compares the saved order with a round-robin order. It groups passage keys by the part before the first colon, visits groups in order of first appearance and preserves order within each group. For source text, this alternates between working group and plenary passages. For record keys, it cycles through record types.
 
 Each cell counts questions out of 581 with all distinct reference strings in the first *k* passages, using the entire pool if shorter. The arrow runs from the saved order to the round-robin order.
 
@@ -38,22 +39,46 @@ At depth eight, alternating sources gains complete coverage on 186 questions per
 | Llama · text | 44 | 223 | 286 | 321 |
 | Llama · keys | 335 | 328 | 239 | 419 |
 
-These experiments reorder passages already in the reader's input. They measure string coverage at a fixed passage count. A match can occur in an unrelated passage. **Table 3** uses the archived answers to the original inputs.
+**Figure 3.** Which mix of sources retrieves both the answer strings and the cited decisions? Run `python3 -B replay.py --k 8`. The final block reports all nine allocations of eight positions to working group (WG) and plenary files. Take the first passages from each source in their original order. Fill any shortfall from the other source, using the entire pool if shorter. Each column below counts questions out of 481 asking for a decision.
 
-**Try your own ranking.** Use `pools.jsonl.gz` as input. Each line gives a `pool` ID, `question`, working group (`wg`), requested `fields`, `model`, `route` and ordered passage `keys`. The two routes are `raw_source` (text) and `hopkey` (keys). Use `--write-orders` with a fresh filename to generate a template. Replace each `order` with a permutation of all zero-based positions in that pool. Submit one line per pool, covering 581 questions × two readers × two routes. For each of the four empty pools, submit `"order": []`. Use `--details` with a fresh path to list the questions that changed, the direction of the change and the collections supplying the strings absent from the incomplete prefix. For example, this three-passage pool moves its final passage to the front.
+| WG slots | Plenary slots | Qwen · values | Qwen · cited | Qwen · both | Llama · values | Llama · cited | Llama · both |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 8 | 201 | 11 | 5 | 206 | 10 | 5 |
+| 1 | 7 | 202 | 11 | 5 | 208 | 10 | 5 |
+| 2 | 6 | 198 | 11 | 5 | 203 | 10 | 5 |
+| 3 | 5 | 185 | 15 | 9 | 185 | 15 | 10 |
+| 4 | 4 | 164 | 51 | 37 | 164 | 51 | 38 |
+| 5 | 3 | 129 | 109 | 75 | 129 | 109 | 76 |
+| 6 | 2 | 71 | 144 | 56 | 71 | 144 | 57 |
+| 7 | 1 | 45 | 160 | 33 | 45 | 160 | 33 |
+| 8 | 0 | 6 | 170 | 4 | 5 | 170 | 3 |
+
+For each question, the ontology links the reference dispositions to specific resolutions in the working group report. The evaluator checks for all answer strings (`values`) and for a passage from every cited resolution (`cited`). It matches resolution identifiers in the index, independently of the text shown to the reader. The last criterion (`both`) requires both checks to pass on the same question. Each comparison holds the pool fixed. Table 3 uses answers to the original inputs.
+
+**How much room is there to improve?** Allowing a different allocation for each question gives joint coverage on 96 Qwen and 97 Llama questions. This is the union of the questions covered by the nine allocations. The third output block shows a second upper bound (`joint limit`) for any selection of up to *k* passages. Exact set cover requires every distinct reference string and every cited resolution. In the Qwen text pools, 201 questions meet both criteria with eight passages or fewer. The remaining 280 require other candidates. For Llama the corresponding counts are 213 and 268.
+
+Use the `raw_source` rows at `k=8` in the first two commands to compare the archived order with interleaving and plenary priority. The `all` row uses the full pool. To check the record index, read the `hopkey` rows. For Qwen, interleaving changes the number of questions with all values from 249 to 248 and the joint count from 190 to 213.
+
+**Try your own ranking.** Use `pools.jsonl.gz` as input. Each line gives a `pool` ID, `question`, working group (`wg`), requested `fields`, `model`, `route` and ordered passage `keys`. The two routes are `raw_source` (text) and `hopkey` (keys). Use `--write-orders` with a fresh filename to generate a template. Replace each `order` with a permutation of all zero-based positions in that pool. Submit one line per pool, covering 581 questions × two readers × two routes. For each of the four empty pools, submit `"order": []`. Use `--details` with a fresh path to list the questions whose value coverage changed, the direction of the change and the collections supplying the strings absent from the incomplete prefix. For example, this three-passage pool moves its final passage to the front.
 
 ```json
 {"pool":"4c6f34c407ede4a8664ef1b2","order":[2,0,1]}
 ```
 
-Reserve `judgments.jsonl.gz` for scoring. The opaque pool ID joins the two files. Within each pool, `hits[i]` lists the indices of normalized reference strings in passage *i*. A prefix covers the question when the union of its hit lists has size `nvalues`. The flags `exact` and `extra` record an exact answer and a strict superset of the reference rows, respectively.
+Reserve `judgments.jsonl.gz` for scoring. The opaque pool ID joins the two files. Within each pool, `hits[i]` lists the indices of normalized reference strings in passage *i*. A prefix covers the question when the union of its hit lists has size `nvalues`. The `cited` field maps each reference resolution ID to the zero-based positions of its passages. A missing passage gives an empty list. For the 100 pack lookups, the field is an empty object. The flags `exact` and `extra` record an exact answer and a strict superset of the reference rows, respectively.
 
-**Table 3.** The second output block pairs questions for which both routes put every reference value in the reader's input. The `all` rows give the following counts. The `revision` rows restrict the comparison to revision chains.
+**Table 3.** The second output block pairs questions with all answer strings in both complete inputs. The `decision` rows restrict this comparison to questions requesting a decision. The `cited` rows further require all cited resolution passages in both inputs.
 
-| Reader | Questions with all values in both inputs | Exact with source text | Exact with record keys |
-| --- | ---: | ---: | ---: |
-| Qwen2.5 14B | 293 | 50 | 259 |
-| Llama 3.1 8B | 309 | 13 | 187 |
+| Reader | Subset | Questions | Exact with source text | Exact with record keys |
+| --- | --- | ---: | ---: | ---: |
+| Qwen2.5 14B | all | 293 | 50 | 259 |
+| | decision | 217 | 37 | 185 |
+| | cited | 173 | 37 | 154 |
+| Llama 3.1 8B | all | 309 | 13 | 187 |
+| | decision | 228 | 3 | 111 |
+| | cited | 185 | 1 | 88 |
+
+The `revision` rows select revision chains from `all`. The `single` rows select questions for which each input has at least one passage containing all the strings. For the 121 Qwen questions in this latter group, 17 answers with text and 117 with keys matched the entire reference set.
 
 ## Inspect one answer
 
@@ -77,7 +102,7 @@ The numbering below follows the SIGIR manuscript. The [repository overview](../R
 | §2 · Table 1 | The [ontology](../docs/spectra.ttl), [SHACL constraints](../docs/spectra-shapes.ttl) and [answer rules](../benchmark/ANSWER_CONTRACT.md) define the records and seven question families. The main collection has 581 nonempty and 86 empty answers. The 297 extension questions form a separate set. See the [two rederivation samples](../responses/final/chain_rederivation/fresh_codex/result.json) and the [subclause check](../responses/final/clause_subclause_reading.json). |
 | §3 · Retrieval and scoring | [Source-text results](../responses/final/raw_source_route/items.jsonl) and [record-key results](../responses/final/text_route_ceiling/items.jsonl) use the same question IDs. Compare `raw_wgtsg_1500` with `hopkey_1500`. |
 | §4 · Figure 2 and Table 2 | [Prompt coverage](../responses/final/identifier_route/budget_containment.json) and [answer scores](../responses/final/identifier_route/summary.json) cover both readers. For Qwen2.5 14B, 305 source-text and 440 record-key prompts contained every reference value. The corresponding exact counts were 56 and 352 across all 581 nonempty questions. |
-| Table 3 and Figure 3 | [Replay the two compressed files](#rerank-passages) for paired answers and prefix coverage. [Rebuild the inputs](#rebuild-reader-inputs) to check the passage matches against the original text. |
+| Table 3 and Figure 3 | [Replay the two compressed files](#rerank-passages) for paired answers, value coverage and cited resolutions. [Rebuild the inputs](#rebuild-reader-inputs) to check the passage matches against the original text. |
 | §4 · Table 4 | Compare [dense retrieval](../responses/chain_eval/summary.json) with the two [identifier searches](../responses/final/identifier_route/summary.json) on 86 empty lookups and 100 lookups with a recorded pack. The [spreadsheet comparison](../restore/crdb_empty_evidence/README.md) checks the grounds for returning an empty set. |
 | §5 · Reuse | [Solver instructions](../benchmark/task_exposure/solver_wrapper_v1.txt), [paired test cases](../restore/paired_queries/README.md) and [retrieval replay](../restore/lexical_containment/README.md) support new systems and controlled comparisons. |
 
@@ -130,7 +155,7 @@ To access the passage text for another ranking method, split each key at the fir
 
 The Figure 1 check uses RAN4 and the plenary index to verify both request digests and locate all five values in each input. [paired_inputs.py](paired_inputs.py) uses all five working group indexes (`ran1_restored.sqlite3` through `ran5_restored.sqlite3`, or `ran1.sqlite3` through `ran5.sqlite3`) and the plenary index.
 
-To regenerate the compressed files in the same pass, run `paired_inputs.py` with `--write-trace` as shown below. The [exporter](export_pools.py) checks the trace digest for all 2,668 archived requests, then selects the 2,324 inputs with nonempty references. The questions, passage IDs and answers remain tied to evidence commit `870b7a5339e454d3e91cc9c280a7807beb373d55`.
+To regenerate the compressed files in the same pass, run `paired_inputs.py` with `--write-trace` as shown below. The [exporter](export_pools.py) checks the trace digest for all 2,668 archived requests, then selects the 2,324 inputs with nonempty references. For decision questions it checks the target document, decision code, report hash and locator against the [dispositions](../records/phase-2/), then follows `dispositionOf` to the cited resolution. The questions, passage IDs and answers remain tied to evidence commit `870b7a5339e454d3e91cc9c280a7807beb373d55`.
 
 ```sh
 RUN="$(mktemp -d)"
