@@ -4,6 +4,8 @@
 
 SPECTRA lets you check whether a search for a standards change finds the answer strings, the meeting records cited for the decision, or both. Compare rankings on the same passages, then inspect how two readers assembled the original answers.
 
+The [SPECTRA vocabulary](https://w3id.org/spectra) is listed in [Linked Open Vocabularies](https://lov.linkeddata.es/dataset/vocabs/spectra). Use the [OWL file for version 1.2.0](../docs/spectra.ttl) and [44 SHACL node shapes](../docs/spectra-shapes.ttl) in this release to inspect the links from each decision to its report and document revision.
+
 ## Rerank passages
 
 Save [replay.py](replay.py), [pools.jsonl.gz](pools.jsonl.gz) and [judgments.jsonl.gz](judgments.jsonl.gz) in one directory using **Download raw file** on each page. Run the following commands there with Python 3.11 or later. The three files total about 1.35 MB. The script verifies each decompressed JSONL file by SHA-256 and runs offline with the standard library.
@@ -40,9 +42,9 @@ At depth eight, alternating sources gains complete coverage on 186 questions per
 | Llama · text | 44 | 223 | 286 | 321 |
 | Llama · keys | 335 | 328 | 239 | 419 |
 
-**Figure 3.** Which mix of sources retrieves both the answer strings and the cited decisions? Run `python3 -B replay.py --k 8`. The final block reports all nine allocations of eight positions to working group (WG) and plenary files. Take the first passages from each source in their original order. Fill any shortfall from the other source, using the entire pool if shorter. Each column below counts questions out of 481 asking for a decision.
+**Figure 3.** Which mix of sources retrieves both the answer strings and the cited decisions? Run `python3 -B replay.py --bm25 --k 8` to reproduce the two curves and the BM25 points. The final block reports all nine target splits of eight positions between working group (WG) and plenary files. Take the first passages from each source in their original order. Fill any shortfall from the other source, using the entire pool if shorter. The counts below use all 481 decision questions for each reader.
 
-| WG slots | Plenary slots | Qwen · values | Qwen · cited | Qwen · both | Llama · values | Llama · cited | Llama · both |
+| WG target | Plenary target | Qwen · values | Qwen · cited | Qwen · both | Llama · values | Llama · cited | Llama · both |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 0 | 8 | 201 | 11 | 5 | 206 | 10 | 5 |
 | 1 | 7 | 202 | 11 | 5 | 208 | 10 | 5 |
@@ -55,6 +57,8 @@ At depth eight, alternating sources gains complete coverage on 186 questions per
 | 8 | 0 | 6 | 170 | 4 | 5 | 170 | 3 |
 
 For each question, the ontology links the reference dispositions to specific resolutions in the working group report. The evaluator checks for all answer strings (`values`) and for a passage from every cited resolution (`cited`). It matches resolution identifiers in the index, independently of the text shown to the reader. The last criterion (`both`) requires both checks to pass on the same question. Each comparison holds the pool fixed. Table 3 uses answers to the original inputs.
+
+The last two columns of the script output distinguish the requested mix from the passages available. For Qwen, the one-WG, seven-plenary target gives that exact mix on 160 questions (`as requested`). The five questions meeting both criteria all used additional WG passages because fewer than seven plenary passages were available (`joint as requested` is zero). Even a zero-WG target can therefore bring a cited WG record into the first eight. Across the nine targets, five WG positions give the highest joint count (75), compared with 105 for BM25.
 
 **How much room is there to improve?** Allowing a different allocation for each question gives joint coverage on 96 Qwen and 97 Llama questions. This is the union of the questions covered by the nine allocations. The third output block shows a second upper bound (`joint limit`) for any selection of up to *k* passages. Exact set cover requires every distinct reference string and every cited resolution. In the Qwen text pools, 201 questions meet both criteria with eight passages or fewer. The remaining 280 require other candidates. For Llama the corresponding counts are 213 and 268.
 
@@ -183,6 +187,6 @@ python3 -B sigir/replay.py --data "$RUN/pools"
 
 ## Citation, terms and corrections
 
-Credit Sihyeon Choi, *SPECTRA: An Ontology and Benchmark for 3GPP Traceability*, and include the [data commit](https://github.com/spectra-ontology/vldb-2027/tree/870b7a5339e454d3e91cc9c280a7807beb373d55) and the revision of the scripts you used. See [CITATION.cff](../CITATION.cff) for dataset metadata. The [license](../LICENSE) applies CC BY 4.0 to project-authored material and structural record fields. Third-party quotations, source-derived metadata and original documents retain their source terms. The [datasheet](../datasheet.md) describes provenance and intended uses.
+Credit Sihyeon Choi, *SPECTRA: An Ontology and Benchmark for 3GPP Traceability*, and include the [data commit](https://github.com/spectra-ontology/vldb-2027/tree/870b7a5339e454d3e91cc9c280a7807beb373d55) and the revision of the scripts you used. Use [CITATION.cff](../CITATION.cff) to cite the dataset. The [license](../LICENSE) applies CC BY 4.0 to project-authored material and structural record fields. Third-party quotations, source-derived metadata and original documents retain their source terms. The [datasheet](../datasheet.md) describes provenance and intended uses.
 
 To report a discrepancy, [open an issue](https://github.com/spectra-ontology/vldb-2027/issues) with the commit, question ID, command and observed result. A separate correction commit keeps the original snapshot available for comparison.

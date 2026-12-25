@@ -190,7 +190,11 @@ def evaluate(pools, labels, orders, depths, details):
                     values = len({j for i in indices for j in hits[i]}) == n
                     resolutions = all(set(indices).intersection(ix) for ix in refs.values())
                     joint = values and resolutions
-                    splits[m, slots].update(values=int(values), cited=int(resolutions), joint=int(joint))
+                    wg_count = sum(topic["keys"][i].startswith("w:") for i in indices)
+                    as_requested = len(indices) == 8 and wg_count == slots
+                    splits[m, slots].update(values=int(values), cited=int(resolutions), joint=int(joint),
+                                            as_requested=int(as_requested),
+                                            joint_as_requested=int(joint and as_requested))
                     attainable_split |= joint
                 proposed_joint = max(b, cb) <= 8
                 splits[m, "any"].update(joint=int(attainable_split),
@@ -268,12 +272,14 @@ def evaluate(pools, labels, orders, depths, details):
                   f"{full[2]:9} / {full[2]:3} {full[2]:12}")
 
     if 8 in depths:
-        print("\nSource allocations at depth eight on 481 decision questions")
-        print("reader          WG  plenary   values   cited   joint")
+        print("\nTarget source splits at depth eight on 481 decision questions (source text)")
+        print("Each source fills vacancies left by the other. As requested = actual split matches target.")
+        print("reader          WG  plenary   values   cited   joint   as requested   joint as requested")
         for m in MODELS:
             for slots in range(9):
                 c = splits[m, slots]
-                print(f"{m:13} {slots:4} {8-slots:8} {c['values']:8} {c['cited']:7} {c['joint']:7}")
+                print(f"{m:13} {slots:4} {8-slots:8} {c['values']:8} {c['cited']:7} {c['joint']:7} "
+                      f"{c['as_requested']:14} {c['joint_as_requested']:20}")
             c = splits[m, "any"]
             print(f"{m:13} any allocation per question {c['joint']:7}")
             print(f"  Joint coverage, any allocation vs comparison order: shared {c['shared']}, "
